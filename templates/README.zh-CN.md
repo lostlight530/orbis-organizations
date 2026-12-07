@@ -106,7 +106,7 @@ Orbis Organizations 将软件生态演化与组织环境中的 AI 系统行为�
 
 | 实践领域 | 一手参考 | 对模板的启发 |
 |---|---|---|
-| 开源项目指标 | [CHAOSS Starter Project Health](https://www.chaoss.community/kb/metrics-model-starter-project-health/)、[Issue Response Time](https://www.chaoss.community/kb/metric-issue-response-time/) | 按项目选择指标、区分人工响应、明确解释边界 |
+| 开源项目指标与数据伦理 | [CHAOSS Starter Project Health](https://www.chaoss.community/kb/metrics-model-starter-project-health/)、[Issue Response Time](https://www.chaoss.community/kb/metric-issue-response-time/)、[Data Use Awareness Recommendations](https://github.com/chaoss/community/blob/main/data-use-statement.md) | 按项目选择指标、区分人工响应、保护隐私并防止指标滥用 |
 | 开发者度量 | [The SPACE of Developer Productivity](https://doi.org/10.1145/3454122.3454124) | 避免用单一活动指标代表复杂工作 |
 | GitHub 数据采集 | [REST API 最佳实践](https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api)、[分页说明](https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api) | 稳定采集、分页覆盖、条件请求和显式错误处理 |
 | AI Runtime 可观测性 | [OpenTelemetry GenAI Agent 约定](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md)、[Tool Execution 约定](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/execute-tool.md) | Trace 关系、Agent/Tool 操作、重试、错误和内容最小化；目前 GenAI 约定仍标记为 Development |

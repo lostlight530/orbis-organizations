@@ -43,7 +43,7 @@ Count events by their event timestamp, not by the current state of the object. K
 | Releases published | Measured count | Release publication timestamp within the window; state draft/prerelease handling | Query and evidence reference |
 | Other event | Define before counting | Exact timestamp, filters, exclusions, and deduplication rule | Query and evidence reference |
 
-Do not treat PR closure as PR merge. Do not mix current open-item counts into event counts.
+Do not treat PR closure as PR merge. Do not mix current open-item counts into event counts. If counting each close/reopen transition, use timeline or event records. A resource's current closed_at field records its current or latest closure timestamp; it does not reconstruct every historical transition. If only resource fields are available, label the measure as items whose recorded close timestamp falls in the window, not as all closure events.
 
 ## Point-in-time snapshot
 
