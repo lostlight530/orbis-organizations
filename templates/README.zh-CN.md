@@ -112,7 +112,7 @@ Orbis Organizations 将软件生态演化与组织环境中的 AI 系统行为�
 | AI Runtime 可观测性 | [OpenTelemetry GenAI Agent 约定](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md)、[Tool Execution 约定](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/execute-tool.md) | Trace 关系、Agent/Tool 操作、重试、错误和内容最小化；目前 GenAI 约定仍标记为 Development |
 | 来源追溯 | [W3C PROV-DM](https://www.w3.org/TR/prov-dm/)、[PROV-O](https://www.w3.org/TR/prov-o/) | 实体、活动、责任主体与生成产物之间的轻量关系 |
 | 组织 AI 环境 | [NIST AI RMF Playbook](https://airc.nist.gov/airmf-resources/playbook/) | 环境文档、角色、人类监督、监测和事件复盘；Playbook 属于自愿指导，不是强制检查清单 |
-| 科研软件身份 | [FORCE11 Software Citation Principles](https://www.force11.org/software-citation-principles)、[Citation File Format](https://citation-file-format.github.io/) | 贡献归属、持久标识、访问方式和被使用的软件身份 |
+| 科研软件身份与复用 | [FORCE11 Software Citation Principles](https://www.force11.org/software-citation-principles)、[FAIR4RS Principles](https://doi.org/10.15497/RDA00068)、[Citation File Format](https://citation-file-format.github.io/)、[CodeMeta](https://codemeta.github.io/user-guide/) | 贡献归属、按版本区分的持久标识、机器可读元数据和来源追溯；CFF 与 CodeMeta 是可选元数据实践，不是每份记录的必填字段 |
 | 科研产物封装 | [RO-Crate 规范](https://w3id.org/ro/crate/1.3) | 可选地结构化封装数据集、软件、人员、工作流和来源 |
 | 研究产物评估 | [ACM Artifact Review and Badging](https://www.acm.org/publications/policies/artifact-review-and-badging-current/) | 将产物可用性、功能评估和结果验证分别记录 |
 
