@@ -1,69 +1,79 @@
 # Evidence Record
 
-Use one record for one identifiable source item, observation, execution artifact, or verification result. Split records when sources have different identities or support different claims.
+Create one record for one identifiable source item or observation. Use a separate record when the source identity, collection method, or observation differs. A record documents evidence; it does not automatically prove the analyst's claim.
 
 ## Record identity
 
-- Evidence ID: Assign a stable identifier that is unique within the study.
-- Research track: Software Ecosystem Observation / AI Systems Runtime Research / Cross-track.
-- Evidence class: Repository event / source file / release / workflow result / runtime event / human review / artifact / measurement / other.
-- Evidence status: Observed / Reported by a source / Inferred / Not observed / Not available / Not applicable.
-- Related case or study: Link the case identifier, if one exists.
-- Claim or question addressed: State the precise claim this evidence is being used to assess.
+- Orbis evidence ID:
+- Track association: Shared research infrastructure / Software Ecosystem Observation / AI Systems Runtime Research.
+- Related case ID:
+- Claim ID(s) supported:
+- Evidence status: Directly observed / Source-reported / Derived / Interpretation / Hypothesis / Unresolved.
+- Record title or short description:
 
-## Source identity and time
+Do not reuse an invented value as an upstream source ID. If no source identifier exists, state that it is unavailable and use the Orbis evidence ID only for this record.
 
-- Source name and owner:
-- Canonical source locator: Exact URL, immutable commit or release reference, run identifier, or access-controlled internal reference.
-- Source object identity: Issue number, PR number, commit SHA, release tag, run ID, file path, or equivalent identifier.
+## Source identity
+
+- Source name and responsible owner:
+- Canonical source URI or controlled reference:
+- Source object ID: Issue / PR / commit / release / workflow run / trace / span / file / dataset / other.
+- Immutable source reference, if available:
 - Source access class: Public / Authorized internal / Restricted / Redacted summary.
-- Observation time or event interval:
-- Collection time:
-- Reporting timezone:
+- Exact location within the source: URL fragment, field, event, line, page, timestamp, or query result locator.
+
+## Time and collection
+
+- Source event time or interval:
+- Observation time:
+- Collected at:
 - Data cutoff:
-- Snapshot identity: Record a commit SHA, release identifier, export checksum, or other stable snapshot reference when available. If none exists, state that it is unavailable.
-
-## Capture and method
-
+- Timezone and clock source:
 - Collection method: API / Web interface / Runtime instrumentation / Export / Manual review / Other.
-- Query, filter, or procedure: Record the exact query or a reproducible description of the procedure.
-- Collection coverage: State which objects, fields, pages, or event types were included and which were not.
-- Transformations: Describe normalization, filtering, redaction, aggregation, or deduplication applied after collection.
-- Integrity reference: Provide a checksum or immutable storage reference when one is available. Do not invent one.
+- Query, filters, or procedure:
+- Collection scope and exclusions:
+- Pagination or sampling coverage, if applicable:
+- Transformations after collection: Normalization / Filtering / Deduplication / Aggregation / Redaction / None.
+- Collector or collection process:
+- Collection activity/run ID, if available:
 
-## Source-supported observation
+Keep source event time, observation time, collection time, and report generation time distinct.
 
-Record only what the source directly shows. Include the relevant field values, event, excerpt, or artifact description and point to its exact location.
+## Direct observation
 
-- Observation:
-- Exact source location:
-- Completeness: Complete for the stated scope / Partial / Unknown.
+- What the source directly shows:
+- Exact source location or excerpt:
+- Completeness: Complete for stated scope / Partial / Unknown.
 - Verification performed:
 - Verification result:
 
-## Interpretation — keep separate from observation
+If the record contains a calculated value, also record the formula, unit, denominator, and source observations used. Do not label a derived value as directly observed.
 
-- Interpretation:
-- Claim strength: Directly observed / Supported inference / Hypothesis / Unresolved.
-- Alternative explanations:
+## Claim relationship
+
+- Claim being assessed:
+- How this evidence supports or contradicts the claim:
 - What this evidence does not establish:
+- Alternative explanations or conflicting evidence:
+- Follow-up evidence required:
 
-## Privacy and access
+A source statement is not independent verification of the statement itself. A timestamp, matching project name, or nearby event does not establish causation or a relationship between the two research tracks.
 
+## Integrity, access, and retention
+
+- Snapshot, checksum, signature, or immutable archive reference, if available:
 - Sensitive content present: Yes / No / Unknown.
-- Redaction or minimization performed:
+- Redaction or minimization:
 - Access and retention restrictions:
 - Publicly shareable reference: Yes / No / Summary only.
 
-Do not copy secrets, credentials, private prompts, personal data, or unrestricted internal traces into this record. Point to an access-controlled location and describe only the evidence necessary for the research claim.
+Do not copy secrets, credentials, private prompts, raw memory contents, personal data, or sensitive tool arguments into a public evidence record. Prefer a safe summary and an access-controlled reference.
 
-## Limitations and follow-up
+## Limitations
 
-- Missing fields or unavailable sources:
+- Missing fields:
+- Unavailable sources:
 - Known collection gaps:
-- Next verification action:
-- Responsible role or person, if appropriate:
+- Reproduction or re-check instructions:
 
-## Evidence-use rule
-
-An evidence record supports only the scope and claim that its source and method justify. A timestamp, nearby event, matching project name, or narrative statement does not independently establish causation or cross-track linkage.
+Use the shared state vocabulary from the template catalogue. Do not use an empty field to conceal missing or restricted evidence.

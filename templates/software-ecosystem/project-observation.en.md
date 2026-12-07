@@ -1,80 +1,87 @@
 # Project Observation Record
 
-Use this template to maintain a longitudinal record of a software project or ecosystem. A project may span more than one repository; record the inclusion rule rather than assuming one repository represents the whole project.
+Use this record to observe the evolution of a software project or ecosystem over time. A project may span multiple repositories and organizations. Define the entities and relationships included in the observation; do not assume that one repository represents the whole project.
 
-## Project identity and sample definition
+## Project identity and boundary
 
-- Project name:
-- Canonical project URL:
-- Project owner or steward:
-- Organization relationship: Individual-maintained / Community-governed / Company-backed open source / Commercial open source / Foundation-led / Research institution / Other / Unknown.
-- Included repositories and their canonical URLs:
-- Excluded repositories or components and the reason for exclusion:
-- Sample selection rationale:
+- Project name and canonical reference:
+- Project owner, steward, or governance body:
+- Organizational relationship, if established:
+- Evidence for ownership or organizational relationship:
+- Included repositories, packages, services, or components:
+- Excluded entities and reasons:
+- Unit of analysis: Project / Repository / Organization / Component / Other.
 - Observation start and current cutoff:
-- Observation timezone:
-- Unit of analysis: Project / Repository / Organization / Component.
+- Timezone:
 
-## Observation scope
+Record an organizational relationship as a source-backed relationship, not an inferred label. If ownership, sponsorship, governance, or control cannot be established, state Unknown.
 
-Select only dimensions that are actually observed and define the evidence source for each:
+## Entity and relationship register
 
-- Repository activity: Issues, PRs, commits, reviews, releases.
-- Software change: Architecture, source tree, interfaces, dependencies, configuration.
-- Maintenance: Backlog, response, review, release, deprecation, security or reliability notices.
-- Collaboration: Contributor roles and observable review or handoff activity.
-- Governance: Public policies, decision records, maintainer responsibilities.
-- Adoption or use: Only when supported by an appropriate public or authorized source.
+| Entity ID | Entity type | Canonical identity | Relationship to project | Evidence |
+|---|---|---|---|---|
+| Stable local reference | Organization / Repository / Package / Service / Release / Other | Exact URI or identifier | Maintained by / governed by / included in / depends on / distributed through / other | Evidence record ID |
 
-## Baseline and observation periods
+Use exact repository and package identities. Record the source for each material relationship.
 
-- Baseline snapshot and its exact identity:
-- Baseline date and timezone:
+## Observation design
+
+- Research question or observation purpose:
+- Included dimensions: Software change / Maintenance / Governance / Collaboration / Release and distribution / Dependency / Service operation / Adoption / Other.
+- Sources and collection method:
+- Inclusion and exclusion rules:
+- Baseline snapshot and identity:
 - Current observation window:
 - Previous comparable window:
-- Collection method and coverage:
-- Known gaps or changes in collection method:
+- Collection coverage and known gaps:
+- Metric definitions and denominators, if used:
 
-Keep raw event counts, deduplicated observations, derived measures, and displayed summaries separate. Do not combine different measurement sources without documenting their definitions.
+Select only dimensions supported by available sources. Do not turn the full list into mandatory fields.
 
-## Observed changes
+## Longitudinal observation log
 
-| Event time | Change category | Exact subject identity | Source evidence | State at cutoff |
-|---|---|---|---|---|
-| Record source event time | Describe the observed change | Repository, PR, commit, release, dependency, or policy identity | Exact evidence reference | Current verified state |
+| Event time | Entity ID | Change or state transition | Source evidence ID | Collected at | State at cutoff |
+|---|---|---|---|---|---|
+| Source event time | Exact entity reference | Source-supported change | Evidence record ID | Collection timestamp | Verified current state or Unknown |
 
-## Current project state
+Keep event time, collection time, and state-at-cutoff distinct. Keep raw event counts, normalized observations, derived measures, and displayed summaries separate.
 
-Describe only the state supported by the collected sources:
+## Current observed state
 
-- Active development and release state:
-- Open work and maintenance backlog:
-- Dependency and interface changes:
-- Governance or collaboration changes:
-- Known service or workflow disruptions:
+Summarize only what the collected evidence supports:
+
+- Development and release activity:
+- Open work and maintenance state:
+- Architecture, interface, and dependency changes:
+- Governance and decision records:
+- Collaboration and contribution processes:
+- Distribution, service operation, or adoption evidence, if collected:
 - Unknown or unobserved dimensions:
 
-Do not infer project health from activity volume alone. Low activity may reflect stability, inactivity, a different release cadence, or missing data; additional evidence is needed to distinguish these explanations.
-
-## AI participation evidence
-
-- Participation status: Directly observed / Explicitly declared by a source / Supported inference / Not observed / Unknown.
-- Identified AI system or tool:
-- Identified activity or artifact:
-- Exact evidence:
-- Attribution limitations:
-
-Not observed means that the current collection did not establish participation. It does not prove that AI was never used.
+Do not infer project health from activity volume alone. CHAOSS metrics are context-dependent; repository roles, automation, release practices, and project purpose affect interpretation. Do not use this record to rank individual contributors or measure their productivity.
 
 ## Analysis and follow-up
 
 - Changes that persist across observation periods:
-- Changes that appear temporary:
-- Competing explanations:
+- Temporary or isolated changes:
+- Alternative explanations:
+- Evidence needed to distinguish them:
 - Questions for the next observation:
-- Additional sources required:
-- Reproduction or audit instructions:
+- Re-check or replication procedure:
+
+## Optional relationship to AI runtime research
+
+Complete only when an identifiable runtime event or artifact is traceable to this project.
+
+- Runtime evidence ID:
+- Runtime system/run/trace reference:
+- Artifact identity:
+- Repository/commit/PR/release reference:
+- Evidence establishing the connection:
+- Relationship status: Candidate / Evidence-linked / Unresolved / Rejected.
+
+Do not include a default AI-participation field in software ecosystem observations. Do not infer AI use from repository activity, a PR description, or a project statement without supporting evidence.
 
 ## Reporting boundary
 
-State which repositories, time periods, event types, and organizational relationships this record covers. Do not generalize beyond the sample without a separate sampling and comparison design.
+State which entities, relationships, sources, time periods, and dimensions this record covers. Do not generalize beyond the observed sample without a separate sampling and comparison design.

@@ -1,87 +1,122 @@
 # Repository Weekly Report
 
-Use this template for one repository and one explicitly defined reporting window. The report is a software-ecosystem deliverable and does not require AI participation.
+Use this report for one repository and one explicit reporting window. It describes repository activity and state; it is not a project-health score or a developer-productivity report.
 
 ## Report identity
 
-- Repository: Owner and repository name.
-- Canonical URL:
-- Default branch observed:
-- Reporting period: Start and end timestamps.
-- Window rule: State whether the start is inclusive and the end exclusive.
-- Timezone used for the report:
+- Repository: Owner and full repository name.
+- Canonical repository URL:
+- Branch or repository scope observed:
+- Reporting window: Start and end timestamps.
+- Window rule: Start inclusive, end exclusive, unless otherwise stated.
+- Reporting timezone:
 - Generated at:
 - Data cutoff:
-- Collection status: Complete for stated scope / Partial / Failed / Unknown.
-- Collection method and source references:
+- Collection status: Complete / Partial / Failed / Unknown.
+- Source and collection method:
+- Workflow or report-run ID, if available:
 
-## Scope and metric definitions
+## Scope and collection
 
-List the GitHub object types and event types actually collected. For every metric, record its event timestamp, filters, exclusions, and deduplication rule.
+- Included object types: Issues / Pull requests / Releases / Commits / Other.
+- Excluded object types or events:
+- API or interface and version, if available:
+- Query parameters and filters:
+- Pagination coverage: Pages or cursors traversed; whether a next page remained.
+- Stable ordering or sort rule:
+- Retry, rate-limit, permission, and request errors:
+- Snapshot or ETag reference, if available:
 
-| Metric | Count | Event-time field and inclusion rule | Source query or evidence |
+Use the API's pagination links rather than assuming one response contains every record. Keep query parameters and sort rules stable across comparable collections. Record errors and incomplete pages; do not silently treat them as empty results.
+
+## Event metrics
+
+Count events by their event timestamp, not by the current state of the object. Keep Issues and pull requests distinct.
+
+| Event | Count | Event timestamp and inclusion rule | Source or evidence |
 |---|---:|---|---|
-| Issues opened | Record measured count | Use issue creation time within the reporting window; state exclusions | Link query or evidence |
-| Issues closed | Record measured count | Use close time within the reporting window; state reopened-item handling | Link query or evidence |
-| Pull requests opened | Record measured count | Use PR creation time within the reporting window; state draft handling | Link query or evidence |
-| Pull requests merged | Record measured count | Use merge time within the reporting window | Link query or evidence |
-| Releases published | Record measured count | Use publication time within the reporting window; define treatment of drafts and prereleases | Link query or evidence |
-| Other selected metric | Define before reporting | State the exact event time and filters | Link query or evidence |
+| Issues opened | Measured count | Issue created_at within the window | Query and evidence reference |
+| Issues closed | Measured count | Issue closed_at within the window | Query and evidence reference |
+| Pull requests opened | Measured count | PR created_at within the window | Query and evidence reference |
+| Pull requests merged | Measured count | PR merged_at within the window | Query and evidence reference |
+| Pull requests closed without merge | Measured count | PR closed_at within the window and no merge timestamp | Query and evidence reference |
+| Releases published | Measured count | Release publication timestamp within the window; state draft/prerelease handling | Query and evidence reference |
+| Other event | Define before counting | Exact timestamp, filters, exclusions, and deduplication rule | Query and evidence reference |
 
-Do not fill a count from an incomplete collection. Record Zero only when collection for the defined scope completed and no qualifying events were found. Otherwise use Partial, Unknown, or Failed and explain why.
+Do not treat PR closure as PR merge. Do not mix current open-item counts into event counts.
 
-## Executive summary
+## Point-in-time snapshot
 
-Summarize the most consequential source-supported changes during the reporting period. Link every material statement to an Issue, PR, Release, commit, workflow, or evidence record.
+State the exact cutoff at which current status was observed.
 
-## Activity
+| Snapshot measure | Count or item | Definition and cutoff | Source or evidence |
+|---|---:|---|---|
+| Open Issues | Measured count | State is open at cutoff | Query and evidence reference |
+| Open pull requests | Measured count | State is open at cutoff | Query and evidence reference |
+| Open unassigned Issues | Measured count | State is open and assignee list is empty at cutoff | Query and evidence reference |
+| Oldest open unassigned Issues | Exact items | Rank by creation time; calculate age at cutoff | Item links and evidence |
+
+A snapshot is not a count of events that occurred during the reporting window.
+
+## Optional responsiveness measures
+
+Include only when response events can be collected and classified reliably.
+
+- Eligible cohort and cohort start rule:
+- First response definition: First response from a contributor other than the opener.
+- Bot and automation handling:
+- Response-time calculation and timezone:
+- Responded item count:
+- Unanswered item count at cutoff:
+- Median response time; p90 if useful:
+- Denominator and exclusions:
+- Source and verification:
+
+Do not count the opener's own comment or an automated response as a human first response. Report unanswered items separately; do not silently remove them from the cohort.
+
+## Activity worth inspecting
 
 ### Issues
 
-List notable issues opened, closed, reopened, or changed during the period. Include the issue number, current state at cutoff, event time, and canonical link.
+List material Issues opened, closed, reopened, or updated during the window. Include the number, event time, state at cutoff, and canonical link.
 
 ### Pull requests
 
-List notable PRs opened, reviewed, updated, merged, or closed during the period. Distinguish opened from merged; do not treat them as the same event.
+List material PRs opened, reviewed, merged, or closed without merge. Include the PR number, event time, review/merge state at cutoff, and canonical link.
 
 ### Releases and repository changes
 
-List releases, default-branch changes, dependency updates, or other selected changes that fall within the declared scope.
+List releases, default-branch changes, dependency changes, or other changes only when they fall within the declared scope and have source references.
 
-## Items requiring attention
+## Follow-up
 
-Include only items that meet a stated rule, such as open and unassigned at cutoff, awaiting review, or unchanged for a defined duration.
-
-For each item record:
+For each item that meets a declared rule, record:
 
 - Exact Issue or PR link:
 - State at cutoff:
-- Assignee and review state as observed:
-- Age calculation and reference timestamp:
-- Rule that caused inclusion:
-- Why a maintainer may want to inspect it:
+- Assignee and review state at cutoff:
+- Age and reference timestamp:
+- Inclusion rule:
+- Why it may warrant maintainer attention:
 
-Do not label an item neglected, risky, or blocked unless the evidence and definition support that wording.
+Separate an explicit maintainer commitment or scheduled event from an analyst suggestion. Do not label an item neglected, risky, or blocked without evidence and a defined rule.
 
-## What to watch next
+## Verification and limitations
 
-List follow-up questions grounded in current records. Separate a scheduled event or explicit maintainer commitment from an analyst suggestion. Do not predict a release, merge, or resolution without a source.
+- Reconciliation sample: At least one displayed count or listed item checked against its source record.
+- Result: Match / Mismatch / Not verified, with explanation.
+- Collection gaps, inaccessible records, pagination issues, and API errors:
+- Comparability with the previous report: Same scope, query, timezone, event definitions, and collection coverage?
+- Report-generation process and any transformations:
+- Claims this report does not establish:
 
-## Empty-period and collection-failure handling
+## Empty period and failure handling
 
-- No qualifying activity: State that the collection completed for the declared scope and no qualifying events were found.
-- Partial collection: State which sources or pages were unavailable and which sections may be incomplete.
-- Failed collection: Report the failure and do not present missing counts as zero.
-- No attention items: State that no items matched the declared follow-up rules at cutoff.
+- **No qualifying activity** — use only when collection completed for the declared scope and no qualifying events were found.
+- **Partial collection** — identify missing sources, pages, fields, or periods.
+- **Failed collection** — report the failure; do not publish missing counts as zero.
+- **No follow-up items** — state that no items matched the declared rules at the cutoff.
 
-## Method, verification, and limitations
+## Conclusion
 
-- Verification sample: Link at least one metric or item to the corresponding GitHub source records.
-- Reconciliation result: State whether the displayed value matches the checked records and describe any discrepancy.
-- Coverage limitations: Identify unavailable event types, API limits, pagination gaps, or inaccessible records.
-- Comparability: State whether the previous report used the same window, timezone, filters, and collection method.
-- AI assistance: State whether AI was used to draft or interpret the report. Identify which parts were AI-assisted and how factual claims were checked.
-
-## Report conclusion
-
-State what changed, what remains to be followed up, and what the available evidence cannot establish. Avoid a single project-health score unless its definition and validation method are documented.
+State what changed, what remains open, and what deserves follow-up. Do not infer overall project health, developer productivity, adoption, or organizational impact from repository activity alone.

@@ -1,97 +1,97 @@
 # Research Case
 
-Use this template to define and document one bounded research case. A case may belong to either research track. Select Cross-track only when evidence supports a specific relationship between the tracks.
+Use one case to define a bounded research question and connect its claims to evidence. A case belongs to one primary research track. A relationship to the other track is optional and must be evidence-linked.
 
 ## Case definition
 
 - Case ID:
-- Case title:
-- Research track: Software Ecosystem Observation / AI Systems Runtime Research / Cross-track.
-- Case status: Planned / Collecting evidence / Under analysis / Completed / Inconclusive / Stopped.
-- Research question: State one answerable question.
-- Why this case was selected: Explain its relevance without claiming it represents a wider population.
-- Scope: Define included systems, projects, actors, events, and exclusions.
-- Observation period: Start, end, timezone, and cutoff.
-- Unit of analysis: Repository / Project / Organization / AI system / Runtime episode / Artifact / Other.
+- Title:
+- Primary track: Software Ecosystem Observation / AI Systems Runtime Research.
+- Status: Planned / Collecting / Under analysis / Completed / Inconclusive / Stopped.
+- Research question:
+- Purpose and decision or knowledge need:
+- Responsible researcher or team:
+- Independent reviewer, if applicable:
 
-## Subjects and context
+## Subject and scope
 
-- Organization or operating context:
-- Project and repository identities:
-- AI system identity, if relevant:
-- Roles and authority boundaries, if relevant:
-- Environment and constraints:
-- Known changes during the observation period:
+- Subject identity and canonical references:
+- Organizational or operating context, if relevant:
+- Unit of analysis: Project / Repository / Organization / AI system / Runtime episode / Artifact / Other.
+- Included subjects, events, and period:
+- Exclusions and rationale:
+- Observation start and end:
+- Timezone and data cutoff:
+- Known changes to the subject or environment during the period:
 
-Use stable identifiers and exact source links. If a subject is not relevant to this case, state Not applicable. If its identity cannot be established, state Unknown.
+Do not claim that a repository represents an entire project, or that one case represents a wider population, without a sampling rationale.
 
 ## Method
 
-- Data sources:
-- Collection procedures:
+- Data sources and access basis:
+- Collection procedure:
 - Inclusion and exclusion rules:
-- Event-time and collection-time rules:
-- Metrics and operational definitions:
-- Comparison or baseline:
+- Sampling or selection method:
+- Metric definitions, formulas, units, and denominators, if used:
+- Baseline or comparison condition, if used:
 - Verification procedure:
-- Reproduction instructions:
+- Known method or coverage changes:
 
-Do not describe a method as executed unless there is evidence that it was executed.
+Describe a method as executed only when execution evidence exists. Distinguish planned work from completed collection.
 
-## Evidence index
+## Claim and evidence ledger
 
-List evidence records by Evidence ID and explain which part of the question each record supports. Keep direct source observations separate from analyst interpretation.
+Create a row for each material claim. Link evidence records rather than copying source content into the case.
 
-| Evidence ID | Source and locator | Observation supported | Limitation |
-|---|---|---|---|
-| Add one verified evidence record per row | Exact source reference | What the source directly supports | Missing scope or caveat |
+| Claim ID | Claim | Supporting Evidence IDs | Contradicting Evidence IDs | Claim status |
+|---|---|---|---|---|
+| Stable case-local ID | Concise, testable statement | Evidence record IDs | Evidence record IDs or None found within scope | Observed / Source-reported / Derived / Supported inference / Hypothesis / Unresolved |
 
-## Timeline
+If no contradictory evidence was found, state that the declared search was completed and none was found; do not imply that no counter-evidence exists anywhere.
 
-| Time | Event or state change | Subject identity | Evidence ID |
-|---|---|---|---|
-| Record the event time and timezone | Describe the source-supported event | Link the exact project, system, run, or artifact | Link the evidence record |
-
-## Findings
+## Findings and analysis
 
 ### Direct observations
 
-List findings that can be checked against the evidence index.
+List observations that can be checked against the evidence ledger.
 
-### Analysis
+### Derived results
 
-Explain patterns, differences, or plausible mechanisms. Identify which statements are interpretations rather than direct observations.
+Record calculations, formulas, units, denominators, and missing-data handling.
+
+### Interpretation
+
+Explain patterns or plausible mechanisms. Identify statements that go beyond direct observations.
 
 ### Alternative explanations
 
-Record other explanations consistent with the evidence and what would distinguish them.
+Record credible alternatives and the evidence that could distinguish them.
 
-### Unresolved questions
+### Conclusion
 
-State what cannot yet be answered and what additional evidence would be needed.
+Answer the research question at the strength supported by the evidence. Avoid causal claims unless the design supports them.
 
-## Cross-track linkage
+## Optional relationship to the other research track
 
-Complete this section only when relevant.
+Complete only when a specific relationship is relevant.
 
-- Linkage status: Not applicable / Candidate / Evidence-linked / Rejected / Unresolved.
+- Relationship status: Not applicable / Candidate / Evidence-linked / Rejected / Unresolved.
+- Primary-track evidence IDs:
+- Other-track evidence IDs:
 - Shared subject or artifact identity:
-- Runtime evidence reference:
-- Ecosystem evidence reference:
-- Linkage basis: Identify the exact run, artifact, commit, PR, release, or other traceable relationship.
-- Missing link in the evidence chain:
+- Traceable relationship: Run / Trace / Span / Artifact / Commit / PR / Release / other.
+- Evidence that establishes the link:
+- Missing link or unresolved attribution:
 
-Do not link cases solely because they concern the same repository or occurred near the same time. If one side has no evidence, keep that side unclaimed.
+Do not create a third track label. Do not link cases merely because they concern the same repository or occurred near the same time.
 
-## Conclusion and limits
+## Limits and outputs
 
-- Conclusion answering the research question:
-- Claim strength: Directly observed / Supported inference / Hypothesis / Inconclusive.
-- Population or generalization limits:
-- Causal claims: State whether the design supports them. If not, do not make them.
-- Data and method limitations:
+- Population and generalization limits:
+- Data, access, privacy, and method limitations:
+- Unresolved questions:
 - Follow-up observation or replication:
+- Existing outputs and exact locations:
+- Planned outputs, clearly marked as planned:
 
-## Outputs
-
-List only outputs that exist and can be opened or inspected, such as a report, dataset, reproducible query, experiment record, or public artifact. Mark planned outputs as planned, not completed.
+Use explicit absence states from the template catalogue. Do not present a planned report, dataset, experiment, or archive as an existing output.

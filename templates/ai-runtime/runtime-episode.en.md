@@ -1,121 +1,144 @@
 # AI Runtime Episode Record
 
-Use one record for one identifiable execution episode. An episode may contain multiple model turns, tool calls, retries, human interventions, and state transitions. Do not reconstruct missing events as if they were observed.
+Use one record for one identifiable execution episode. The record describes observed runtime behavior, not what the system was expected or instructed to do. Preserve failed, blocked, cancelled, and incomplete executions.
 
-## Episode identity and execution boundary
+## Episode identity and capture
 
-- Episode ID:
+- Orbis episode ID:
 - Research case ID:
-- Task or request identity:
-- Execution start and end:
-- Timestamp timezone and clock source:
-- Execution environment: Local sandbox / Shared environment / Staging / Production / Other.
-- Environment ownership and access class:
-- Execution status: Completed / Partially completed / Failed / Blocked / Cancelled / Timed out / Unknown.
-- Collection coverage: Full trace for stated scope / Partial trace / Summary only / No trace.
+- Task or request reference:
+- Source run/execution ID, if supplied:
+- Trace ID, if instrumented:
+- Start and end timestamps:
+- Timezone and clock source:
+- Execution environment: Local / Shared / Staging / Production / Other.
+- Execution status: Completed / Partial / Failed / Blocked / Cancelled / Timed out / Unknown.
+- Capture coverage: Full for stated scope / Partial / Summary only / No trace.
+- Collection method and collected-at time:
 
-## Organizational context
+Do not invent provider, session, trace, or span identifiers. If the runtime does not expose an identifier, state that it is unavailable. An Orbis episode ID identifies this record; it is not an upstream run ID.
 
-- Organization or project context:
-- User or operator role:
+## Organizational and authority context
+
+- Organization, project, or operating context:
+- Intended use and task context:
+- Operator/user role:
+- Accountable system owner or responsible role, if known:
 - Agent role:
-- Relevant authority and permission boundary:
-- Approval requirements:
-- Human handoff or escalation path:
-- External dependencies:
-- Applicable policies or task constraints:
-- Context not available to the observer:
+- Permission boundary and available capabilities:
+- Approval or escalation requirement:
+- Human oversight role and handoff path, if applicable:
+- External systems or dependencies:
+- Relevant policies or task constraints:
+- Context unavailable to the observer:
 
-Do not include private organizational data or credentials. Use stable references to access-controlled records.
+Record roles and authority only to the level needed to interpret the episode. Do not publish private organizational information or credentials.
 
-## AI system identity
+## Executed system identity
 
-Record enough configuration to distinguish the system that actually ran from another system with the same display name.
+Record exact identities when they affect interpretation or reproduction.
 
-- Model provider and model identity:
-- Model release or deployment identifier, if exposed:
-- Agent or application identity:
-- Agent framework and release or commit:
-- Harness configuration identity:
+- Model provider and model identifier:
+- Model deployment/release identifier, if exposed:
+- Agent/application identity:
+- Framework and deployment or commit identity:
+- Harness and configuration reference:
 - System code commit or deployment identity:
-- Context and memory configuration reference:
+- Context assembly policy/configuration reference:
+- Memory system and policy reference:
 - Tool registry and tool identities:
-- Tool release or API version where relevant:
+- Tool API/release identifiers, where relevant:
 - Runtime and execution environment:
 - Relevant sampling, retry, timeout, and concurrency settings:
-- Configuration fields that were unavailable:
+- Unknown or unavailable configuration fields:
 
-Do not copy full private prompts, memory contents, credentials, or sensitive tool arguments into a public record. Record safe configuration identifiers and restricted evidence references instead.
+Do not substitute a model family name for the actual deployed model identifier when a more specific identity is available.
 
-## Task and acceptance conditions
+## Context, memory, and state continuity
 
-- Task objective:
-- Input source references:
-- Required output or artifact:
-- Acceptance criteria defined before execution:
-- Prohibited actions or constraints:
-- Expected human approval points:
-- Definition of a valid terminal state:
+Record references and operations, not sensitive content.
+
+- Input/task source references:
+- Context sources or retrieved artifact IDs:
+- Context selection/assembly method:
+- Memory operations observed: Read / Search / Write / Update / Delete / None observed.
+- Memory source or record references, if safe to disclose:
+- Session/conversation identifier, only if supplied by the system:
+- State/checkpoint identifier:
+- State persisted across turns or runs:
+- Resume/recovery reference:
+- Missing state or continuity evidence:
+
+Do not copy raw prompts, user messages, private memory records, or retrieved sensitive content into a public record. Prefer safe metadata and access-controlled references.
 
 ## Ordered runtime events
 
-Record events in observed order. Use one row per event and preserve the original event identity where available.
+Use one row per observed event. Preserve source event identifiers and parent/child relationships when available.
 
-| Sequence | Event time | Actor | Event or action | Input reference | Output or artifact reference | State before and after | Authorization or human decision | Evidence ID |
-|---|---|---|---|---|---|---|---|---|
-| Record observed sequence | Exact timestamp | Model / Agent / Tool / Human / Runtime / External system | Describe the observed event | Safe source reference | Safe result reference | Record the observed transition or Unknown | Record approval, denial, modification, or Not applicable | Link evidence |
+| Sequence | Event time | Trace/span/parent ID | Actor and operation | Attempt and outcome | State transition | Authorization or human decision | Artifact/evidence reference |
+|---|---|---|---|---|---|---|---|
+| Observed order | Exact timestamp | Source IDs or Unavailable | Model / Agent / Workflow / Tool / Human / Runtime / External system | Requested / Attempted / Executed / Succeeded / Failed / Cancelled | State before → after, or Unknown | Allowed / Denied / Modified / Escalated / Not applicable | Exact safe reference |
 
-Distinguish a requested tool call from an executed tool call, and an attempted action from a confirmed side effect. Record retries and duplicate attempts separately.
+Distinguish:
+- a proposed or requested tool call from an executed call;
+- an attempted action from a confirmed external side effect;
+- a successful tool response from verified task completion;
+- a retry from a new logical operation;
+- a sub-agent or workflow transfer from an ordinary tool response.
 
-## Human intervention and handoff
+Record failed attempts and retries; do not collapse them into one success event. If no trace instrumentation exists, use a clearly identified event sequence rather than fabricated trace IDs.
 
-- Intervention occurred: Yes / No / Unknown.
-- Intervention trigger:
+## Human intervention and control
+
+- Intervention status: Observed / Not observed / Unknown.
+- Trigger and policy boundary:
 - Human role:
 - Decision: Approved / Denied / Modified / Took over / Requested clarification / Other.
-- Decision time:
-- State presented to the human:
-- State after the decision:
+- Decision timestamp:
+- Information and state presented to the human:
+- Runtime behavior after the decision:
 - Handoff recipient and acceptance evidence:
-- Work remaining after handoff:
+- Remaining work and owner after handoff:
 
-A handoff is not complete merely because a message was sent. Record acceptance or continued ownership only when there is evidence.
+A message sent to a person is not proof that the person accepted responsibility. Record the acceptance event or state that it is unknown.
 
-## Outcome and verification
+## Outcome and independent verification
 
-- Reported outcome by the AI system:
+- AI-reported outcome:
 - Observed terminal state:
-- Artifact identity and location:
-- Verification procedure:
+- Required artifact and exact identity:
+- Acceptance criteria defined before execution:
+- Verification procedure and verifier:
 - Verification result: Passed / Failed / Partial / Not run / Unknown.
-- Independent reviewer or verifier:
-- Downstream acceptance or use evidence:
-- Follow-up maintenance or correction evidence:
+- Downstream acceptance or use evidence, if available:
+- Follow-up correction or maintenance evidence:
 
-Keep the AI's completion statement separate from independently verified completion. A successful tool response does not by itself prove that the task's acceptance criteria were met.
+Keep the system's completion claim separate from independently verified completion.
 
-## Failure, retry, and recovery
+## Failure, recovery, and limits
 
-Record each failure or interruption, its observed trigger, recovery action, and final state. If no failure was observed, state that the collected trace contains no observed failure; do not claim that the system is failure-free.
-
-## Analysis and limits
-
-- Directly observed behavior:
-- Interpretation:
-- Alternative explanations:
+- Failure, interruption, or unexpected behavior:
+- Observed trigger and error classification:
+- Retry, rollback, checkpoint, or recovery action:
+- Final state after recovery:
 - Missing events or trace gaps:
-- Claims this episode supports:
-- Claims this episode does not support:
-- Privacy and retention constraints:
+- Directly observed behavior:
+- Interpretation and alternative explanations:
+- Claims this episode supports and does not support:
+- Privacy, access, and retention restrictions:
+
+If no failure appears in the collected trace, state only that no failure was observed within the captured scope.
 
 ## Optional software-ecosystem linkage
 
-Complete only if the episode produced an identifiable artifact that can be followed in the software ecosystem.
+Complete only when this execution produced an identifiable artifact that can be followed in the software ecosystem.
 
-- Artifact identity:
-- Repository, Issue, PR, Commit, or Release reference:
-- Evidence connecting this episode to the artifact:
-- Subsequent review, revision, acceptance, rejection, merge, release, or maintenance evidence:
+- Artifact ID, URI, or digest:
+- Repository and commit/PR/release reference:
+- Evidence connecting this run to the artifact:
+- Subsequent review, acceptance, rejection, merge, release, or maintenance evidence:
 - Linkage status: Candidate / Evidence-linked / Unresolved / Rejected.
 
-Do not infer a repository contribution from a runtime trace without an artifact link, and do not infer a runtime episode from a PR without execution evidence.
+## Observability mapping note
+
+When OpenTelemetry is available, preserve trace, span, parent, operation, status, and error relationships using the instrumentation's actual identifiers. The current GenAI semantic conventions are marked Development; treat them as an interoperability reference, not a stable mandatory schema. Sensitive content capture should remain disabled by default unless explicitly authorized.

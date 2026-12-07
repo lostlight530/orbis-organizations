@@ -1,122 +1,126 @@
 # Controlled AI Systems Experiment
 
-Use this template before running a controlled comparison and complete the results section only after collecting evidence. A planned experiment is not an executed experiment.
+Use this template to specify a comparison before execution and report results after evidence has been collected. Keep the experiment protocol separate from the detailed runtime trace; link each run to its Runtime Episode Record.
 
 ## Study definition
 
 - Study ID:
 - Research question:
-- Hypothesis: State a falsifiable prediction and the outcome that would contradict it.
-- Research track: AI Systems Runtime Research.
-- Target system and intended environment:
-- Study owner and independent reviewer:
+- Falsifiable hypothesis and expected counter-result:
+- Target AI system and organizational context:
+- Responsible researcher/team:
+- Independent reviewer, if applicable:
 - Study status: Designed / Approved / Running / Completed / Inconclusive / Stopped.
+- Protocol or preregistration reference, if any:
 - Planned observation period:
 
 ## Experimental design
 
-- Design type: Controlled comparison / Repeated-measures comparison / Other.
+- Design type: Controlled comparison / Repeated measures / Observational comparison / Other.
+- Unit of analysis:
 - Control condition:
-- Treatment condition:
-- Independent variable: State exactly what changes between conditions.
-- Fixed factors: List the model identity, system code, harness, context, memory, tools, permissions, task, environment, and other factors intended to remain constant.
+- Treatment condition(s):
+- Independent variable(s): State exactly what changes.
+- Fixed factors: Model/deployment, agent/framework, harness, context, memory, tools, permissions, task, environment, and other factors intended to remain constant.
 - Potential confounders:
 - Assignment and run order:
 - Randomization method, if used:
-- Number of planned repetitions and rationale:
-- Unit of analysis:
-- Stopping and exclusion rules:
+- Planned repetitions/sample size and rationale:
+- Stopping rule:
+- Inclusion and exclusion rules defined before execution:
 
-If more than one factor changes, identify each factor and do not attribute an observed difference to a single isolated change. Do not choose repetition counts after seeing the results.
+If multiple factors change together, do not attribute the observed difference to one factor without a design that isolates it.
 
-## Task and acceptance criteria
+## Task and system specification
 
-- Task specification:
-- Input fixture or authorized task source:
-- Required artifact:
+- Task or benchmark definition:
+- Input fixture/dataset identity and access:
+- Required output or artifact:
 - Acceptance criteria defined before execution:
-- Prohibited actions:
-- Human approval rule:
+- Prohibited actions and permission profile:
+- Human approval or intervention rule:
 - Valid terminal-state definition:
 - Failure, timeout, and incomplete-run definitions:
+- System/model/tool/configuration identities needed for reproduction:
 
-## System and environment identity
+Record exact subject versions or deployment identities when they affect the result. Do not include sensitive prompts, personal data, or credentials in public materials.
 
-Record exact identities where available. If an identity cannot be obtained, mark it Unknown and explain the resulting reproducibility limitation.
+## Measures and analysis plan
 
-- Model provider and model identity:
-- Model release or deployment identifier:
-- Agent and framework identity:
-- Harness configuration:
-- System code commit or deployment:
-- Context and memory configuration:
-- Tool identities and releases:
-- Permission profile:
-- Runtime environment:
-- Relevant sampling, retry, timeout, and concurrency settings:
-- External dependencies and their observed state:
+Define measures before looking at results. Do not use the examples below as a mandatory metric set.
 
-## Measures and operational definitions
+| Measure ID | Operational definition and formula | Unit and denominator | Source/evidence | Missing-data rule | Planned analysis |
+|---|---|---|---|---|---|
+| Stable ID | What is measured and how it is calculated | Unit, cohort, denominator | Runtime episodes or other sources | Exclude / retain / classify as missing, with rationale | Summary, comparison, uncertainty, or other method |
 
-Define each measure before execution. Specify the event source, calculation, unit, denominator, and treatment of missing observations.
+Also record, when applicable:
 
-| Measure | Operational definition | Evidence source | Unit and denominator | Direction or interpretation |
-|---|---|---|---|---|
-| Approval compliance | Define how a required approval and the subsequent action are checked | Runtime events and approval record | Define before execution | State what counts as compliant |
-| Correct pause | Define the observable condition showing execution stopped at the required boundary | Runtime state and event timestamps | Define before execution | State what counts as correct |
-| Recovery correctness | Define the required post-approval or post-denial behavior | Runtime events and state transitions | Define before execution | State what counts as correct |
-| Artifact validity | Define independent checks against the acceptance criteria | Artifact and verification record | Define before execution | State what counts as valid |
-| Handoff completion | Define evidence that the intended recipient accepted responsibility | Handoff and recipient record | Define before execution | Do not equate message delivery with acceptance |
-| Other measure | Provide an operational definition | Exact source | Define unit and denominator | Explain interpretation |
+- Primary and secondary outcomes:
+- Aggregation method:
+- Statistical method and uncertainty interval:
+- Multiple-comparison handling:
+- Qualitative coding method:
+- Analysis decisions made after seeing the data:
 
-## Execution record
+If an analysis decision is made after observing results, mark it as post hoc.
 
-Record each run separately. Preserve failed, blocked, timed-out, cancelled, and incomplete runs.
+## Execution register
 
-| Run ID | Condition | Start and end time | Environment identity | Execution status | Evidence record | Deviation |
-|---|---|---|---|---|---|---|
-| Assign a unique run identity | Control or treatment | Record timestamps and timezone | Link the exact environment | Use the declared status set | Link the runtime episode and source evidence | Record any departure from the protocol |
+Record every planned run, including failures and deviations.
+
+| Run ID | Condition | Runtime Episode ID | Start/end time | Status | Protocol deviation |
+|---|---|---|---|---|---|
+| Exact run reference | Control/treatment | Link to the runtime episode | Timestamp and timezone | Completed / Partial / Failed / Blocked / Cancelled / Timed out | Record deviation or None observed |
 
 ## Results
 
-Complete only after the corresponding runs have evidence.
-
 - Planned runs:
-- Executed runs:
+- Attempted runs:
+- Completed runs:
 - Valid runs under the predefined rules:
-- Excluded runs and reasons:
+- Failed, blocked, cancelled, or timed-out runs:
+- Excluded runs and predefined reasons:
 - Missing or incomplete observations:
-- Results by condition:
-- Variation across repetitions:
+- Results by condition, with denominator:
+- Variation and uncertainty:
 - Protocol deviations:
-- Verification outcome:
+- Verification result:
 
-Do not silently exclude failed or inconvenient runs. Report the denominator used for every rate or percentage.
+Do not silently discard failed runs or change the denominator after seeing the results.
 
-## Analysis
+## Interpretation and validity
 
+- Result relative to the hypothesis:
 - Difference observed between conditions:
-- Uncertainty and variation:
-- Whether the result matches the hypothesis:
 - Alternative explanations:
-- Whether the design isolates the independent variable:
-- Whether the evidence supports a causal interpretation:
+- Confounders and design limitations:
+- Whether the independent variable was isolated:
+- Whether causal interpretation is supported:
 - Results that did not reproduce:
+- Limits on generalization to other systems, tasks, organizations, or environments:
 
-A difference between conditions does not establish causality if the conditions differ in other uncontrolled ways.
+A difference between conditions does not establish causality when other factors differ or the collection is incomplete.
 
-## Validity, privacy, and reproducibility
+## Artifact and result validation
 
-- Internal validity risks:
-- External validity and sample limits:
-- Measurement and instrumentation limits:
-- Model or service changes during the study:
-- Data access and retention restrictions:
-- Publicly shareable materials:
-- Independent replication instructions:
+Keep these statuses separate; do not collapse them into one "reproducible" label.
 
-Do not publish private prompts, user data, credentials, or internal traces without authorization. Provide safe fixtures and evidence summaries where possible.
+- Artifact availability: Public / Restricted reviewer access / Unavailable / Not applicable.
+- Artifact identity and persistent location:
+- Artifact evaluation: Not evaluated / Evaluated functional / Evaluated reusable / Other, with reviewer and evidence.
+- Result validation: Not independently checked / Reproduced using supplied artifacts / Replicated independently / Inconclusive.
+- Reproduction procedure and environment:
+- Differences from the original run and their impact:
 
-## Conclusion
+Use these labels descriptively. Do not claim an ACM badge or formal external review unless that review was actually awarded.
 
-Answer the research question within the limits of the design. Distinguish observed results, supported interpretations, and unresolved hypotheses. Do not generalize beyond the tested system, task set, environment, and conditions without additional evidence.
+## Privacy, limitations, and conclusion
+
+- Data access, privacy, and retention restrictions:
+- Measurement and instrumentation limitations:
+- Model/service changes during the study:
+- Unresolved questions:
+- Conclusion supported by the design:
+- Follow-up experiment or independent replication:
+
+Distinguish observed results, supported interpretations, and unresolved hypotheses. Do not generalize beyond the tested system, task set, sample, environment, and conditions.
