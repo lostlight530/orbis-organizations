@@ -1,0 +1,19 @@
+# Observation Record
+
+Use one record for a bounded observation or defined batch — preserve source identity and collection lineage
+
+- Observation ID, case ID, protocol ID, and revision
+- Primary track, subject ID, and unit of analysis
+- Observation window, data cutoff, and timezone
+- Collection status: Complete / Partial / Failed / Blocked / Unknown
+- Evidence IDs, canonical source, source object ID, and immutable reference
+- Source event time, observed at, retrieved at, and collected at
+- Collection method, query, filters, sampling, and pagination coverage
+- Raw observation or secure artifact reference
+- Directly observed and source-reported fields
+- Normalization, transformation, deduplication, and exclusion rules
+- Derived values, formulas, units, denominators, and missing-data treatment
+- Verification procedure, verifier, result, and time
+- Coverage gaps, alternative explanations, and re-collection procedure
+
+Never overwrite raw source evidence with normalized or derived values — successful retrieval does not establish complete coverage

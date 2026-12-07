@@ -1,37 +1,37 @@
 # Repository Weekly Report
 
-Use this report for one repository and one explicit reporting window. It describes repository activity and state; it is not a project-health score or a developer-productivity report.
+Use this report for one repository and one explicit reporting window. It describes repository activity and state; it is not a project-health score or a developer-productivity report
 
 ## Report identity
 
-- Repository: Owner and full repository name.
+- Repository: Owner and full repository name
 - Canonical repository URL:
 - Branch or repository scope observed:
-- Reporting window: Start and end timestamps.
-- Window rule: Start inclusive, end exclusive, unless otherwise stated.
+- Reporting window: Start and end timestamps
+- Window rule: Start inclusive, end exclusive, unless otherwise stated
 - Reporting timezone:
 - Generated at:
 - Data cutoff:
-- Collection status: Complete / Partial / Failed / Unknown.
+- Collection status: Complete / Partial / Failed / Unknown
 - Source and collection method:
 - Workflow or report-run ID, if available:
 
 ## Scope and collection
 
-- Included object types: Issues / Pull requests / Releases / Commits / Other.
+- Included object types: Issues / Pull requests / Releases / Commits / Other
 - Excluded object types or events:
 - API or interface and version, if available:
 - Query parameters and filters:
-- Pagination coverage: Pages or cursors traversed; whether a next page remained.
+- Pagination coverage: Pages or cursors traversed; whether a next page remained
 - Stable ordering or sort rule:
 - Retry, rate-limit, permission, and request errors:
 - Snapshot or ETag reference, if available:
 
-Use the API's pagination links rather than assuming one response contains every record. Keep query parameters and sort rules stable across comparable collections. Record errors and incomplete pages; do not silently treat them as empty results.
+Use the API's pagination links rather than assuming one response contains every record. Keep query parameters and sort rules stable across comparable collections. Record errors and incomplete pages; do not silently treat them as empty results
 
 ## Event metrics
 
-Count events by their event timestamp, not by the current state of the object. Keep Issues and pull requests distinct.
+Count events by their event timestamp, not by the current state of the object. Keep Issues and pull requests distinct
 
 | Event | Count | Event timestamp and inclusion rule | Source or evidence |
 |---|---:|---|---|
@@ -43,11 +43,11 @@ Count events by their event timestamp, not by the current state of the object. K
 | Releases published | Measured count | Release publication timestamp within the window; state draft/prerelease handling | Query and evidence reference |
 | Other event | Define before counting | Exact timestamp, filters, exclusions, and deduplication rule | Query and evidence reference |
 
-Do not treat PR closure as PR merge. Do not mix current open-item counts into event counts. If counting each close/reopen transition, use timeline or event records. A resource's current closed_at field records its current or latest closure timestamp; it does not reconstruct every historical transition. If only resource fields are available, label the measure as items whose recorded close timestamp falls in the window, not as all closure events.
+Do not treat PR closure as PR merge. Do not mix current open-item counts into event counts. If counting each close/reopen transition, use timeline or event records. A resource's current closed_at field records its current or latest closure timestamp; it does not reconstruct every historical transition. If only resource fields are available, label the measure as items whose recorded close timestamp falls in the window, not as all closure events
 
 ## Point-in-time snapshot
 
-State the exact cutoff at which current status was observed.
+State the exact cutoff at which current status was observed
 
 | Snapshot measure | Count or item | Definition and cutoff | Source or evidence |
 |---|---:|---|---|
@@ -56,14 +56,14 @@ State the exact cutoff at which current status was observed.
 | Open unassigned Issues | Measured count | State is open and assignee list is empty at cutoff | Query and evidence reference |
 | Oldest open unassigned Issues | Exact items | Rank by creation time; calculate age at cutoff | Item links and evidence |
 
-A snapshot is not a count of events that occurred during the reporting window.
+A snapshot is not a count of events that occurred during the reporting window
 
 ## Optional responsiveness measures
 
-Include only when response events can be collected and classified reliably.
+Include only when response events can be collected and classified reliably
 
 - Eligible cohort and cohort start rule:
-- First response definition: First response from a contributor other than the opener.
+- First response definition: First response from a contributor other than the opener
 - Bot and automation handling:
 - Response-time calculation and timezone:
 - Responded item count:
@@ -72,21 +72,21 @@ Include only when response events can be collected and classified reliably.
 - Denominator and exclusions:
 - Source and verification:
 
-Do not count the opener's own comment or an automated response as a human first response. Report unanswered items separately; do not silently remove them from the cohort.
+Do not count the opener's own comment or an automated response as a human first response. Report unanswered items separately; do not silently remove them from the cohort
 
 ## Activity worth inspecting
 
 ### Issues
 
-List material Issues opened, closed, reopened, or updated during the window. Include the number, event time, state at cutoff, and canonical link.
+List material Issues opened, closed, reopened, or updated during the window. Include the number, event time, state at cutoff, and canonical link
 
 ### Pull requests
 
-List material PRs opened, reviewed, merged, or closed without merge. Include the PR number, event time, review/merge state at cutoff, and canonical link.
+List material PRs opened, reviewed, merged, or closed without merge. Include the PR number, event time, review/merge state at cutoff, and canonical link
 
 ### Releases and repository changes
 
-List releases, default-branch changes, dependency changes, or other changes only when they fall within the declared scope and have source references.
+List releases, default-branch changes, dependency changes, or other changes only when they fall within the declared scope and have source references
 
 ## Follow-up
 
@@ -99,12 +99,12 @@ For each item that meets a declared rule, record:
 - Inclusion rule:
 - Why it may warrant maintainer attention:
 
-Separate an explicit maintainer commitment or scheduled event from an analyst suggestion. Do not label an item neglected, risky, or blocked without evidence and a defined rule.
+Separate an explicit maintainer commitment or scheduled event from an analyst suggestion. Do not label an item neglected, risky, or blocked without evidence and a defined rule
 
 ## Verification and limitations
 
-- Reconciliation sample: At least one displayed count or listed item checked against its source record.
-- Result: Match / Mismatch / Not verified, with explanation.
+- Reconciliation sample: At least one displayed count or listed item checked against its source record
+- Result: Match / Mismatch / Not verified, with explanation
 - Collection gaps, inaccessible records, pagination issues, and API errors:
 - Comparability with the previous report: Same scope, query, timezone, event definitions, and collection coverage?
 - Report-generation process and any transformations:
@@ -112,11 +112,11 @@ Separate an explicit maintainer commitment or scheduled event from an analyst su
 
 ## Empty period and failure handling
 
-- **No qualifying activity** — use only when collection completed for the declared scope and no qualifying events were found.
-- **Partial collection** — identify missing sources, pages, fields, or periods.
-- **Failed collection** — report the failure; do not publish missing counts as zero.
-- **No follow-up items** — state that no items matched the declared rules at the cutoff.
+- **No qualifying activity** — use only when collection completed for the declared scope and no qualifying events were found
+- **Partial collection** — identify missing sources, pages, fields, or periods
+- **Failed collection** — report the failure; do not publish missing counts as zero
+- **No follow-up items** — state that no items matched the declared rules at the cutoff
 
 ## Conclusion
 
-State what changed, what remains open, and what deserves follow-up. Do not infer overall project health, developer productivity, adoption, or organizational impact from repository activity alone.
+State what changed, what remains open, and what deserves follow-up. Do not infer overall project health, developer productivity, adoption, or organizational impact from repository activity alone

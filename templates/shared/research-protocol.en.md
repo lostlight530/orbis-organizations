@@ -1,0 +1,21 @@
+# Research Protocol
+
+Define the study before collection or analysis begins — this is the prospective research contract, not a report of completed work
+
+- Protocol ID and revision
+- Primary research track
+- Research question and purpose
+- Falsifiable hypothesis and expected counter-result, if applicable
+- Claims the study is not designed to establish
+- Subject identity, organizational context, and unit of analysis
+- Included entities, events, period, and exclusions
+- Study design and sources with access basis
+- Collection method, query, filters, sampling, pagination, and failure handling
+- Measures, formulas, units, denominators, and missing-data treatment
+- Baseline, planned analysis, and validity threats
+- Verification, reconciliation, stop, and replication conditions
+- Privacy, access, retention, amendments, and deviations
+
+Define measures and decision rules before collection — do not add statistical tests, causal models, imputation, or composite scores unless the research question and design justify them
+
+An amendment must not silently rewrite rules used for earlier observations — preserve the prior revision and identify which revision governed each observation
