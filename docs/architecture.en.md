@@ -50,3 +50,11 @@ Prefer append-only history — correct errors through explicit correction, recon
 Keep planned work separate from completed work — preserve failed, blocked, partial, and inconclusive outcomes
 
 This repository defines research scope and reusable records — it does not claim to operate a collection service, AI runtime, instrumentation pipeline, database, automated verifier, or scheduled workflow
+
+## Public methodological references
+
+- [W3C PROV-DM](https://www.w3.org/TR/prov-dm/) — distinguish the artifact, the activity and the responsible actor; a provenance link is not evidence that every claim about the artifact is true
+- [AgentLogs v2](https://arxiv.org/abs/2608.29204v2) and [GH-AWTrace](https://arxiv.org/abs/2611.06866v1) — distinguish tasks, attempts, logs and outcomes; keep failed attempts and gaps visible
+- [Retrospective harness adaptation](https://arxiv.org/abs/2610.34938v1) — separate natural before-and-after observation from controlled comparison, and test whether a change actually reaches a later run
+
+These references inform record design; they do not imply adoption of their schemas, access to their logs, or verified Orbis runtime capabilities

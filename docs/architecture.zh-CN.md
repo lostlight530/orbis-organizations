@@ -50,3 +50,11 @@ UNKNOWN、NOT OBSERVED、NOT COLLECTED、UNAVAILABLE、RESTRICTED、PARTIAL、BL
 计划工作与已完成工作分开 — 保留失败、受阻、部分完成和无法得出结论的结果
 
 本仓库定义研究范围与可复用记录 — 不声称已经运行数据采集服务、AI Runtime、Instrumentation Pipeline、数据库、自动核验器或定时工作流
+
+## 公开方法参考
+
+- [W3C PROV-DM](https://www.w3.org/TR/prov-dm/)：区分产物、活动与责任主体；能追溯来源不代表关于产物的所有主张都为真
+- [AgentLogs v2](https://arxiv.org/abs/2608.29204v2) 与 [GH-AWTrace](https://arxiv.org/abs/2611.06866v1)：区分任务、尝试、日志和结果，保留失败尝试及覆盖缺口
+- [Harness 回顾式改进研究](https://arxiv.org/abs/2610.34938v1)：区分自然前后观测和受控比较，核验后续运行是否真正接触到变化
+
+参考仅用于记录设计，不代表采用其数据结构、有权访问其日志或已经验证 Orbis 运行能力

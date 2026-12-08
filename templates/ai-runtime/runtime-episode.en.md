@@ -2,7 +2,7 @@
 One identified attempt per record, including failed, blocked, cancelled and incomplete attempts
 
 ## Identity and coverage
-- Episode ID, task ID, repository scope and starting revision:
+- Episode ID, task ID, attempt link and starting revision:
 - Agent and available run, session or trace ID:
 - Relevant model, tool or configuration revision, if known:
 - Start, end, time zone and observation cutoff:
@@ -21,7 +21,9 @@ One identified attempt per record, including failed, blocked, cancelled and inco
 - Agent-reported result:
 - Acceptance criterion and target state:
 - Agent-led check, evidence and result:
-- Independently observed outcome, verifier, method and result:
+- Independent check, verifier role, method, result and evidence access, if performed:
 - Unverified effects and limits:
+
+Record whether the evidence was inspected by the same actor or by a separate verifier; an external receipt alone does not make a same-actor check independent
 
 Distinguish a request, actual execution, tool response, persistent effect and acceptance; do not infer missing events or invent run IDs; keep confidential inputs, raw traces and internal procedures out of public records

@@ -20,4 +20,4 @@ Define measures and decision rules before collection — do not add statistical 
 
 An amendment must not silently rewrite rules used for earlier observations — preserve the prior revision and identify which revision governed each observation
 
-Specify what will distinguish an agent claim from an observed effect if relevant Do not assume access to private operating procedures or execution records
+Specify what will distinguish an agent claim from an observed effect if relevant; do not assume access to private operating procedures or execution records

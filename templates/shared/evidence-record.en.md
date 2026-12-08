@@ -42,4 +42,6 @@ One record describes one identified source item or bounded observation — evide
 
 Do not invent upstream IDs — identify locally assigned identifiers as Orbis Evidence IDs — a source-reported statement is not independently verified merely because it has a canonical URL
 
-Keep execution evidence, evidence of effect and evidence of acceptance separate For public records, cite only approved material; a redacted reference does not make private evidence publicly verifiable
+Keep execution evidence, evidence of effect and evidence of acceptance separate; for public records, cite only approved material; a redacted reference does not make private evidence publicly verifiable
+
+Identify whether a reference is pinned to immutable content or is a live view read at the stated time; a live link alone is not a preserved historical observation

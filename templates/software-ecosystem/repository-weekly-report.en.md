@@ -1,6 +1,6 @@
 # Repository Weekly Report
 
-Use this report for one repository and one explicit reporting window; It describes repository activity and state; it is not a project-health score or a developer-productivity report
+Use this report for one repository and one explicit reporting window; it describes repository activity and state; it is not a project-health score or a developer-productivity report
 
 ## Report identity
 
@@ -27,23 +27,23 @@ Use this report for one repository and one explicit reporting window; It describ
 - Retry, rate-limit, permission, and request errors:
 - Snapshot or ETag reference, if available:
 
-Use the API's pagination links rather than assuming one response contains every record; Keep query parameters and sort rules stable across comparable collections; Record errors and incomplete pages; do not silently treat them as empty results
+Use the API's pagination links rather than assuming one response contains every record; keep query parameters and sort rules stable across comparable collections; record errors and incomplete pages; do not silently treat them as empty results
 
 ## Event metrics
 
-Count events by their event timestamp, not by the current state of the object; Keep Issues and pull requests distinct
+Count events by their event timestamp, not by the current state of the object; keep Issues and pull requests distinct
 
 | Event | Count | Event timestamp and inclusion rule | Source or evidence |
 |---|---:|---|---|
 | Issues opened | Measured count | Issue created_at within the window | Query and evidence reference |
-| Issues closed | Measured count | Issue closed_at within the window | Query and evidence reference |
+| Issues with a recorded closure timestamp | Measured count | Issue closed_at within the window | Query and evidence reference |
 | Pull requests opened | Measured count | PR created_at within the window | Query and evidence reference |
 | Pull requests merged | Measured count | PR merged_at within the window | Query and evidence reference |
 | Pull requests closed without merge | Measured count | PR closed_at within the window and no merge timestamp | Query and evidence reference |
 | Releases published | Measured count | Release publication timestamp within the window; state draft/prerelease handling | Query and evidence reference |
 | Other event | Define before counting | Exact timestamp, filters, exclusions, and deduplication rule | Query and evidence reference |
 
-Do not treat PR closure as PR merge; Do not mix current open-item counts into event counts; If counting each close/reopen transition, use timeline or event records; A resource's current closed_at field records its current or latest closure timestamp; it does not reconstruct every historical transition; If only resource fields are available, label the measure as items whose recorded close timestamp falls in the window, not as all closure events
+Do not treat PR closure as PR merge; do not mix current open-item counts into event counts; if counting each close/reopen transition, use timeline or event records; a resource's current closed_at field records its current or latest closure timestamp; it does not reconstruct every historical transition; if only resource fields are available, label the measure as items whose recorded close timestamp falls in the window, not as all closure events
 
 ## Point-in-time snapshot
 
@@ -72,17 +72,17 @@ Include only when response events can be collected and classified reliably
 - Denominator and exclusions:
 - Source and verification:
 
-Do not count the opener's own comment or an automated response as a human first response; Report unanswered items separately; do not silently remove them from the cohort
+Do not count the opener's own comment or an automated response as a human first response; report unanswered items separately; do not silently remove them from the cohort
 
 ## Activity worth inspecting
 
 ### Issues
 
-List material Issues opened, closed, reopened, or updated during the window; Include the number, event time, state at cutoff, and canonical link
+List material Issues opened, closed, reopened, or updated during the window; include the number, event time, state at cutoff, and canonical link
 
 ### Pull requests
 
-List material PRs opened, reviewed, merged, or closed without merge; Include the PR number, event time, review/merge state at cutoff, and canonical link
+List material PRs opened, reviewed, merged, or closed without merge; include the PR number, event time, review/merge state at cutoff, and canonical link
 
 ### Releases and repository changes
 
@@ -99,12 +99,13 @@ For each item that meets a declared rule, record:
 - Inclusion rule:
 - Why it may warrant maintainer attention:
 
-Separate an explicit maintainer commitment or scheduled event from an analyst suggestion; Do not label an item neglected, risky, or blocked without evidence and a defined rule
+Separate an explicit maintainer commitment or scheduled event from an analyst suggestion; do not label an item neglected, risky, or blocked without evidence and a defined rule
 
 ## Verification and limitations
 
 - Reconciliation sample: At least one displayed count or listed item checked against its source record
 - Result: Match / Mismatch / Not verified, with explanation
+- Coverage check: which indicators are complete and which checks only validate individual rows
 - Collection gaps, inaccessible records, pagination issues, and API errors:
 - Comparability with the previous report: Same scope, query, timezone, event definitions, and collection coverage?
 - Report-generation process and any transformations:
@@ -119,6 +120,6 @@ Separate an explicit maintainer commitment or scheduled event from an analyst su
 
 ## Conclusion
 
-State what changed, what remains open, and what deserves follow-up; Do not infer overall project health, developer productivity, adoption, or organizational impact from repository activity alone
+State what changed, what remains open, and what deserves follow-up; do not infer overall project health, developer productivity, adoption, or organizational impact from repository activity alone
 
-GitHub is the initial observation surface A run receipt can establish report generation, not the completeness of source coverage or AI participation
+GitHub is the initial observation surface; a run receipt can establish report generation, not the completeness of source coverage or AI participation

@@ -24,4 +24,4 @@ Do not equate one repository with the whole project — do not infer project hea
 
 Record persistent and temporary changes, alternative explanations, unknown dimensions, and follow-up questions
 
-Keep Track A findings independent of agent attribution Use the relationship template only when evidence connects both tracks
+Keep Track A findings independent of agent attribution; use the relationship template only when evidence connects both tracks
