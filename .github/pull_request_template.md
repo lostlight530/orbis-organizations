@@ -14,4 +14,4 @@
 
 - [ ] Evidence and interpretation are distinct | 证据与解释分开
 - [ ] Historical corrections identify the earlier record without silently replacing it | 纠正指向原记录，不静默替换
-- [ ] No secrets, private traces, internal SOPs or reconstructable private details | 不含凭据、私有轨迹、内部 SOP 或可反推出私有流程的细节
+- [ ] References are suitable for public review | 引用适合公开审阅

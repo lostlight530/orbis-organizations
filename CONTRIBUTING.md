@@ -26,11 +26,11 @@
 - 纠正时标出原记录和拟替代内容，不静默改写历史证据
 - 只报告实际完成的检查与结果，未查或无法核验应明示
 
-## Public information | 公开边界
+## Publication sources | 公开材料
 
-Public contributions must not contain credentials, private data, internal SOPs, raw Agent sessions or details that can reconstruct a private workflow; If a source cannot be disclosed, state the resulting limit rather than sharing the material or claiming public reproducibility; check whether public details in combination would reveal the private workflow
+Use sources available for public citation and state which findings can be checked from them
 
-公开贡献不得包含凭据、私有数据、内部 SOP、Agent 原始会话或可反推私有工作流的细节；来源无法公开时说明结论的可复核边界，不公开材料，也不宣称公众可复现；提交前检查多个公开细节组合起来是否仍会泄露私有流程
+采用可公开引用的来源，说明读者可用它核对哪些发现
 
 See [Security policy](SECURITY.md), [Code of conduct](CODE_OF_CONDUCT.md) and [License](LICENSE)
 
