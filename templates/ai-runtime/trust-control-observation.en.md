@@ -8,4 +8,4 @@ Use only when a case requires a specific claim about authority, a human decision
 - What executed, what was independently confirmed and what remains unknown:
 - Coverage, restrictions and limits on public disclosure:
 
-Capability is not authorization; a request is not approval, and sending a handoff is not evidence of acceptance; record only the detail needed to support the claim without exposing private procedures
+Record the scope of the decision, evidence of approval and the status of handoff acceptance

@@ -17,7 +17,7 @@ Study agents working in repository workflows, with Orbis itself as the initial r
 - **AI Runtime Dynamics** — trace one identified attempt from its inputs and observable actions to state change, human intervention and a bounded outcome
 - **AI in Software Ecosystem Evolution** — follow attributed artifacts through review, revision, adoption, withdrawal or maintenance, and assess whether evidenced changes to the work environment were encountered in a later run
 
-Keep agent claims, requests, observed execution, effects, agent-led checks and independent acceptance separate; a later action is not evidence of causation by itself; non-public execution records, operating procedures and reconstructable internal details are outside the public record
+Keep agent claims, requests, observed execution, effects, agent-led checks and independent acceptance separate; a later action is not evidence of causation by itself
 
 The primary units are an agent task, one identified attempt, and a documented sequence of related attempts or artifacts across time; record only evidenced identity and behavior; do not infer organization-wide AI adoption from this scope
 
@@ -33,4 +33,4 @@ Separate source records, raw observations, normalized observations, derived metr
 
 Use Unknown, Not observed, Not collected, Unavailable, Restricted, Partial, Blocked, and Inconclusive precisely — none should be silently converted into zero
 
-Collect the minimum data needed — do not publish credentials, private prompts, raw memory, personal data, private tool arguments, or restricted organizational information
+Select sources and fields relevant to the research question

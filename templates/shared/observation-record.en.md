@@ -18,4 +18,4 @@ Use one record for a bounded observation or defined batch — preserve source id
 
 Never overwrite raw source evidence with normalized or derived values — successful retrieval does not establish complete coverage
 
-State when a value is unobserved or unavailable rather than replacing it with zero Attribute each actor only where the source supports that attribution
+State when a value is unobserved or unavailable rather than replacing it with zero; attribute each actor only where the source supports that attribution

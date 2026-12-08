@@ -21,7 +21,7 @@ Study agents working in repository workflows, with Orbis itself as the initial r
 - **AI Runtime Dynamics** — trace one identified attempt from its inputs and observable actions to state change, human intervention and a bounded outcome
 - **AI in Software Ecosystem Evolution** — follow attributed artifacts through review, revision, adoption, withdrawal or maintenance, and assess whether evidenced changes to the work environment were encountered in a later run
 
-Keep agent claims, requests, observed execution, effects, agent-led checks and independent acceptance separate; a later action is not evidence of causation by itself; non-public execution records, operating procedures and reconstructable internal details are outside the public record
+Keep agent claims, requests, observed execution, effects, agent-led checks and independent acceptance separate; a later action is not evidence of causation by itself
 
 ## Shared research method
 
@@ -43,13 +43,9 @@ Missing pages, failed requests, rate limits, inaccessible sources, and incomplet
 
 Link subjects only when both have stable identities and evidence supports the relationship type and temporal scope — shared names, nearby timestamps, organizational proximity, or narrative statements are insufficient
 
-## Governance and implementation boundary
+## Maintaining records
 
-Prefer append-only history — correct errors through explicit correction, reconciliation, amendment, or deviation records
-
-Keep planned work separate from completed work — preserve failed, blocked, partial, and inconclusive outcomes
-
-This repository defines research scope and reusable records — it does not claim to operate a collection service, AI runtime, instrumentation pipeline, database, automated verifier, or scheduled workflow
+Keep the original record and link dated corrections to the affected entry
 
 ## Public methodological references
 
@@ -57,4 +53,4 @@ This repository defines research scope and reusable records — it does not clai
 - [AgentLogs v2](https://arxiv.org/abs/2608.29204v2) and [GH-AWTrace](https://arxiv.org/abs/2611.06866v1) — distinguish tasks, attempts, logs and outcomes; keep failed attempts and gaps visible
 - [Retrospective harness adaptation](https://arxiv.org/abs/2610.34938v1) — separate natural before-and-after observation from controlled comparison, and test whether a change actually reaches a later run
 
-These references inform record design; they do not imply adoption of their schemas, access to their logs, or verified Orbis runtime capabilities
+References for the template fields and research design

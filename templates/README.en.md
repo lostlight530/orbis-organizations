@@ -26,4 +26,4 @@ Choose among these blank templates by research question; the shared records are 
 - [Agent Authority and Human Intervention](ai-runtime/trust-control-observation.en.md) — Authority, human decisions and recovery
 - [Controlled Agent Experiment](ai-runtime/controlled-experiment.en.md) — Comparison under predefined conditions
 
-Keep evidence kind, claim status and verification status separate; unobserved is not zero; public records omit internal procedures, raw sessions and details that would expose private workflows
+Keep evidence kind, claim status and verification status separate; unobserved is not zero

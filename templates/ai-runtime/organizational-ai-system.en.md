@@ -12,4 +12,4 @@ Record the system context for a case or a bounded sequence of attempts, not orga
 |---|---|---|---|
 | | | | |
 
-Record temporal sequence separately from causal interpretation; if the later attempt did not demonstrably encounter the change, leave that link unresolved; do not expose internal procedures or identifying sensitive details
+Record temporal sequence separately from causal interpretation; if the later attempt did not demonstrably encounter the change, leave that link unresolved

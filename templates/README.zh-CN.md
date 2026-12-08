@@ -26,4 +26,4 @@
 - [Agent 权限与人工介入](ai-runtime/trust-control-observation.zh-CN.md) — 授权、人工决策与恢复
 - [Agent 受控实验](ai-runtime/controlled-experiment.zh-CN.md) — 预先定义条件的比较
 
-区分证据类型、主张状态与核验状态；未观测不等于零；公开版本不含内部 SOP、原始会话或可反推出私有流程的细节
+区分证据类型、主张状态与核验状态；未观测不等于零

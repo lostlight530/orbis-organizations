@@ -40,8 +40,8 @@ Cross-track linkage is optional — identify both subjects, the relationship, it
 
 跨主线关联是可选机制 — 明确双方对象、关系类型、时间范围，以及能够建立该关系的证据
 
-## Implementation boundary | 实现边界
+## Repository contents | 仓库内容
 
-This repository provides research documentation and reusable Markdown templates — automated collection, runtime instrumentation, analysis, and verification are not implied
+Bilingual research notes and blank Markdown templates
 
-本仓库提供研究文档与可复用 Markdown 模板 — 不代表自动采集、Runtime Instrumentation、分析或核验已经实现
+双语研究说明与空白 Markdown 模板

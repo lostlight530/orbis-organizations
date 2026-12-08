@@ -21,7 +21,7 @@ GitHub 是首个观测来源，不预设可访问其他平台或组织内部数�
 - **AI Runtime Dynamics｜单次运行**：追溯一次已识别的尝试，区分输入、可观测行动、状态变化、人工介入与有边界的结果
 - **AI in Software Ecosystem Evolution｜跨次演化**：跟踪可归属产物的审查、修订、采用、撤回或维护，核验后续运行是否实际接触到有证据的环境变化
 
-分别记录 Agent 自述、请求、实际执行、效果、自我核验与独立验收；后续行动不自动证明因果；公开记录不包含私有执行记录、内部 SOP 或可反推出内部机制的细节
+分别记录 Agent 自述、请求、实际执行、效果、自我核验与独立验收；后续行动不自动证明因果
 
 ## 共享研究方法
 
@@ -43,13 +43,9 @@ UNKNOWN、NOT OBSERVED、NOT COLLECTED、UNAVAILABLE、RESTRICTED、PARTIAL、BL
 
 只有双方对象身份稳定，且证据支持关系类型和时间范围时，才可以建立跨主线关联 — 名称相同、时间接近、组织距离较近或叙述性声明都不足以建立关系
 
-## 治理与实现边界
+## 记录维护
 
-研究历史默认追加保存 — 通过明确的 Correction、Reconciliation、Amendment 或 Deviation 记录纠正错误
-
-计划工作与已完成工作分开 — 保留失败、受阻、部分完成和无法得出结论的结果
-
-本仓库定义研究范围与可复用记录 — 不声称已经运行数据采集服务、AI Runtime、Instrumentation Pipeline、数据库、自动核验器或定时工作流
+保留原始记录，将注明日期的纠正关联到对应条目
 
 ## 公开方法参考
 
@@ -57,4 +53,4 @@ UNKNOWN、NOT OBSERVED、NOT COLLECTED、UNAVAILABLE、RESTRICTED、PARTIAL、BL
 - [AgentLogs v2](https://arxiv.org/abs/2608.29204v2) 与 [GH-AWTrace](https://arxiv.org/abs/2611.06866v1)：区分任务、尝试、日志和结果，保留失败尝试及覆盖缺口
 - [Harness 回顾式改进研究](https://arxiv.org/abs/2610.34938v1)：区分自然前后观测和受控比较，核验后续运行是否真正接触到变化
 
-参考仅用于记录设计，不代表采用其数据结构、有权访问其日志或已经验证 Orbis 运行能力
+用于模板字段和研究设计的参考
