@@ -41,3 +41,5 @@ One record describes one identified source item or bounded observation — evide
 - Correction or superseding evidence ID:
 
 Do not invent upstream IDs — identify locally assigned identifiers as Orbis Evidence IDs — a source-reported statement is not independently verified merely because it has a canonical URL
+
+Keep execution evidence, evidence of effect and evidence of acceptance separate For public records, cite only approved material; a redacted reference does not make private evidence publicly verifiable

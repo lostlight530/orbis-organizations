@@ -1,5 +1,7 @@
 # Orbis Organizations Research Scope
 
+GitHub is the first observation source — no additional platform access or organizational internal data is assumed
+
 ## A — Software Ecosystem Evolution
 
 In scope: organizations, projects, repositories, packages, components, services, dependencies, ownership and governance relationships, development, review, maintenance, releases, versioning, distribution, preservation, collaboration, and evidenced adoption
@@ -8,21 +10,22 @@ Do not treat one repository as a whole project, event volume as project health o
 
 Declare the unit of analysis — organization, project, repository, package, component, release, relationship, event, or observation window — do not mix units in a denominator without an explicit transformation and rationale
 
-## B — AI Systems in Organizational Environments
+## B — Agent Execution Provenance & Runtime Verification
 
-In scope: identified AI systems and actual deployment context, organizational purpose and workflows, accountable roles, model and deployment identity, agent and application identity, framework and harness, context and memory, tools and external dependencies, authority and permissions, human oversight, runtime execution, state continuity, durable effects, recovery, maintenance, incidents, and lifecycle changes
+Study agents working in repository workflows, with Orbis itself as the initial research setting
 
-Do not treat a model benchmark as deployment evidence, a product announcement as proof of use, a tool-call request as proof of execution, AI-reported completion as independent verification, or one episode as representative of an organization without a defensible design
+- **AI Runtime Dynamics** — trace one identified attempt from its inputs and observable actions to state change, human intervention and a bounded outcome
+- **AI in Software Ecosystem Evolution** — follow attributed artifacts through review, revision, adoption, withdrawal or maintenance, and assess whether evidenced changes to the work environment were encountered in a later run
 
-Declare the unit of analysis — organization, system, deployment, workflow, task, runtime episode, decision, intervention, durable effect, artifact, or observation window
+Keep agent claims, requests, observed execution, effects, agent-led checks and independent acceptance separate; a later action is not evidence of causation by itself; non-public execution records, operating procedures and reconstructable internal details are outside the public record
 
-Keep model identity, system identity, deployment identity, and individual execution identity distinct
+The primary units are an agent task, one identified attempt, and a documented sequence of related attempts or artifacts across time; record only evidenced identity and behavior; do not infer organization-wide AI adoption from this scope
 
-## C — Cross-track linkage
+## Cross-track linkage
 
 Linkage is optional and must be recorded as an evidence-supported relationship — do not infer it from shared names, nearby dates, generic product descriptions, or unverified statements
 
-## D — Collection and privacy
+## Collection and privacy
 
 Declare access basis, collection scope, exclusions, method, time boundary, coverage, transformations, and known gaps
 

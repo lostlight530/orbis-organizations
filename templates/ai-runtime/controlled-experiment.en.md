@@ -1,31 +1,15 @@
-# Controlled AI Systems Experiment
+# Controlled Agent Experiment
+Use for a comparison with conditions defined in advance, not an ordinary before-and-after observation
 
-Use for a controlled comparison with conditions specified before execution — an observational study without controlled conditions belongs in the Research Protocol and Observation Record workflow
+- Experiment ID, protocol revision, question and testable hypothesis:
+- Task, expected effect, acceptance criteria and verification method:
+- Control and treatment, single intended change and pinned inputs:
+- Other fixed factors, run order, repetitions and stopping rule, if applicable:
+- Missing data, failed attempts, exclusions and deviations:
+- Comparison result, counterevidence and inference limits:
 
-- Study ID, protocol revision, research question, and falsifiable hypothesis:
-- Expected counter-result:
-- Target AI system and organizational context:
-- Design type: Randomized controlled / Non-randomized controlled / Repeated-measures controlled / Other controlled design
-- Unit of analysis, control and treatment conditions:
-- Independent variable and exact change:
-- Fixed factors: model and deployment, agent and framework, harness, context, memory, tools, permissions, task, and environment
-- Confounders, assignment, run order, randomization, repetitions, sample size, and stopping rule:
-- Predeclared inclusion and exclusion rules:
-- Task, input fixture, required artifact, and predeclared acceptance criteria:
-- Prohibited actions, permission profile, and human intervention rule:
-- Valid terminal state and failure definitions:
-- System, model, tool, and configuration identities:
+| Condition | Attempt / Episode ID | Observed outcome | Independent verification | Evidence ID |
+|---|---|---|---|---|
+| | | | | |
 
-| Measure ID | Operational definition and formula | Unit and denominator | Source or evidence | Missing-data rule | Planned analysis |
-|---|---|---|---|---|---|
-| Stable ID | Measurement and calculation | Unit and denominator | Evidence IDs | Explicit handling | Specified method |
-
-| Run ID | Condition | Runtime Episode ID | Start and end | Status | Protocol deviation |
-|---|---|---|---|---|---|
-| Exact run reference | Control or treatment | Linked Runtime Episode | Timestamp and timezone | Completed / Partial / Failed / Blocked / Cancelled / Timed out | Deviation or None observed |
-
-Record every planned run — define measures before observing results — do not silently discard failures or change denominators after seeing results
-
-Report results by condition, failed and excluded runs, missing observations, uncertainty, protocol deviations, counterevidence, alternative explanations, and whether the design supports causal interpretation
-
-Artifact availability, functional evaluation, and result validation are separate claims — do not generalize beyond tested conditions unless the design supports that claim
+Retain failed or blocked attempts; do not assign causality when the design does not support it; report only within observed conditions and approved disclosure scope

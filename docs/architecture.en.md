@@ -4,6 +4,8 @@
 
 Two independent research tracks share a methodological foundation — cross-track linkage is an optional evidence-governed relationship, not a third track
 
+GitHub is the first observation source — no additional platform access or organizational internal data is assumed
+
 ## A — Software Ecosystem Evolution
 
 Study organizations, projects, repositories, packages, components, dependencies, governance, contributions, maintenance, releases, version identity, distribution, preservation, and evidenced adoption
@@ -12,23 +14,14 @@ The entity model is relational rather than a fixed hierarchy — one project may
 
 Repository events establish repository-level events only — they do not independently establish project health, contributor productivity, organizational intent, adoption, or impact
 
-## B — AI Systems in Organizational Environments
+## B — Agent Execution Provenance & Runtime Verification
 
-Study identified AI systems as deployed and operated within organizational or operational contexts
+Study agents working in repository workflows, with Orbis itself as the initial research setting
 
-Observe organizational purpose and accountability, system and deployment identity, workflows, model and agent identity, harness and context assembly, memory and tools, permissions and approval, runtime events and state continuity, durable effects and recovery, human collaboration, maintenance, and lifecycle change
+- **AI Runtime Dynamics** — trace one identified attempt from its inputs and observable actions to state change, human intervention and a bounded outcome
+- **AI in Software Ecosystem Evolution** — follow attributed artifacts through review, revision, adoption, withdrawal or maintenance, and assess whether evidenced changes to the work environment were encountered in a later run
 
-A model response is not an executed action — a tool response is not proof of a durable external effect — a completion message is not independent acceptance evidence
-
-### Agent Asset / Personalization Plane
-
-Rules and documents; identity and memory; tasks and sessions; sandbox and execution environment; capabilities and connections; data and artifacts; operations and maintenance
-
-### Security / Trust & Control Plane
-
-INSPECT → TRACE → INSTRUMENT; ALLOW / DENY / MODIFY; PASS / RETRY / DEGRADE; Collector / Fuser / Verifier; permissions, approvals, decision records, revocation, rollback, provenance, and verifier independence
-
-These are analytical lenses, not mandatory fields for every case and not a claim that Orbis implements an Agent runtime
+Keep agent claims, requests, observed execution, effects, agent-led checks and independent acceptance separate; a later action is not evidence of causation by itself; non-public execution records, operating procedures and reconstructable internal details are outside the public record
 
 ## Shared research method
 

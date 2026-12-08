@@ -1,10 +1,10 @@
 # Orbis Organizations
 
-**Software Ecosystem Evolution and AI Systems in Organizational Environments**
+**Software Ecosystem Evolution | Agent Execution Provenance & Runtime Verification**
 
-Orbis Organizations independently studies how software ecosystems evolve and how AI systems operate within organizational environments, connecting the two only where verifiable evidence establishes a relationship
+Orbis Organizations studies software ecosystem evolution and how agents trace and verify their own actions and outcomes in repository workflows as distinct research tracks and links them only when verifiable evidence supports the connection
 
-Orbis Organizations 独立研究软件生态如何演化，以及 AI 系统如何在组织环境中运行，只有可核验证据能够建立具体关系时才关联两条研究主线
+Orbis Organizations 独立研究软件生态演化，以及 Agent 如何在仓库工作流中追溯并核验自身行动与结果，仅在可核验证据支持时连接两条主线
 
 ## Research tracks | 研究主线
 
@@ -14,11 +14,11 @@ Organizations, projects, repositories, packages, components, dependencies, gover
 
 组织、项目、仓库、软件包、组件、依赖、治理、贡献、维护、发布、分发与有证据支持的采用情况
 
-**B — AI Systems in Organizational Environments | 组织环境中的 AI 系统**
+**B — Agent Execution Provenance & Runtime Verification | Agent 执行溯源与运行时验证**
 
-Identified AI systems in organizational contexts, including deployment, workflows, capabilities, authority, runtime behavior, human collaboration, durable effects, recovery, and accountability
+Agent actions, state transitions, self-checks and independently verified effects in repository workflows, with Orbis itself as the initial research setting
 
-组织环境中身份明确的 AI 系统，包括部署、工作流程、能力、权限、Runtime 行为、人类协作、持久化效果、恢复与责任归属
+研究仓库工作流中 Agent 的行动、状态变化、自我核验及可独立查证的结果，以 Orbis 自身仓库作为首个研究场域
 
 ## Architecture | 研究架构
 
@@ -26,6 +26,9 @@ Identified AI systems in organizational contexts, including deployment, workflow
 - [研究架构 — 简体中文](docs/architecture.zh-CN.md)
 - [Scope — English](docs/research-scope.en.md)
 - [研究范围 — 简体中文](docs/research-scope.zh-CN.md)
+
+- [Research templates](templates/README.en.md)
+- [研究模板](templates/README.zh-CN.md)
 
 ## Shared methodology | 共享研究方法
 

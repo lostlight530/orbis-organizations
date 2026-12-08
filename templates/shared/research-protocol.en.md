@@ -19,3 +19,5 @@ Define the study before collection or analysis begins — this is the prospectiv
 Define measures and decision rules before collection — do not add statistical tests, causal models, imputation, or composite scores unless the research question and design justify them
 
 An amendment must not silently rewrite rules used for earlier observations — preserve the prior revision and identify which revision governed each observation
+
+Specify what will distinguish an agent claim from an observed effect if relevant Do not assume access to private operating procedures or execution records

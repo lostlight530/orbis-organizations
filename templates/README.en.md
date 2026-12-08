@@ -1,33 +1,29 @@
 # Research Templates
 
-Orbis Organizations has two independent research tracks — Software Ecosystem Evolution and AI Systems in Organizational Environments
+[简体中文](README.zh-CN.md)
 
-Shared templates provide methods and evidence records — they do not create a third research track
+Choose among these blank templates by research question; the shared records are not a third track
 
-| Template | Scope | Purpose |
-|---|---|---|
-| Research protocol | Shared | Define question, scope, method, measures, and decision rules before collection |
-| Evidence record | Shared | Register a source item and the claims it can support |
-| Observation record | Shared | Preserve bounded observations with source lineage |
-| Research case | Shared | Index a case and connect protocol, observations, and conclusion |
-| Research conclusion | Shared | Report supported findings, counterevidence, and limits |
-| Relationship record | Shared | Register an evidence-linked relationship across tracks |
-| Organization observation | Software ecosystem | Observe organizational entities and ecosystem relationships |
-| Project observation | Software ecosystem | Observe project entities and longitudinal changes |
-| Repository weekly report | Software ecosystem | Report repository events and point-in-time state |
-| Organizational AI system | AI systems | Observe system identity, organizational integration, and operation over time |
-| Runtime episode | AI systems | Record one actual execution and its verified outcome |
-| Trust and control observation | AI systems | Examine authority, oversight, audit, and recovery |
-| Controlled experiment | AI systems | Specify a controlled comparison and link runs to Runtime Episodes |
+## Shared
 
-Chinese counterparts use the same basename with the .zh-CN.md suffix — English and Chinese documents are maintained separately
+- [Research Protocol](shared/research-protocol.en.md) — Question, scope and decision rules
+- [Evidence Record](shared/evidence-record.en.md) — Source and supported claim
+- [Observation Record](shared/observation-record.en.md) — Observation and coverage
+- [Research Case](shared/research-case.en.md) — Case and evidence index
+- [Research Conclusion](shared/research-conclusion.en.md) — Findings, counterevidence and limits
+- [Cross-track Relationship](shared/relationship-record.en.md) — Optional A/B relationship
 
-Keep Evidence Kind, Claim Status, Analysis Type, and Verification Status as separate fields
+## A — Software Ecosystem Evolution
 
-Keep source evidence, raw observations, normalized observations, derived results, analysis, interpretation, and conclusions distinct
+- [Organization Observation](software-ecosystem/organization-observation.en.md) — Organization identity and relationships
+- [Project Observation](software-ecosystem/project-observation.en.md) — Project and changes over time
+- [Repository Weekly Report](software-ecosystem/repository-weekly-report.en.md) — Repository events and snapshots
 
-Use Unknown, Not observed, Not collected, Unavailable, Restricted, Not applicable, Partial, Blocked, and Inconclusive precisely — never silently convert missing data into zero
+## B — Agent Execution Provenance & Runtime Verification
 
-Declare unit of analysis, scope, exclusions, and collection coverage — separate event counts from point-in-time snapshots — preserve failed, blocked, partial, and inconclusive observations
+- [Agent Runtime Episode](ai-runtime/runtime-episode.en.md) — One execution attempt and its verification
+- [Agent System and Repository Context](ai-runtime/organizational-ai-system.en.md) — Context and evidence across attempts
+- [Agent Authority and Human Intervention](ai-runtime/trust-control-observation.en.md) — Authority, human decisions and recovery
+- [Controlled Agent Experiment](ai-runtime/controlled-experiment.en.md) — Comparison under predefined conditions
 
-Do not infer project health, individual productivity, AI participation, adoption, causality, or organizational impact from activity volume alone
+Keep evidence kind, claim status and verification status separate; unobserved is not zero; public records omit internal procedures, raw sessions and details that would expose private workflows

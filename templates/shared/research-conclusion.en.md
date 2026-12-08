@@ -14,3 +14,5 @@ Report what a bounded study can conclude from its evidence — do not replace th
 - Follow-up evidence, retest conditions, and superseding conclusion reference
 
 Do not strengthen a claim because the same source was repeated across multiple pages — count independent source identities, not repeated URLs or copied statements
+
+Record verifier independence, verification status and evidence access separately; do not describe restricted evidence as publicly reproducible

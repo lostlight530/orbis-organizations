@@ -14,3 +14,5 @@ Use only when a relationship between subjects in the two tracks is relevant and 
 - Follow-up evidence and superseding record
 
 Matching names, temporal proximity, organizational proximity, or unverified narrative alone cannot establish a relationship
+
+Record the evidenced link and its scope separately from any causal claim Use this record only for links between A and B, not for links internal to an Agent episode

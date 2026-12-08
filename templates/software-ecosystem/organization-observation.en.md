@@ -17,3 +17,5 @@ Observe an organization and its software ecosystem without assuming ownership, g
 Record relationships separately — do not infer ownership, control, sponsorship, or governance from a shared namespace, README statement, or organizational proximity alone
 
 Do not rank individuals or infer organizational performance from raw contribution counts
+
+Keep a GitHub organization account separate from the institution it may represent; record any identity relationship with its own evidence

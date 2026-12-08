@@ -17,8 +17,10 @@ A research case is the bounded index for one research question — it connects p
 
 | Claim ID | Claim | Supporting evidence IDs | Contradicting evidence IDs | Claim status |
 |---|---|---|---|---|
-| Stable case-local ID | Testable statement | Evidence IDs | Evidence IDs or bounded search result | Supported / Partial / Contradicted / Unresolved / Not assessed |
+| | | | | |
 
 Record actual methods separately from planned work — retain deviations, alternatives, generalization limits, unresolved questions, and follow-up conditions
 
 A completed case may still have unresolved claims — case status is not a substitute for claim status
+
+Leave unresolved claims open List failed or incomplete attempts when they meet the inclusion rules
