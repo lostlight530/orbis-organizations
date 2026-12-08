@@ -17,7 +17,7 @@
 - For research changes, cite the source and revision, observation window and cutoff where relevant, the claim supported, and what remains unknown
 - Separate source statements, observations and interpretations; Separate Agent self-report, observed execution, resulting state and independent acceptance
 - For a correction, identify the earlier record and proposed replacement without silently rewriting the historical evidence
-- Report checks actually performed and their results; Label skipped or unavailable verification explicitly
+- Report checks actually performed and their results; label skipped or unavailable verification explicitly
 
 - 证据纠正、核验缺口或范围明确的提案，请选择对应的 Issue 模板
 - PR 保持范围明确，标注所属主线或共享部分
@@ -28,9 +28,9 @@
 
 ## Public information | 公开边界
 
-Public contributions must not contain credentials, private data, internal SOPs, raw Agent sessions or details that can reconstruct a private workflow; If a source cannot be disclosed, state the resulting limit rather than sharing the material or claiming public reproducibility
+Public contributions must not contain credentials, private data, internal SOPs, raw Agent sessions or details that can reconstruct a private workflow; If a source cannot be disclosed, state the resulting limit rather than sharing the material or claiming public reproducibility; check whether public details in combination would reveal the private workflow
 
-公开贡献不得包含凭据、私有数据、内部 SOP、Agent 原始会话或可反推私有工作流的细节；来源无法公开时说明结论的可复核边界，不公开材料，也不宣称公众可复现
+公开贡献不得包含凭据、私有数据、内部 SOP、Agent 原始会话或可反推私有工作流的细节；来源无法公开时说明结论的可复核边界，不公开材料，也不宣称公众可复现；提交前检查多个公开细节组合起来是否仍会泄露私有流程
 
 See [Security policy](SECURITY.md), [Code of conduct](CODE_OF_CONDUCT.md) and [License](LICENSE)
 

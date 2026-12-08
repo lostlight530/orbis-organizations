@@ -15,4 +15,4 @@ about: "Report a reproducible mismatch or a missing verification step"
 
 <!-- Provide safe inputs and steps, or state what is unavailable / 提供可公开的输入和步骤，或说明哪些证据无法取得 -->
 
-Do not post sensitive findings publicly; see the repository Security tab | 涉及敏感问题不要公开提交，请见仓库 Security 页面
+Do not post sensitive findings publicly; see the [Security tab](https://github.com/lostlight530/orbis-organizations/security) | 涉及敏感问题不要公开提交，请见[Security 页面](https://github.com/lostlight530/orbis-organizations/security)

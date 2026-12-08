@@ -5,7 +5,7 @@ about: "Report a bounded correction supported by public evidence"
 
 ## Record and claim | 原记录与主张
 
-<!-- Public link or revision, affected claim and relevant time boundary / 公开链接或版本、受影响主张与相关时间边界 -->
+<!-- Public source and revision, affected claim, and relevant time boundary; label a live page as such / 公开来源及版本、受影响主张与相关时间边界；实时页面应注明 -->
 
 ## Evidence and limits | 证据与局限
 

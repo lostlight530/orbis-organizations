@@ -4,11 +4,11 @@
 
 ## Evidence or rationale | 证据或依据
 
-<!-- Record the source and version, relevant observation window or cutoff, supported claim, and remaining uncertainty when applicable / 按需注明来源与版本、观测窗口或截止点、所支持的主张与不确定性 -->
+<!-- Prefer fixed revisions for content; label live links with their observation time where relevant. Name the supported claim and remaining uncertainty / 内容优先引用固定版本，实时页面按需标明观测时间；注明证据支持的主张与仍未知的内容 -->
 
 ## Verification performed | 已执行核验
 
-<!-- List checks actually performed and observed results, separately from checks not run or blocked / 分别注明已执行检查及结果、未执行或受阻的检查 -->
+<!-- Separate actual results, checks not performed, and who verified the outcome; an Agent's readback is not independent acceptance / 分别注明实际结果、未执行检查和核验者；Agent 自验不等于独立验收 -->
 
 ## History and disclosure | 历史与披露
 
