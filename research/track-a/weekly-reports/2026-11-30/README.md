@@ -9,7 +9,8 @@ Can one read-only workflow produce a readable brief for maintainers of two publi
 同一套只读流程，能否给两个公开仓库生成维护者能直接读的周报，并让读者查回事件计数和跟进建议的依据？
 
 - Unit and scope: public Issue and PR records in `lostlight530/assets-knowwhere` and `inclusionAI/ling-cookbook`
-- 统计窗口：北京时间 2026-11-30 00:00 至 2026-12-07 00:00，含起点、不含终点；开放队列是读取时快照，不是周末历史状态
+- 统计窗口：北京时间 2026-11-30 00:00 至 2026-12-07 00:00，含起点、不含终点
+- 开放队列是读取时快照，不是周末历史状态
 - Method: [Orbis Track A weekly template](../../../../templates/software-ecosystem/repository-weekly-report.en.md) · [Workflow at the generating commit](https://github.com/lostlight530/orbis-organizations/blob/ab78775b08f8da8cee78a3af115c6838328e6197/.github/workflows/weekly.yml)
 - AVA 的固定 SQL 生成统计，再用 GitHub REST 核对事件编号和时间；两条读取路径来自同一平台；正文的跟进建议是编辑判断，不是模型输出或维护者已作出的决定
 
@@ -22,9 +23,15 @@ Can one read-only workflow produce a readable brief for maintainers of two publi
 | assets-knowwhere | 42 | 42 | 0 | [MATCH](evidence/lostlight530--assets-knowwhere/audit.json) |
 | Ling Cookbook | 4 | 0 | 3 | [MATCH](evidence/inclusionAI--ling-cookbook/audit.json) |
 
-这次运行证明周报能生成、产物能回读、声明范围内的事件可以对账；第一个仓库在窗口中途建立，因此不能把它当作完整的七天历史；记录的关闭时间也不能还原所有关闭与重开；不以此推断项目健康、实际采用或科研验收
+这次运行生成了可直接阅读的周报，两个仓库的编号与事件时间均完成对账
 
-本案例只确认手动运行和产物核对，不证明定时首跑，也不构成 Track B 记录；不将其他本地试验或空周验证混入本次远端运行
+第一个仓库在窗口中途建立，只覆盖建仓后的活动；记录的关闭时间也不能还原所有关闭与重开
+
+这份报告可以回答本周发生了哪些变化、哪些事项值得跟进，不能据此判断项目健康、真实采用或外部认可
+
+手动成功和定时成功分别核验，其他本地空周试验不计入这次运行，也不据此建立 Track B 记录
+
+The artifact confirms a completed manual run and a bounded readback, not a scheduled run, adoption or independent acceptance
 
 ## Original output | 原始产物
 
@@ -32,7 +39,8 @@ Can one read-only workflow produce a readable brief for maintainers of two publi
 - Generator commit: `ab78775b08f8da8cee78a3af115c6838328e6197` · Node `v24.23.0` · AVA `4.0.7`
 - Artifact: `orbis-weekly`, ID `16395049139` · ZIP SHA-256: `c8e309758cae73f0e77a966a4b6ea53651b1e045eae190f0ed9db667c661d69a`
 - Archive verification: 2026-12-10 UTC. The ZIP matched GitHub's artifact digest, and all six entries were kept at their original relative paths without editing their bytes
-- README 是归档说明，不是产物内容；原 ZIP 未重复提交；除本说明外，下列六个文件均直接来自此次运行
+- README 是归档说明，不是产物内容，下列六个文件按原目录结构保存，字节未改；ZIP 未重复提交
+- [根目录周报样例](../../../../WEEKLY.md) 来自本地实跑，不是这次远端运行的回执，这里只保留这次有代表性的运行，常规周报仍由 Actions 保管，不自动写回仓库
 
 | File / 文件 | Bytes / 字节 | SHA-256 |
 | --- | ---: | --- |
