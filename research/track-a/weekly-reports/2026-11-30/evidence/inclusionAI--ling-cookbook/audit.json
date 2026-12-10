@@ -1,0 +1,136 @@
+{
+  "status": "MATCH",
+  "cells": [
+    {
+      "kind": "opened_pr",
+      "a": 4,
+      "b": 4,
+      "avaOnly": [],
+      "restOnly": [],
+      "timeMismatch": [],
+      "matched": [
+        23,
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "kind": "merged_pr",
+      "a": 0,
+      "b": 0,
+      "avaOnly": [],
+      "restOnly": [],
+      "timeMismatch": [],
+      "matched": []
+    },
+    {
+      "kind": "closed_unmerged_pr",
+      "a": 3,
+      "b": 3,
+      "avaOnly": [],
+      "restOnly": [],
+      "timeMismatch": [],
+      "matched": [
+        14,
+        18,
+        19
+      ]
+    },
+    {
+      "kind": "opened_issue",
+      "a": 0,
+      "b": 0,
+      "avaOnly": [],
+      "restOnly": [],
+      "timeMismatch": [],
+      "matched": []
+    },
+    {
+      "kind": "closed_issue",
+      "a": 0,
+      "b": 0,
+      "avaOnly": [],
+      "restOnly": [],
+      "timeMismatch": [],
+      "matched": []
+    },
+    {
+      "kind": "open_pr",
+      "a": 8,
+      "b": 8,
+      "avaOnly": [],
+      "restOnly": [],
+      "timeMismatch": [],
+      "matched": [
+        4,
+        12,
+        17,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "kind": "open_issue",
+      "a": 1,
+      "b": 1,
+      "avaOnly": [],
+      "restOnly": [],
+      "timeMismatch": [],
+      "matched": [
+        11
+      ]
+    },
+    {
+      "kind": "unassigned_issue",
+      "a": 0,
+      "b": 0,
+      "avaOnly": [],
+      "restOnly": [],
+      "timeMismatch": [],
+      "matched": []
+    }
+  ],
+  "repo": "inclusionAI/ling-cookbook",
+  "window": {
+    "from": "2026-11-30",
+    "to": "2026-12-07",
+    "fromUtc": "2026-11-29T16:00:00.000Z",
+    "toUtc": "2026-12-06T16:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "collectionStart": "2026-12-10T10:50:34.266Z",
+  "avaReadEnd": "2026-12-10T10:50:35.443Z",
+  "createdAt": "2026-08-13T06:42:16Z",
+  "availableFrom": null,
+  "checkedAt": "2026-12-10T10:50:36.419Z",
+  "trace": [
+    {
+      "url": "https://api.github.com/repos/inclusionAI/ling-cookbook",
+      "startedAt": "2026-12-10T10:50:34.266Z",
+      "http": 200,
+      "etag": "W/\"fac4df5c0cd7245b3f613f035d7894958887cb4fd6dd5197c3b1030aeb35cda8\"",
+      "records": 1,
+      "endedAt": "2026-12-10T10:50:34.456Z"
+    },
+    {
+      "url": "https://api.github.com/repos/inclusionAI/ling-cookbook/pulls?state=all&per_page=100",
+      "startedAt": "2026-12-10T10:50:35.443Z",
+      "http": 200,
+      "etag": "\"8c4a36daebfc30025e8ed32f90136c5cfab4995b6591caf1d49906c8c9432fb5\"",
+      "records": 25,
+      "endedAt": "2026-12-10T10:50:35.917Z"
+    },
+    {
+      "url": "https://api.github.com/repos/inclusionAI/ling-cookbook/issues?state=all&per_page=100",
+      "startedAt": "2026-12-10T10:50:35.917Z",
+      "http": 200,
+      "etag": "W/\"64eff88974ddc5d7198c0a9691aaeb99d0bcd66348322dcb92293bdc513e865f\"",
+      "records": 26,
+      "endedAt": "2026-12-10T10:50:36.413Z"
+    }
+  ]
+}
