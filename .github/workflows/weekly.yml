@@ -1,5 +1,8 @@
 name: Orbis repository weekly
 on:
+  schedule:
+    # Monday 09:17 in Asia/Shanghai
+    - cron: '17 1 * * 1'
   workflow_dispatch:
     inputs:
       repositories:
