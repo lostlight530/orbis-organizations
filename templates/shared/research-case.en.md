@@ -23,4 +23,6 @@ Record actual methods separately from planned work — retain deviations, altern
 
 A completed case may still have unresolved claims — case status is not a substitute for claim status
 
-Leave unresolved claims open List failed or incomplete attempts when they meet the inclusion rules
+Leave unresolved claims open and retain failed or incomplete attempts when they meet the inclusion rules
+
+Use navigable links to owning records and evidence entries, not just local IDs. Record research cutoff, delivery and independent acceptance separately. A fixed-artifact recheck is not historical runtime verification

@@ -9,3 +9,5 @@ Use only when a case requires a specific claim about authority, a human decision
 - Coverage, restrictions and limits on public disclosure:
 
 Record the scope of the decision, evidence of approval and the status of handoff acceptance
+
+For publication, report the actor role, allowed action, decision time and observed result only as needed. Do not publish credentials, specific privilege levels, private instructions or internal setup

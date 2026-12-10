@@ -34,3 +34,5 @@ Separate source records, raw observations, normalized observations, derived metr
 Use Unknown, Not observed, Not collected, Unavailable, Restricted, Partial, Blocked, and Inconclusive precisely — none should be silently converted into zero
 
 Select sources and fields relevant to the research question
+
+If the source cannot reconstruct the requested instant, report the actual read interval and keep the earlier state unknown. Claim absence or zero only within demonstrably complete coverage. Assess public reproducibility by what another reader can retrieve, not by whether collection used an authenticated session

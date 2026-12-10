@@ -14,3 +14,5 @@ Use for a comparison with conditions defined in advance, not an ordinary before-
 | | | | | |
 
 Retain failed or blocked attempts; do not assign causality when the design does not support it; report only within observed conditions and approved disclosure scope
+
+Record actual condition assignment, input version and separate attempt IDs. A repeated check, shared fixture or translated record is not an independent replication

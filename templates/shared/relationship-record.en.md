@@ -16,3 +16,5 @@ Use only when a relationship between subjects in the two tracks is relevant and 
 Matching names, temporal proximity, organizational proximity, or unverified narrative alone cannot establish a relationship
 
 Record the evidenced link and its scope separately from any causal claim; use this record only for links between A and B, not for links internal to an Agent episode
+
+Cite the evidence of the relationship itself, not merely evidence that both endpoints exist. Leave proposed links unresolved until the relationship is supported

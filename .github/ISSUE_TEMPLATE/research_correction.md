@@ -16,3 +16,5 @@ about: "Report a bounded correction supported by public evidence"
 <!-- Identify the change without rewriting the historical observation / 说明拟修正内容，不重写历史观测 -->
 
 Share only public, non-sensitive material | 只提供公开且不敏感的材料
+
+State whether the mismatch concerns the original observation, a later state change or the wording of the claim | 注明不一致来自原始观测、后续状态变化或主张措辞

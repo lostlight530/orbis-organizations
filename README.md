@@ -42,6 +42,10 @@ Cross-track linkage is optional — identify both subjects, the relationship, it
 
 ## Repository contents | 仓库内容
 
-Bilingual research notes and blank Markdown templates
+- [Research records | 研究记录](research/)
+- [B-001 — Agent runtime episode | Agent 运行记录](research/track-b/runtime-episodes/B-001.md)
+- [Contribution guide | 贡献指南](CONTRIBUTING.md)
 
-双语研究说明与空白 Markdown 模板
+Dated research records retain their own evidence and observation window. Publication, merge and independent acceptance are separate states
+
+科研档案保留各自的证据与观测窗口，公开、合并与独立验收分别判断

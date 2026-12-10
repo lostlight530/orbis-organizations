@@ -9,3 +9,7 @@ In a private report, give the affected path and revision, the observed behavior 
 私下报告提供受影响路径与版本、实际观察及证据支持的影响；仅附复核所需材料
 
 [GitHub reporting guidance](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately) | [GitHub 报告指南](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately)
+
+Do not include credentials, private evidence or unnecessary access details in public issues or pull requests. If a credential may have been exposed, rotate or revoke it through the provider without reposting its value
+
+不要在公开 Issue 或 PR 中贴出凭证、私有证据或不必要的权限细节；若凭证疑似泄露，通过提供方撤销或轮换，报告时不要重复发送原值

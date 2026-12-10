@@ -35,3 +35,7 @@ Use sources available for public citation and state which findings can be checke
 See [Security policy](SECURITY.md), [Code of conduct](CODE_OF_CONDUCT.md) and [License](LICENSE)
 
 另见[安全政策](SECURITY.md)、[社区行为准则](CODE_OF_CONDUCT.md)和[许可证](LICENSE)
+
+Before opening a PR, link the smallest relevant public evidence unit and state what was actually checked. Distinguish the requested cutoff, observed interval and dated correction
+
+提交前链接最小的公开证据单位，写明实际做过的检查，区分目标截点、实际观测区间与纠正日期

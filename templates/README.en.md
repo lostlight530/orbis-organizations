@@ -27,3 +27,5 @@ Choose among these blank templates by research question; the shared records are 
 - [Controlled Agent Experiment](ai-runtime/controlled-experiment.en.md) — Comparison under predefined conditions
 
 Keep evidence kind, claim status and verification status separate; unobserved is not zero
+
+Choose only records the question needs. Use navigable evidence links and explicit unknown states. Public reporting does not require publishing restricted raw material

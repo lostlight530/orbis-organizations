@@ -123,3 +123,5 @@ Separate an explicit maintainer commitment or scheduled event from an analyst su
 State what changed, what remains open, and what deserves follow-up; do not infer overall project health, developer productivity, adoption, or organizational impact from repository activity alone
 
 GitHub is the initial observation surface; a run receipt can establish report generation, not the completeness of source coverage or AI participation
+
+Record the actual read interval, especially if collection spans several pages. If state at the reporting cutoff cannot be reconstructed, describe a bounded snapshot rather than an exact historical state
