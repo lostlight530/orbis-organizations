@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this research snapshot, please cite the archived revision below"
+title: "Orbis Organizations — Founding Research Snapshot, 2026-12-10"
+type: software
+authors:
+  - family-names: "lostlight530"
+    orcid: "https://orcid.org/0009-0001-3617-0832"
+    website: "https://github.com/lostlight530"
+repository-code: "https://github.com/lostlight530/orbis-organizations"
+version: "research-snapshot-2026-12-10"
+date-released: "2026-12-10"
+doi: "10.5281/zenodo.25039850"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25039849"
+    description: "Concept DOI for this repository's Zenodo versions"
