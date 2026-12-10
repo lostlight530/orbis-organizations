@@ -44,6 +44,7 @@ Cross-track linkage is optional — identify both subjects, the relationship, it
 
 - [Research records | 研究记录](research/)
 - [A-001 — First repository snapshot | 首份仓库截面](research/track-a/observations/A-001.md)
+- [A-002 — First repository follow-up | 首次增量核对](research/track-a/observations/A-002.md)
 - [B-001 — Agent runtime episode | Agent 运行记录](research/track-b/runtime-episodes/B-001.md)
 - [C-001 — First public-surface registration | 第一次公开面登记](research/track-b/cases/C-001.md)
 - [C-002 — Second registration and fixed-source recheck | 第二次登记与固定证据复核](research/track-b/cases/C-002.md)
