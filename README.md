@@ -1,0 +1,47 @@
+# Orbis Organizations
+
+**Software Ecosystem Evolution | Agent Execution Provenance & Runtime Verification**
+
+Orbis Organizations studies software ecosystem evolution and how agents trace and verify their own actions and outcomes in repository workflows as distinct research tracks and links them only when verifiable evidence supports the connection
+
+Orbis Organizations 独立研究软件生态演化，以及 Agent 如何在仓库工作流中追溯并核验自身行动与结果，仅在可核验证据支持时连接两条主线
+
+## Research tracks | 研究主线
+
+**A — Software Ecosystem Evolution | 软件生态演化**
+
+Organizations, projects, repositories, packages, components, dependencies, governance, contributions, maintenance, releases, distribution, and evidenced adoption
+
+组织、项目、仓库、软件包、组件、依赖、治理、贡献、维护、发布、分发与有证据支持的采用情况
+
+**B — Agent Execution Provenance & Runtime Verification | Agent 执行溯源与运行时验证**
+
+Agent actions, state transitions, self-checks and independently verified effects in repository workflows, with Orbis itself as the initial research setting
+
+研究仓库工作流中 Agent 的行动、状态变化、自我核验及可独立查证的结果，以 Orbis 自身仓库作为首个研究场域
+
+## Architecture | 研究架构
+
+- [Architecture — English](docs/architecture.en.md)
+- [研究架构 — 简体中文](docs/architecture.zh-CN.md)
+- [Scope — English](docs/research-scope.en.md)
+- [研究范围 — 简体中文](docs/research-scope.zh-CN.md)
+
+- [Research templates](templates/README.en.md)
+- [研究模板](templates/README.zh-CN.md)
+
+## Shared methodology | 共享研究方法
+
+Explicit protocols, source-linked evidence, timestamped observations, bounded analysis, verification where applicable, and conclusions limited to the evidence
+
+明确的研究方案、来源关联证据、带时间边界的观测、有边界的分析、适用时的核验，以及不超出证据范围的结论
+
+Cross-track linkage is optional — identify both subjects, the relationship, its temporal scope, and the evidence that establishes it
+
+跨主线关联是可选机制 — 明确双方对象、关系类型、时间范围，以及能够建立该关系的证据
+
+## Repository contents | 仓库内容
+
+Bilingual research notes and blank Markdown templates
+
+双语研究说明与空白 Markdown 模板
