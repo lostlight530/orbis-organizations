@@ -1,0 +1,15 @@
+{
+  "name": "orbis-weekly-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@antv/ava": "4.0.7"
+  },
+  "scripts": {
+    "test": "node --test",
+    "report": "node src/run.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

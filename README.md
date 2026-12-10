@@ -42,6 +42,8 @@ Cross-track linkage is optional — identify both subjects, the relationship, it
 
 ## Repository contents | 仓库内容
 
+- [Repository weekly example | 仓库周报样例](WEEKLY.md)
+
 - [Research records | 研究记录](research/)
 - [A-001 — First repository snapshot | 首份仓库截面](research/track-a/observations/A-001.md)
 - [A-002 — First repository follow-up | 首次增量核对](research/track-a/observations/A-002.md)

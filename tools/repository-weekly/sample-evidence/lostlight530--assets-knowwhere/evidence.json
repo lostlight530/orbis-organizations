@@ -1,0 +1,1041 @@
+{
+  "repo": "lostlight530/assets-knowwhere",
+  "window": {
+    "from": "2026-11-30",
+    "to": "2026-12-07",
+    "fromUtc": "2026-11-29T16:00:00.000Z",
+    "toUtc": "2026-12-06T16:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "generator": {
+    "node": "v24.22.3",
+    "ava": "4.0.7",
+    "generatorSha": null,
+    "runId": null,
+    "runAttempt": null
+  },
+  "createdAt": "2026-11-30T14:34:04Z",
+  "availableFrom": "2026-11-30T14:34:04Z",
+  "sourceCoverage": {
+    "avaStart": "2026-12-10T10:26:17.550Z",
+    "issues": 0,
+    "prs": 60,
+    "cap": 1000
+  },
+  "readEnd": "2026-12-10T10:26:18.215Z",
+  "sql": "SELECT 'opened_pr' AS kind, number, title, html_url, created_at AS event_time FROM pull_requests WHERE created_at >= TIMESTAMP '2026-11-29 16:00:00' AND created_at < TIMESTAMP '2026-12-06 16:00:00'\nUNION ALL SELECT 'merged_pr',number,title,html_url,merged_at FROM pull_requests WHERE merged_at >= TIMESTAMP '2026-11-29 16:00:00' AND merged_at < TIMESTAMP '2026-12-06 16:00:00'\nUNION ALL SELECT 'closed_unmerged_pr',number,title,html_url,closed_at FROM pull_requests WHERE merged_at IS NULL AND closed_at >= TIMESTAMP '2026-11-29 16:00:00' AND closed_at < TIMESTAMP '2026-12-06 16:00:00'\nUNION ALL SELECT 'opened_issue',number,title,html_url,created_at FROM issues WHERE created_at >= TIMESTAMP '2026-11-29 16:00:00' AND created_at < TIMESTAMP '2026-12-06 16:00:00'\nUNION ALL SELECT 'closed_issue',number,title,html_url,closed_at FROM issues WHERE closed_at >= TIMESTAMP '2026-11-29 16:00:00' AND closed_at < TIMESTAMP '2026-12-06 16:00:00'\nUNION ALL SELECT 'open_pr',number,title,html_url,created_at FROM pull_requests WHERE state='open'\nUNION ALL SELECT 'open_issue',number,title,html_url,created_at FROM issues WHERE state='open'\nUNION ALL SELECT 'unassigned_issue',number,title,html_url,created_at FROM issues WHERE state='open' AND array_length(assignees)=0\nORDER BY kind,event_time,number\n",
+  "rows": [
+    {
+      "kind": "merged_pr",
+      "number": 1,
+      "title": "fix(runtime): make native store open modes explicit — birthday PR #1",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/1",
+      "event_time": "2026-11-30 15:14:04"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 2,
+      "title": "style(portal): refine the bilingual visual system and color palette",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/2",
+      "event_time": "2026-11-30 15:32:57"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 3,
+      "title": "Improve Knowhere discovery and integration guides",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/3",
+      "event_time": "2026-12-01 15:17:10"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 4,
+      "title": "Maintain native assets and adapter guides",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/4",
+      "event_time": "2026-12-01 16:35:19"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 5,
+      "title": "fix(runtime): preserve database path identity across working-directory changes",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/5",
+      "event_time": "2026-12-01 16:38:43"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 6,
+      "title": "research: grow native knowledge materials and independent adapter cases",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/6",
+      "event_time": "2026-12-02 02:37:21"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 7,
+      "title": "Align four research areas and public documentation",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/7",
+      "event_time": "2026-12-02 04:43:42"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 8,
+      "title": "Refine bilingual homepage UI",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/8",
+      "event_time": "2026-12-02 04:49:50"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 9,
+      "title": "Add two classified native and data adaptation research rounds",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/9",
+      "event_time": "2026-12-02 05:03:47"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 10,
+      "title": "Research: five-area alignment, Knowhere source intelligence and MIT",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/10",
+      "event_time": "2026-12-02 07:45:07"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 11,
+      "title": "docs: clarify five-area read-only maintenance and evidence boundaries",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/11",
+      "event_time": "2026-12-03 08:35:40"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 12,
+      "title": "research(area-01): distinguish data quality metrics and measurement provenance",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/12",
+      "event_time": "2026-12-03 09:04:43"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 13,
+      "title": "research(area-02): audit conditional SPDX flag completeness",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/13",
+      "event_time": "2026-12-03 09:05:32"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 14,
+      "title": "research(area-03): clarify retrieval scope and remote side effects",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/14",
+      "event_time": "2026-12-03 09:05:51"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 15,
+      "title": "research(area-04): distinguish generative search and training controls",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/15",
+      "event_time": "2026-12-03 09:05:59"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 16,
+      "title": "research(area-05): compare document-selection semantics and developer requirements",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/16",
+      "event_time": "2026-12-03 09:06:08"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 17,
+      "title": "research(area-01): deepen December 1–3 native knowledge studies",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/17",
+      "event_time": "2026-12-03 09:25:15"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 18,
+      "title": "research(area-02): deepen three SPDX data adaptation studies",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/18",
+      "event_time": "2026-12-03 09:25:25"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 19,
+      "title": "research(area-03): expand deployment, cleanup and retrieval scope analysis",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/19",
+      "event_time": "2026-12-03 09:25:33"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 20,
+      "title": "research(area-04): deepen three discovery and content-control studies",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/20",
+      "event_time": "2026-12-03 09:25:51"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 21,
+      "title": "research(area-05): deepen audience, competitive and application studies",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/21",
+      "event_time": "2026-12-03 09:26:11"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 22,
+      "title": "Refine Area 04 GEO and Area 05 external product intelligence",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/22",
+      "event_time": "2026-12-03 12:02:46"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 23,
+      "title": "Improve reuse value of all 32 research assets without changing area contracts",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/23",
+      "event_time": "2026-12-03 12:23:53"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 24,
+      "title": "Research: 2026-12-04 five-area evidence-bound increment",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/24",
+      "event_time": "2026-12-04 10:07:20"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 25,
+      "title": "docs: streamline five-area research and public documentation",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/25",
+      "event_time": "2026-12-04 10:51:25"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 26,
+      "title": "Research: strict five-area depth round with executed evidence and source reconciliation",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/26",
+      "event_time": "2026-12-04 11:21:36"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 27,
+      "title": "Research 01: RDF identity, canonicalization and provenance boundaries",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/27",
+      "event_time": "2026-12-05 07:36:06"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 28,
+      "title": "Research 02: reproducible SPDX reference-link continuity and ownership",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/28",
+      "event_time": "2026-12-05 07:38:33"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 29,
+      "title": "Research 03: upstream merge reconciliation and execution evidence contracts",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/29",
+      "event_time": "2026-12-05 07:42:17"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 30,
+      "title": "Research 04: attribution, fixed destination identity and measurement scope",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/30",
+      "event_time": "2026-12-05 07:47:23"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 31,
+      "title": "Research 05: evidence handoff, recovery boundaries and product decisions",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/31",
+      "event_time": "2026-12-05 07:53:49"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 32,
+      "title": "Refactor five-area repository architecture and documentation",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/32",
+      "event_time": "2026-12-05 09:00:15"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 33,
+      "title": "Complete first five research rounds and historical evidence",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/33",
+      "event_time": "2026-12-05 09:54:33"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 34,
+      "title": "01 | Independent native knowledge content · December 1–5",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/34",
+      "event_time": "2026-12-06 05:29:38"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 35,
+      "title": "02 | Independent data adaptation content · December 1–5",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/35",
+      "event_time": "2026-12-06 05:30:15"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 36,
+      "title": "03 | Independent technical integration content · December 1–5",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/36",
+      "event_time": "2026-12-06 05:30:43"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 37,
+      "title": "04 | Independent GEO content and practical cases · December 1–5",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/37",
+      "event_time": "2026-12-06 05:31:16"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 38,
+      "title": "05 | Independent product intelligence content and practical cases · December 1–5",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/38",
+      "event_time": "2026-12-06 05:31:46"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 39,
+      "title": "Fix relocated practice links in Areas 04 and 05",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/39",
+      "event_time": "2026-12-06 05:33:41"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 40,
+      "title": "Fix reciprocal practice-to-content links in Areas 04 and 05",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/40",
+      "event_time": "2026-12-06 05:43:59"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 41,
+      "title": "Human content | Expand all 25 articles and 10 worked practices",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/41",
+      "event_time": "2026-12-06 06:21:21"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 42,
+      "title": "Human content | Add task-oriented reading navigation and refine 10 practices",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/42",
+      "event_time": "2026-12-06 08:14:19"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 1,
+      "title": "fix(runtime): make native store open modes explicit — birthday PR #1",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/1",
+      "event_time": "2026-11-30 15:10:35"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 2,
+      "title": "style(portal): refine the bilingual visual system and color palette",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/2",
+      "event_time": "2026-11-30 15:27:26"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 3,
+      "title": "Improve Knowhere discovery and integration guides",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/3",
+      "event_time": "2026-12-01 14:21:31"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 4,
+      "title": "Maintain native assets and adapter guides",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/4",
+      "event_time": "2026-12-01 15:29:07"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 5,
+      "title": "fix(runtime): preserve database path identity across working-directory changes",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/5",
+      "event_time": "2026-12-01 16:37:16"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 6,
+      "title": "research: grow native knowledge materials and independent adapter cases",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/6",
+      "event_time": "2026-12-02 02:36:34"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 7,
+      "title": "Align four research areas and public documentation",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/7",
+      "event_time": "2026-12-02 04:43:05"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 8,
+      "title": "Refine bilingual homepage UI",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/8",
+      "event_time": "2026-12-02 04:49:14"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 9,
+      "title": "Add two classified native and data adaptation research rounds",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/9",
+      "event_time": "2026-12-02 05:02:49"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 10,
+      "title": "Research: five-area alignment, Knowhere source intelligence and MIT",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/10",
+      "event_time": "2026-12-02 07:42:08"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 11,
+      "title": "docs: clarify five-area read-only maintenance and evidence boundaries",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/11",
+      "event_time": "2026-12-03 08:34:17"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 12,
+      "title": "research(area-01): distinguish data quality metrics and measurement provenance",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/12",
+      "event_time": "2026-12-03 08:47:11"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 13,
+      "title": "research(area-02): audit conditional SPDX flag completeness",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/13",
+      "event_time": "2026-12-03 08:48:00"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 14,
+      "title": "research(area-03): clarify retrieval scope and remote side effects",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/14",
+      "event_time": "2026-12-03 08:49:38"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 15,
+      "title": "research(area-04): distinguish generative search and training controls",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/15",
+      "event_time": "2026-12-03 08:50:33"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 16,
+      "title": "research(area-05): compare document-selection semantics and developer requirements",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/16",
+      "event_time": "2026-12-03 08:51:42"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 17,
+      "title": "research(area-01): deepen December 1–3 native knowledge studies",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/17",
+      "event_time": "2026-12-03 09:10:11"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 18,
+      "title": "research(area-02): deepen three SPDX data adaptation studies",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/18",
+      "event_time": "2026-12-03 09:13:13"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 19,
+      "title": "research(area-03): expand deployment, cleanup and retrieval scope analysis",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/19",
+      "event_time": "2026-12-03 09:16:31"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 20,
+      "title": "research(area-04): deepen three discovery and content-control studies",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/20",
+      "event_time": "2026-12-03 09:19:37"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 21,
+      "title": "research(area-05): deepen audience, competitive and application studies",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/21",
+      "event_time": "2026-12-03 09:22:53"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 22,
+      "title": "Refine Area 04 GEO and Area 05 external product intelligence",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/22",
+      "event_time": "2026-12-03 11:45:12"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 23,
+      "title": "Improve reuse value of all 32 research assets without changing area contracts",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/23",
+      "event_time": "2026-12-03 12:23:08"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 24,
+      "title": "Research: 2026-12-04 five-area evidence-bound increment",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/24",
+      "event_time": "2026-12-04 08:24:00"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 25,
+      "title": "docs: streamline five-area research and public documentation",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/25",
+      "event_time": "2026-12-04 10:50:47"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 26,
+      "title": "Research: strict five-area depth round with executed evidence and source reconciliation",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/26",
+      "event_time": "2026-12-04 11:20:21"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 27,
+      "title": "Research 01: RDF identity, canonicalization and provenance boundaries",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/27",
+      "event_time": "2026-12-05 07:35:28"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 28,
+      "title": "Research 02: reproducible SPDX reference-link continuity and ownership",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/28",
+      "event_time": "2026-12-05 07:37:58"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 29,
+      "title": "Research 03: upstream merge reconciliation and execution evidence contracts",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/29",
+      "event_time": "2026-12-05 07:41:20"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 30,
+      "title": "Research 04: attribution, fixed destination identity and measurement scope",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/30",
+      "event_time": "2026-12-05 07:46:50"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 31,
+      "title": "Research 05: evidence handoff, recovery boundaries and product decisions",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/31",
+      "event_time": "2026-12-05 07:53:02"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 32,
+      "title": "Refactor five-area repository architecture and documentation",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/32",
+      "event_time": "2026-12-05 08:59:42"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 33,
+      "title": "Complete first five research rounds and historical evidence",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/33",
+      "event_time": "2026-12-05 09:54:03"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 34,
+      "title": "01 | Independent native knowledge content · December 1–5",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/34",
+      "event_time": "2026-12-06 05:29:19"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 35,
+      "title": "02 | Independent data adaptation content · December 1–5",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/35",
+      "event_time": "2026-12-06 05:30:04"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 36,
+      "title": "03 | Independent technical integration content · December 1–5",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/36",
+      "event_time": "2026-12-06 05:30:33"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 37,
+      "title": "04 | Independent GEO content and practical cases · December 1–5",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/37",
+      "event_time": "2026-12-06 05:31:04"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 38,
+      "title": "05 | Independent product intelligence content and practical cases · December 1–5",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/38",
+      "event_time": "2026-12-06 05:31:36"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 39,
+      "title": "Fix relocated practice links in Areas 04 and 05",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/39",
+      "event_time": "2026-12-06 05:33:07"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 40,
+      "title": "Fix reciprocal practice-to-content links in Areas 04 and 05",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/40",
+      "event_time": "2026-12-06 05:43:21"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 41,
+      "title": "Human content | Expand all 25 articles and 10 worked practices",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/41",
+      "event_time": "2026-12-06 06:20:22"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 42,
+      "title": "Human content | Add task-oriented reading navigation and refine 10 practices",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/42",
+      "event_time": "2026-12-06 08:12:48"
+    }
+  ],
+  "referenceRows": [
+    {
+      "kind": "opened_pr",
+      "number": 42,
+      "event_time": "2026-12-06T08:12:48Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 41,
+      "event_time": "2026-12-06T06:20:22Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 40,
+      "event_time": "2026-12-06T05:43:21Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 39,
+      "event_time": "2026-12-06T05:33:07Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 38,
+      "event_time": "2026-12-06T05:31:36Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 37,
+      "event_time": "2026-12-06T05:31:04Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 36,
+      "event_time": "2026-12-06T05:30:33Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 35,
+      "event_time": "2026-12-06T05:30:04Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 34,
+      "event_time": "2026-12-06T05:29:19Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 33,
+      "event_time": "2026-12-05T09:54:03Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 32,
+      "event_time": "2026-12-05T08:59:42Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 31,
+      "event_time": "2026-12-05T07:53:02Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 30,
+      "event_time": "2026-12-05T07:46:50Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 29,
+      "event_time": "2026-12-05T07:41:20Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 28,
+      "event_time": "2026-12-05T07:37:58Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 27,
+      "event_time": "2026-12-05T07:35:28Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 26,
+      "event_time": "2026-12-04T11:20:21Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 25,
+      "event_time": "2026-12-04T10:50:47Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 24,
+      "event_time": "2026-12-04T08:24:00Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 23,
+      "event_time": "2026-12-03T12:23:08Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 22,
+      "event_time": "2026-12-03T11:45:12Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 21,
+      "event_time": "2026-12-03T09:22:53Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 20,
+      "event_time": "2026-12-03T09:19:37Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 19,
+      "event_time": "2026-12-03T09:16:31Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 18,
+      "event_time": "2026-12-03T09:13:13Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 17,
+      "event_time": "2026-12-03T09:10:11Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 16,
+      "event_time": "2026-12-03T08:51:42Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 15,
+      "event_time": "2026-12-03T08:50:33Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 14,
+      "event_time": "2026-12-03T08:49:38Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 13,
+      "event_time": "2026-12-03T08:48:00Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 12,
+      "event_time": "2026-12-03T08:47:11Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 11,
+      "event_time": "2026-12-03T08:34:17Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 10,
+      "event_time": "2026-12-02T07:42:08Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 9,
+      "event_time": "2026-12-02T05:02:49Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 8,
+      "event_time": "2026-12-02T04:49:14Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 7,
+      "event_time": "2026-12-02T04:43:05Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 6,
+      "event_time": "2026-12-02T02:36:34Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 5,
+      "event_time": "2026-12-01T16:37:16Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 4,
+      "event_time": "2026-12-01T15:29:07Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 3,
+      "event_time": "2026-12-01T14:21:31Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 2,
+      "event_time": "2026-11-30T15:27:26Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 1,
+      "event_time": "2026-11-30T15:10:35Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 42,
+      "event_time": "2026-12-06T08:14:19Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 41,
+      "event_time": "2026-12-06T06:21:21Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 40,
+      "event_time": "2026-12-06T05:43:59Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 39,
+      "event_time": "2026-12-06T05:33:41Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 38,
+      "event_time": "2026-12-06T05:31:46Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 37,
+      "event_time": "2026-12-06T05:31:16Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 36,
+      "event_time": "2026-12-06T05:30:43Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 35,
+      "event_time": "2026-12-06T05:30:15Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 34,
+      "event_time": "2026-12-06T05:29:38Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 33,
+      "event_time": "2026-12-05T09:54:33Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 32,
+      "event_time": "2026-12-05T09:00:15Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 31,
+      "event_time": "2026-12-05T07:53:49Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 30,
+      "event_time": "2026-12-05T07:47:23Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 29,
+      "event_time": "2026-12-05T07:42:17Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 28,
+      "event_time": "2026-12-05T07:38:33Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 27,
+      "event_time": "2026-12-05T07:36:06Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 26,
+      "event_time": "2026-12-04T11:21:36Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 25,
+      "event_time": "2026-12-04T10:51:25Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 24,
+      "event_time": "2026-12-04T10:07:20Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 23,
+      "event_time": "2026-12-03T12:23:53Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 22,
+      "event_time": "2026-12-03T12:02:46Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 21,
+      "event_time": "2026-12-03T09:26:11Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 20,
+      "event_time": "2026-12-03T09:25:51Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 19,
+      "event_time": "2026-12-03T09:25:33Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 18,
+      "event_time": "2026-12-03T09:25:25Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 17,
+      "event_time": "2026-12-03T09:25:15Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 16,
+      "event_time": "2026-12-03T09:06:08Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 15,
+      "event_time": "2026-12-03T09:05:59Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 14,
+      "event_time": "2026-12-03T09:05:51Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 13,
+      "event_time": "2026-12-03T09:05:32Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 12,
+      "event_time": "2026-12-03T09:04:43Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 11,
+      "event_time": "2026-12-03T08:35:40Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 10,
+      "event_time": "2026-12-02T07:45:07Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 9,
+      "event_time": "2026-12-02T05:03:47Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 8,
+      "event_time": "2026-12-02T04:49:50Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 7,
+      "event_time": "2026-12-02T04:43:42Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 6,
+      "event_time": "2026-12-02T02:37:21Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 5,
+      "event_time": "2026-12-01T16:38:43Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 4,
+      "event_time": "2026-12-01T16:35:19Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 3,
+      "event_time": "2026-12-01T15:17:10Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 2,
+      "event_time": "2026-11-30T15:32:57Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 1,
+      "event_time": "2026-11-30T15:14:04Z"
+    }
+  ],
+  "priorEvidence": null,
+  "qualifications": "公开 PR/Issue 对象字段，不包含完整历史状态转换和组织内部活动"
+}

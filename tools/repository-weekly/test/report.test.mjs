@@ -1,0 +1,16 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {windowFor,compare,reference,render} from '../src/report.mjs';
+const now=Date.parse('2026-12-10T02:00:00Z'),w=windowFor('',now);
+const row=(kind='opened_pr',number=4,event_time='2026-12-01T06:22:00Z')=>({kind,number,event_time});
+const method={method:'https://github.com/example/orbis/test',window:{from:w.from,to:w.to},notes:{'x/y':{lead:'人工判断',claims:[{kind:'opened_pr',id:4,headline:'验证',context:'上下文',next:'后续',evidence:'https://github.com/x/y/pull/4'}]}}};
+const show=(a,rows=[],editorial=method)=>render({repo:'x/y',window:w,audit:a,rows,editorial,readEnd:'2026-12-10T02:00:00Z'});
+test('closed Shanghai week is half-open',()=>{assert.equal(w.fromUtc,'2026-11-29T16:00:00.000Z');assert.equal(w.toUtc,'2026-12-06T16:00:00.000Z');assert.throws(()=>windowFor('2026-12-14',now));});
+test('midnight at start counts, end does not',()=>assert.deepEqual(reference([{number:1,created_at:w.fromUtc},{number:2,created_at:w.toUtc}],[],w).map(x=>x.number),[1]));
+test('merge is not a standalone closed-unmerged event',()=>{const x={number:4,created_at:w.fromUtc,closed_at:w.fromUtc,merged_at:w.fromUtc};assert.deepEqual(reference([x],[],w).map(x=>x.kind),['opened_pr','merged_pr']);});
+test('equal totals with different IDs or timestamps disagree',()=>{assert.equal(compare([row()],[row('opened_pr',5)]).status,'WINDOW_MISMATCH');assert.equal(compare([row()],[row('opened_pr',4,w.fromUtc)]).status,'WINDOW_MISMATCH');});
+test('snapshot discrepancy does not become a week discrepancy',()=>{const a=compare([row(),row('open_pr')],[row()]);assert.equal(a.status,'SNAPSHOT_DIFFERENCE');assert.match(show(a,[row(),row('open_pr')]),/两次读取的当前队列不同/);});
+test('partial and pre-creation are never reported as zero',()=>{assert.doesNotMatch(show({status:'PARTIAL'}),/新开 0/);assert.match(show({status:'NOT_YET_CREATED'}),/仓库还未建立/);});
+test('verified editorial stays scoped to its window and IDs',()=>{assert.match(show(compare([row()],[row()]),[row()]),/人工判断/);assert.doesNotMatch(show(compare([row('opened_pr',5)],[row('opened_pr',5)]),[row('opened_pr',5)]),/人工判断/);assert.doesNotMatch(show(compare([row()],[row()]),[row()],{...method,window:{from:'2026-11-23',to:'2026-11-30'}}),/人工判断/);});
+test('verified empty window is readable, with no raw HTML or Chinese full stop',()=>{const s=show(compare([],[]));assert.match(s,/本周没有符合/);assert.doesNotMatch(s,/<[a-zA-Z]|。/);});
+test('same repository link for a different PR cannot anchor an editorial claim',()=>{const n=structuredClone(method);n.notes['x/y'].claims[0].evidence='https://github.com/x/y/pull/5';assert.doesNotMatch(show(compare([row()],[row()]),[row()],n),/人工判断/);});
