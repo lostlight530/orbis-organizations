@@ -1,0 +1,289 @@
+{
+  "repo": "inclusionAI/ling-cookbook",
+  "window": {
+    "from": "2026-11-30",
+    "to": "2026-12-07",
+    "fromUtc": "2026-11-29T16:00:00.000Z",
+    "toUtc": "2026-12-06T16:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "generator": {
+    "node": "v24.23.0",
+    "ava": "4.0.7",
+    "generatorSha": "ab78775b08f8da8cee78a3af115c6838328e6197",
+    "runId": "48529137320",
+    "runAttempt": "1"
+  },
+  "createdAt": "2026-08-13T06:42:16Z",
+  "availableFrom": null,
+  "sourceCoverage": {
+    "avaStart": "2026-12-10T10:50:34.456Z",
+    "issues": 1,
+    "prs": 25,
+    "cap": 1000
+  },
+  "readEnd": "2026-12-10T10:50:35.443Z",
+  "sql": "SELECT 'opened_pr' AS kind, number, title, html_url, created_at AS event_time FROM pull_requests WHERE created_at >= TIMESTAMP '2026-11-29 16:00:00' AND created_at < TIMESTAMP '2026-12-06 16:00:00'\nUNION ALL SELECT 'merged_pr',number,title,html_url,merged_at FROM pull_requests WHERE merged_at >= TIMESTAMP '2026-11-29 16:00:00' AND merged_at < TIMESTAMP '2026-12-06 16:00:00'\nUNION ALL SELECT 'closed_unmerged_pr',number,title,html_url,closed_at FROM pull_requests WHERE merged_at IS NULL AND closed_at >= TIMESTAMP '2026-11-29 16:00:00' AND closed_at < TIMESTAMP '2026-12-06 16:00:00'\nUNION ALL SELECT 'opened_issue',number,title,html_url,created_at FROM issues WHERE created_at >= TIMESTAMP '2026-11-29 16:00:00' AND created_at < TIMESTAMP '2026-12-06 16:00:00'\nUNION ALL SELECT 'closed_issue',number,title,html_url,closed_at FROM issues WHERE closed_at >= TIMESTAMP '2026-11-29 16:00:00' AND closed_at < TIMESTAMP '2026-12-06 16:00:00'\nUNION ALL SELECT 'open_pr',number,title,html_url,created_at FROM pull_requests WHERE state='open'\nUNION ALL SELECT 'open_issue',number,title,html_url,created_at FROM issues WHERE state='open'\nUNION ALL SELECT 'unassigned_issue',number,title,html_url,created_at FROM issues WHERE state='open' AND array_length(assignees)=0\nORDER BY kind,event_time,number\n",
+  "rows": [
+    {
+      "kind": "closed_unmerged_pr",
+      "number": 14,
+      "title": "docs: add chinese-nl2sql finetuning recipe for Ling-3.0-tiny",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/14",
+      "event_time": "2026-11-30 04:59:59"
+    },
+    {
+      "kind": "closed_unmerged_pr",
+      "number": 18,
+      "title": "feat(finetuning): add verified Ling MLX undercover-player recipe",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/18",
+      "event_time": "2026-12-01 09:54:04"
+    },
+    {
+      "kind": "closed_unmerged_pr",
+      "number": 19,
+      "title": "fix(eval): validate tool argument types and numeric bounds",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/19",
+      "event_time": "2026-12-01 09:54:07"
+    },
+    {
+      "kind": "open_issue",
+      "number": 11,
+      "title": "[2026 开源轻训营专属 Issue] Ling-3.0-tiny 微调与应用 Recipe (支持多人认领)",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/issues/11",
+      "event_time": "2026-10-12 14:33:19"
+    },
+    {
+      "kind": "open_pr",
+      "number": 4,
+      "title": "feat: add OpenRouter agent setup bundle",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/4",
+      "event_time": "2026-09-08 08:30:47"
+    },
+    {
+      "kind": "open_pr",
+      "number": 12,
+      "title": "docs: add Ling-3.0-tiny QLoRA fine-tuning recipe for invoice JSON extraction",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/12",
+      "event_time": "2026-10-16 05:11:21"
+    },
+    {
+      "kind": "open_pr",
+      "number": 17,
+      "title": "docs(finetuning): add Ling word-memory LoRA pilot recipe",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/17",
+      "event_time": "2026-11-07 03:24:52"
+    },
+    {
+      "kind": "open_pr",
+      "number": 23,
+      "title": "docs(finetuning): add Ling-3.0-tiny Galgame release extraction recipe",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/23",
+      "event_time": "2026-12-01 16:09:47"
+    },
+    {
+      "kind": "open_pr",
+      "number": 24,
+      "title": "docs(finetuning): add WebShop RAG QLoRA recipe for Ling-3.0-tiny",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/24",
+      "event_time": "2026-12-02 07:21:05"
+    },
+    {
+      "kind": "open_pr",
+      "number": 25,
+      "title": "docs(finetuning): add Chinese lifecycle query rewrite recipe",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/25",
+      "event_time": "2026-12-03 15:04:54"
+    },
+    {
+      "kind": "open_pr",
+      "number": 26,
+      "title": "docs(finetuning): add Ling-3.0-tiny CUDA log triage recipe",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/26",
+      "event_time": "2026-12-06 15:45:42"
+    },
+    {
+      "kind": "open_pr",
+      "number": 27,
+      "title": "docs(finetuning): add traceable dialogue memory update recipe for Ling-3.0-tiny",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/27",
+      "event_time": "2026-12-08 04:24:04"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 23,
+      "title": "docs(finetuning): add Ling-3.0-tiny Galgame release extraction recipe",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/23",
+      "event_time": "2026-12-01 16:09:47"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 24,
+      "title": "docs(finetuning): add WebShop RAG QLoRA recipe for Ling-3.0-tiny",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/24",
+      "event_time": "2026-12-02 07:21:05"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 25,
+      "title": "docs(finetuning): add Chinese lifecycle query rewrite recipe",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/25",
+      "event_time": "2026-12-03 15:04:54"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 26,
+      "title": "docs(finetuning): add Ling-3.0-tiny CUDA log triage recipe",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/26",
+      "event_time": "2026-12-06 15:45:42"
+    }
+  ],
+  "referenceRows": [
+    {
+      "kind": "opened_pr",
+      "number": 26,
+      "event_time": "2026-12-06T15:45:42Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 25,
+      "event_time": "2026-12-03T15:04:54Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 24,
+      "event_time": "2026-12-02T07:21:05Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 23,
+      "event_time": "2026-12-01T16:09:47Z"
+    },
+    {
+      "kind": "closed_unmerged_pr",
+      "number": 19,
+      "event_time": "2026-12-01T09:54:07Z"
+    },
+    {
+      "kind": "closed_unmerged_pr",
+      "number": 18,
+      "event_time": "2026-12-01T09:54:04Z"
+    },
+    {
+      "kind": "closed_unmerged_pr",
+      "number": 14,
+      "event_time": "2026-11-30T04:59:59Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 27,
+      "event_time": "2026-12-08T04:24:04Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 26,
+      "event_time": "2026-12-06T15:45:42Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 25,
+      "event_time": "2026-12-03T15:04:54Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 24,
+      "event_time": "2026-12-02T07:21:05Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 23,
+      "event_time": "2026-12-01T16:09:47Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 17,
+      "event_time": "2026-11-07T03:24:52Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 12,
+      "event_time": "2026-10-16T05:11:21Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 4,
+      "event_time": "2026-09-08T08:30:47Z"
+    },
+    {
+      "kind": "open_issue",
+      "number": 11,
+      "event_time": "2026-10-12T14:33:19Z"
+    }
+  ],
+  "priorEvidence": {
+    "window": {
+      "from": "2026-11-23",
+      "to": "2026-11-30",
+      "fromUtc": "2026-11-22T16:00:00.000Z",
+      "toUtc": "2026-11-29T16:00:00.000Z",
+      "timezone": "Asia/Shanghai"
+    },
+    "cells": [
+      {
+        "kind": "opened_pr",
+        "a": 2,
+        "b": 2,
+        "avaOnly": [],
+        "restOnly": [],
+        "timeMismatch": [],
+        "matched": [
+          21,
+          22
+        ]
+      },
+      {
+        "kind": "merged_pr",
+        "a": 2,
+        "b": 2,
+        "avaOnly": [],
+        "restOnly": [],
+        "timeMismatch": [],
+        "matched": [
+          20,
+          22
+        ]
+      },
+      {
+        "kind": "closed_unmerged_pr",
+        "a": 1,
+        "b": 1,
+        "avaOnly": [],
+        "restOnly": [],
+        "timeMismatch": [],
+        "matched": [
+          21
+        ]
+      },
+      {
+        "kind": "opened_issue",
+        "a": 0,
+        "b": 0,
+        "avaOnly": [],
+        "restOnly": [],
+        "timeMismatch": [],
+        "matched": []
+      },
+      {
+        "kind": "closed_issue",
+        "a": 0,
+        "b": 0,
+        "avaOnly": [],
+        "restOnly": [],
+        "timeMismatch": [],
+        "matched": []
+      }
+    ],
+    "sql": "SELECT 'opened_pr' AS kind, number, title, html_url, created_at AS event_time FROM pull_requests WHERE created_at >= TIMESTAMP '2026-11-22 16:00:00' AND created_at < TIMESTAMP '2026-11-29 16:00:00'\nUNION ALL SELECT 'merged_pr',number,title,html_url,merged_at FROM pull_requests WHERE merged_at >= TIMESTAMP '2026-11-22 16:00:00' AND merged_at < TIMESTAMP '2026-11-29 16:00:00'\nUNION ALL SELECT 'closed_unmerged_pr',number,title,html_url,closed_at FROM pull_requests WHERE merged_at IS NULL AND closed_at >= TIMESTAMP '2026-11-22 16:00:00' AND closed_at < TIMESTAMP '2026-11-29 16:00:00'\nUNION ALL SELECT 'opened_issue',number,title,html_url,created_at FROM issues WHERE created_at >= TIMESTAMP '2026-11-22 16:00:00' AND created_at < TIMESTAMP '2026-11-29 16:00:00'\nUNION ALL SELECT 'closed_issue',number,title,html_url,closed_at FROM issues WHERE closed_at >= TIMESTAMP '2026-11-22 16:00:00' AND closed_at < TIMESTAMP '2026-11-29 16:00:00'\nUNION ALL SELECT 'open_pr',number,title,html_url,created_at FROM pull_requests WHERE state='open'\nUNION ALL SELECT 'open_issue',number,title,html_url,created_at FROM issues WHERE state='open'\nUNION ALL SELECT 'unassigned_issue',number,title,html_url,created_at FROM issues WHERE state='open' AND array_length(assignees)=0\nORDER BY kind,event_time,number\n"
+  },
+  "qualifications": "公开 PR/Issue 对象字段，不包含完整历史状态转换和组织内部活动"
+}

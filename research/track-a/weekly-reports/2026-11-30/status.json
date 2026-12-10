@@ -1,0 +1,106 @@
+{
+  "window": {
+    "from": "2026-11-30",
+    "to": "2026-12-07",
+    "fromUtc": "2026-11-29T16:00:00.000Z",
+    "toUtc": "2026-12-06T16:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "generator": {
+    "node": "v24.23.0",
+    "ava": "4.0.7",
+    "generatorSha": "ab78775b08f8da8cee78a3af115c6838328e6197",
+    "runId": "48529137320",
+    "runAttempt": "1"
+  },
+  "results": [
+    {
+      "repo": "lostlight530/assets-knowwhere",
+      "status": "MATCH",
+      "createdAt": "2026-11-30T14:34:04Z",
+      "availableFrom": "2026-11-30T14:34:04Z",
+      "counts": [
+        [
+          "opened_pr",
+          42
+        ],
+        [
+          "merged_pr",
+          42
+        ],
+        [
+          "closed_unmerged_pr",
+          0
+        ],
+        [
+          "opened_issue",
+          0
+        ],
+        [
+          "closed_issue",
+          0
+        ],
+        [
+          "open_pr",
+          0
+        ],
+        [
+          "open_issue",
+          0
+        ],
+        [
+          "unassigned_issue",
+          0
+        ]
+      ],
+      "prior": null
+    },
+    {
+      "repo": "inclusionAI/ling-cookbook",
+      "status": "MATCH",
+      "createdAt": "2026-08-13T06:42:16Z",
+      "availableFrom": null,
+      "counts": [
+        [
+          "opened_pr",
+          4
+        ],
+        [
+          "merged_pr",
+          0
+        ],
+        [
+          "closed_unmerged_pr",
+          3
+        ],
+        [
+          "opened_issue",
+          0
+        ],
+        [
+          "closed_issue",
+          0
+        ],
+        [
+          "open_pr",
+          8
+        ],
+        [
+          "open_issue",
+          1
+        ],
+        [
+          "unassigned_issue",
+          0
+        ]
+      ],
+      "prior": {
+        "opened_pr": 2,
+        "merged_pr": 2,
+        "closed_unmerged_pr": 1,
+        "opened_issue": 0,
+        "closed_issue": 0
+      }
+    }
+  ]
+}
