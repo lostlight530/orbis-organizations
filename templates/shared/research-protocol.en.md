@@ -23,3 +23,5 @@ An amendment must not silently rewrite rules used for earlier observations — p
 Specify what will distinguish an agent claim from an observed effect if relevant
 
 Record when the protocol was fixed, when collection first started, the target as-of time and any later amendments. A protocol written after collection began describes the method retrospectively; mark which rules were actually fixed before collection
+
+For each chronology claim, cite the evidence behind that timestamp. A frozen protocol commit establishes the recorded revision and commit order; it does not establish when the first off-repository read happened. Keep that clock source separate and mark it source-reported or unknown if it cannot be independently checked
