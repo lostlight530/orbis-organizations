@@ -24,7 +24,7 @@ PR：新开 42，合并 42，未合并而记录关闭 0；Issue：新开 0，记
 
 读取于 2026-12-10T10:26:18.215Z 附近：开放 PR 0，开放 Issue 0（未指派 0）这是读取时快照，不是周末历史状态
 
-[完整事件与来源](tools/repository-weekly/sample-evidence/lostlight530--assets-knowwhere/evidence.json) · [编号及时间对账](tools/repository-weekly/sample-evidence/lostlight530--assets-knowwhere/audit.json) · [观测方法](https://github.com/lostlight530/orbis-organizations/blob/e2b572e3f8efe09075cd962a23abb152923e5c7b/templates/software-ecosystem/repository-weekly-report.zh-CN.md)
+本地对账：AVA 与 GitHub REST 的事件编号、时间和当前队列一致 · [PR 来源](https://api.github.com/repos/lostlight530/assets-knowwhere/pulls?state=all&per_page=100) · [Issue 来源](https://api.github.com/repos/lostlight530/assets-knowwhere/issues?state=all&per_page=100)
 
 这里统计公开 Issue 和 PR；记录关闭不代表全部关闭或重开事件，不据此推断发布、采用或个人绩效
 
@@ -52,8 +52,12 @@ PR：新开 4，合并 0，未合并而记录关闭 3；Issue：新开 0，记�
 
 读取于 2026-12-10T10:26:21.098Z 附近：开放 PR 8，开放 Issue 1（未指派 0）这是读取时快照，不是周末历史状态
 
-[完整事件与来源](tools/repository-weekly/sample-evidence/inclusionAI--ling-cookbook/evidence.json) · [编号及时间对账](tools/repository-weekly/sample-evidence/inclusionAI--ling-cookbook/audit.json) · [观测方法](https://github.com/lostlight530/orbis-organizations/blob/e2b572e3f8efe09075cd962a23abb152923e5c7b/templates/software-ecosystem/repository-weekly-report.zh-CN.md)
+本地对账：AVA 与 GitHub REST 的事件编号、时间和当前队列一致 · [PR 来源](https://api.github.com/repos/inclusionAI/ling-cookbook/pulls?state=all&per_page=100) · [Issue 来源](https://api.github.com/repos/inclusionAI/ling-cookbook/issues?state=all&per_page=100)
 
 这里统计公开 Issue 和 PR；记录关闭不代表全部关闭或重开事件，不据此推断发布、采用或个人绩效
 
-[本期采集状态](tools/repository-weekly/sample-evidence/status.json)
+## 核对说明
+
+两仓样例来自本地实跑，统计范围和读取时间见上文；原始来源为 GitHub 公共接口，链接打开的是当前记录，不是历史快照；自动运行后，逐项核对文件与周报一起保存在该次 Actions 产物中
+
+这还不是远端运行回执，详见[运行说明](tools/repository-weekly/README.md)与 [Orbis Track A 周报模板](https://github.com/lostlight530/orbis-organizations/blob/e2b572e3f8efe09075cd962a23abb152923e5c7b/templates/software-ecosystem/repository-weekly-report.zh-CN.md)
