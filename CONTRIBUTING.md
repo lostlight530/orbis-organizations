@@ -39,3 +39,7 @@ See [Security policy](SECURITY.md), [Code of conduct](CODE_OF_CONDUCT.md) and [L
 Before opening a PR, link the smallest relevant public evidence unit and state what was actually checked. Distinguish the requested cutoff, observed interval and dated correction
 
 提交前链接最小的公开证据单位，写明实际做过的检查，区分目标截点、实际观测区间与纠正日期
+
+Use the [repository snapshot template](templates/software-ecosystem/repository-snapshot.en.md) for a one-time public inventory; use the weekly template only for a defined reporting period. A maintainer may merge a bounded record without independently reproducing the behavior it describes
+
+单次公开仓库截面用[对应模板](templates/software-ecosystem/repository-snapshot.zh-CN.md)，有明确周窗口才用周报模板。维护方合并一份有界记录，不代表已独立复现该记录描述的行为
