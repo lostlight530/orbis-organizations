@@ -1,0 +1,73 @@
+{
+  "window": {
+    "from": "2026-11-30",
+    "to": "2026-12-07"
+  },
+  "method": "https://github.com/lostlight530/orbis-organizations/blob/e2b572e3f8efe09075cd962a23abb152923e5c7b/templates/software-ecosystem/repository-weekly-report.zh-CN.md",
+  "notes": {
+    "inclusionAI/ling-cookbook": {
+      "lead": "本周没有新提案合入，但本周确实有三个旧提案结束了。它们不是一个问题，下一步也不同",
+      "claims": [
+        {
+          "kind": "closed_unmerged_pr",
+          "id": 14,
+          "headline": "补实验，再谈合入",
+          "context": "公开反馈指出缺实际微调、对照和权重；这条反馈早于本周，本周发生的是关闭",
+          "evidence": "https://github.com/inclusionAI/ling-cookbook/pull/14#issuecomment-7215533345",
+          "next": "如果重新提交，再核对是否提供固定版本、基座对照和权重，不用按老进度催审"
+        },
+        {
+          "kind": "closed_unmerged_pr",
+          "id": 18,
+          "headline": "重做验证，不只修输出格式",
+          "context": "公开反馈指出，格式虽合规，未见样本上仍出现重复表达；作者本周关掉旧提案",
+          "evidence": "https://github.com/inclusionAI/ling-cookbook/pull/18#issuecomment-7215872269",
+          "next": "只有新样本上的任务表现有实证改善，才调整判断"
+        },
+        {
+          "kind": "closed_unmerged_pr",
+          "id": 19,
+          "headline": "没有必要追这项独立改动",
+          "context": "提交者本周同意不把非核心边界校验作为单独改动合入",
+          "evidence": "https://github.com/inclusionAI/ling-cookbook/pull/19#issuecomment-7307372824",
+          "next": "不放进跟进队列；只有核心评测受影响的新证据出现，才重新看"
+        }
+      ],
+      "action": {
+        "kind": "opened_pr",
+        "id": 26,
+        "headline": "先复算一次已有预测，不急着再训练",
+        "next": "固定测试集、预测文件和评分脚本，复算联合正确数；本周只确认提案进入，成绩仍是提交者报告",
+        "evidence": "https://github.com/inclusionAI/ling-cookbook/pull/26"
+      }
+    },
+    "lostlight530/assets-knowwhere": {
+      "lead": "这周既修了程序行为，也改善了读者入口。两类变化都合进了代码库，但不是同一种交付",
+      "claims": [
+        {
+          "kind": "merged_pr",
+          "id": 5,
+          "headline": "修的是运行时行为",
+          "context": "固定本地数据库路径，避免切换工作目录后读到同名的另一份库；PR 同时改了运行时代码和测试",
+          "evidence": "https://github.com/lostlight530/assets-knowwhere/pull/5",
+          "next": "只有重新观察到路径回归，才重开这一项"
+        },
+        {
+          "kind": "merged_pr",
+          "id": 42,
+          "headline": "读者可以从独立入口找到实践",
+          "context": "在 #42 合并版本，已回读 HUMAN.md 到 GEO 实践索引、产品身份卡再返回入口。确认的是源码导航，不是发布站或读者采用",
+          "evidence": "https://github.com/lostlight530/assets-knowwhere/blob/9a0e43edfdc994f4eb0f2ac24d2a95a447e8627a/HUMAN.md",
+          "next": "下一期只核对实际发布面是否保留同一条路径"
+        }
+      ],
+      "action": {
+        "kind": "merged_pr",
+        "id": 42,
+        "headline": "用一条真实阅读路径验收，不重审 42 个 PR",
+        "next": "对照发布版本，从入口打开 GEO 实践并返回；若发布面没有该入口，记录和源码版本的区别，不把它写成内容回归",
+        "evidence": "https://github.com/lostlight530/assets-knowwhere/pull/42"
+      }
+    }
+  }
+}

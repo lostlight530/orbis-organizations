@@ -40,6 +40,15 @@ Cross-track linkage is optional — identify both subjects, the relationship, it
 
 跨主线关联是可选机制 — 明确双方对象、关系类型、时间范围，以及能够建立该关系的证据
 
+## Repository weekly | 仓库周报
+
+- [Weekly brief example | 周报样例](WEEKLY.md)
+- [Run instructions, reuse boundaries and AI use | 运行说明、复用边界与 AI 使用策略](tools/repository-weekly/README.md)
+
+The same read-only workflow can report on one or two public GitHub repositories. AI helped implement and verify the tool; no model is used to compute or render a report
+
+同一套只读工作流可复用于一至两个公开 GitHub 仓库，AI 辅助实现与核对，周报运行不调用模型
+
 ## Repository contents | 仓库内容
 
 - [Research records | 研究记录](research/)
