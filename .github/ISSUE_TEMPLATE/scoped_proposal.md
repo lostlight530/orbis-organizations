@@ -14,3 +14,5 @@ about: "Propose a bounded change to Track A, Track B or shared material"
 ## Out of scope | 不在范围内
 
 <!-- What this proposal will not change or claim / 本提案不改动什么、不主张什么 -->
+
+State the unit of analysis, minimum evidence needed and an outcome that would leave the question unresolved | 声明分析单位、最小所需证据以及一种仍不能下结论的结果

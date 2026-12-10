@@ -15,3 +15,7 @@
 - [ ] Evidence and interpretation are distinct | 证据与解释分开
 - [ ] Historical corrections identify the earlier record without silently replacing it | 纠正指向原记录，不静默替换
 - [ ] References are suitable for public review | 引用适合公开审阅
+
+- [ ] Target time, actual observation and correction are distinct | 目标时点、实际观测与纠正分别标注
+- [ ] Delivery, verification and independent acceptance are distinct | 交付、核验与独立验收分别标注
+- [ ] No private materials or unnecessary access details are included | 不披露私有材料或不必要的访问细节

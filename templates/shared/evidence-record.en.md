@@ -45,3 +45,5 @@ Do not invent upstream IDs — identify locally assigned identifiers as Orbis Ev
 Keep execution evidence, evidence of effect and evidence of acceptance separate; for public records, cite only approved material; a redacted reference does not make private evidence publicly verifiable
 
 Identify whether a reference is pinned to immutable content or is a live view read at the stated time; a live link alone is not a preserved historical observation
+
+Record source access and retained-artifact access separately. For a live response, state the actual read interval and what was retained. Only identify a digest when the bytes it covers were captured. Link claims to the exact evidence entry

@@ -21,3 +21,5 @@ Define measures and decision rules before collection
 An amendment must not silently rewrite rules used for earlier observations — preserve the prior revision and identify which revision governed each observation
 
 Specify what will distinguish an agent claim from an observed effect if relevant
+
+Record when the protocol was fixed, when collection first started, the target as-of time and any later amendments. A protocol written after collection began describes the method retrospectively; mark which rules were actually fixed before collection

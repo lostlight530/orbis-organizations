@@ -34,3 +34,5 @@ GitHub 是首个观测来源，不预设可访问其他平台或组织内部数�
 准确使用 Unknown、Not observed、Not collected、Unavailable、Restricted、Partial、Blocked 与 Inconclusive — 不得将其静默转换成零
 
 按研究问题选择相关来源与字段
+
+来源不足以重建目标时点时，只报告实际读取区间，较早状态保留未知；只有相关总体和字段确实查全，才写未发现或零；能否公开复核取决于另一位读者可取得什么，不取决于采集时是否登录

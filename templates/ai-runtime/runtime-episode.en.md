@@ -27,3 +27,5 @@ One identified attempt per record, including failed, blocked, cancelled and inco
 Record whether the evidence was inspected by the same actor or by a separate verifier; an external receipt alone does not make a same-actor check independent
 
 Distinguish a request, actual execution, tool response, persistent effect and acceptance; mark unavailable events or identifiers as unknown
+
+Record the exact artifact revision or receipt, its observed time, and the evidence linking it to this attempt. Keep delivery, outcome verification and independent acceptance distinct

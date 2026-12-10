@@ -19,3 +19,5 @@ Record relationships separately — do not infer ownership, control, sponsorship
 Do not rank individuals or infer organizational performance from raw contribution counts
 
 Keep a GitHub organization account separate from the institution it may represent; record any identity relationship with its own evidence
+
+Disclose whether coverage is one platform account, a subset of repositories or an evidenced organization-wide inventory. Do not generalize between them

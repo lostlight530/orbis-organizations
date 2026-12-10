@@ -16,3 +16,5 @@ Report what a bounded study can conclude from its evidence — do not replace th
 Do not strengthen a claim because the same source was repeated across multiple pages — count independent source identities, not repeated URLs or copied statements
 
 Record verifier independence, verification status and evidence access separately; do not describe restricted evidence as publicly reproducible
+
+State each material claim's unit, period and evidence coverage. Later evidence can refine only what it actually tests. Use NO CONCLUSION or leave a claim unresolved when the evidence cannot decide it

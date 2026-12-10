@@ -54,3 +54,11 @@ Keep the original record and link dated corrections to the affected entry
 - [Retrospective harness adaptation](https://arxiv.org/abs/2610.34938v1) — separate natural before-and-after observation from controlled comparison, and test whether a change actually reaches a later run
 
 References for the template fields and research design
+
+### Public evidence and record state
+
+Separate the requested historical cutoff, actual read time and correction time. Cite exact artifact versions for replay, and label live snapshots with what was actually observed. Link key claims to their evidence
+
+Publish only reviewable material that is safe to share. Restricted evidence does not substitute for public evidence. Omit credentials, specific privilege levels, private messages and internal configuration
+
+Delivery and independent acceptance have separate states. Add dated readbacks or corrections without overwriting the original observation
