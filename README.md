@@ -43,14 +43,15 @@ Cross-track linkage is optional — identify both subjects, the relationship, it
 ## Repository contents | 仓库内容
 
 - [Research records | 研究记录](research/)
+- [A-001 — First repository snapshot | 首份仓库截面](research/track-a/observations/A-001.md)
 - [B-001 — Agent runtime episode | Agent 运行记录](research/track-b/runtime-episodes/B-001.md)
 - [C-001 — First public-surface registration | 第一次公开面登记](research/track-b/cases/C-001.md)
 - [C-002 — Second registration and fixed-source recheck | 第二次登记与固定证据复核](research/track-b/cases/C-002.md)
 - [C-003 — Separate reviewer and fixed-evidence reconciliation | 第二执行者对固定证据的复核](research/track-b/cases/C-003.md)
 
-Track A currently has templates, not a published observation. Track B records cover one repository; the later read does not reconstruct the earlier live branch state. The two tracks are not linked by these cases
+Track A starts with one public repository snapshot; that record is not a weekly report. Track B records cover one repository; the later read does not reconstruct the earlier live branch state. The two tracks are not linked by these cases
 
-A 轨目前有模板，未发布实际观测。B 轨个案限于本仓；后来的读取不能重建此前的实时分支状态。这些个案不建立跨轨关联
+A 轨已收录一份公开仓库截面，不等于周报。B 轨个案限于本仓；后来的读取不能重建此前的实时分支状态。这些个案不建立跨轨关联
 - [Contribution guide | 贡献指南](CONTRIBUTING.md)
 
 Dated research records retain their own evidence and observation window. Publication, merge and independent acceptance are separate states

@@ -10,6 +10,10 @@
 
 <!-- Separate actual results, checks not performed, and who verified the outcome; an Agent's readback is not independent acceptance / 分别注明实际结果、未执行检查和核验者；Agent 自验不等于独立验收 -->
 
+## Delivery and review state | 交付与审阅状态
+
+<!-- Distinguish the reviewed revision, observed result and merge decision. If claiming independent acceptance, name the verified scope and state relevant overlap with the original work / 区分受审版本、观测结果和合并决定；若声称独立验收，写清核验范围及与原工作的角色重合 -->
+
 ## History and disclosure | 历史与披露
 
 - [ ] Evidence and interpretation are distinct | 证据与解释分开

@@ -17,6 +17,7 @@
 
 - [组织观测](software-ecosystem/organization-observation.zh-CN.md) — 组织身份与关系
 - [项目观测](software-ecosystem/project-observation.zh-CN.md) — 项目及纵向变化
+- [仓库截面观测](software-ecosystem/repository-snapshot.zh-CN.md) — 一次有界仓库读取，分别记录固定和实时证据
 - [仓库周报](software-ecosystem/repository-weekly-report.zh-CN.md) — 仓库事件与快照
 
 ## B — Agent 执行溯源与运行时验证

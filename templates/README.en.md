@@ -17,6 +17,7 @@ Choose among these blank templates by research question; the shared records are 
 
 - [Organization Observation](software-ecosystem/organization-observation.en.md) — Organization identity and relationships
 - [Project Observation](software-ecosystem/project-observation.en.md) — Project and changes over time
+- [Repository Snapshot](software-ecosystem/repository-snapshot.en.md) — One bounded read of a repository and its fixed or live evidence
 - [Repository Weekly Report](software-ecosystem/repository-weekly-report.en.md) — Repository events and snapshots
 
 ## B — Agent Execution Provenance & Runtime Verification
