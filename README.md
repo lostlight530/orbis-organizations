@@ -57,19 +57,27 @@ The same read-only workflow can report on one or two public GitHub repositories.
 
 同一套只读工作流可复用于一至两个公开 GitHub 仓库，AI 辅助实现与核对，周报运行不调用模型
 
-## Repository contents | 仓库内容
+## Research records | 研究记录
+### Track A | 软件生态演化
 
-- [Research records | 研究记录](research/)
-- [A-001 — First repository snapshot | 首份仓库截面](research/track-a/observations/A-001.md)
-- [A-002 — First repository follow-up | 首次增量核对](research/track-a/observations/A-002.md)
+- [A-001 — First repository snapshot | 首份仓库截面](research/track-a/observations/A-001.md) · [A-002 — First follow-up | 首次增量核对](research/track-a/observations/A-002.md)
+- [First archived weekly run | 首次周报运行与归档](research/track-a/weekly-reports/2026-11-30/README.md)
+
+The snapshots compare repository states at fixed revisions. The archived weekly report counts events over a stated period and shows the open queue as a separate snapshot at collection time
+
+仓库截面对比固定版本的状态；归档周报统计明确窗口内的事件，开放队列另列为采集时的快照
+
+### Track B | Agent 执行溯源与运行时验证
+
 - [B-001 — Agent runtime episode | Agent 运行记录](research/track-b/runtime-episodes/B-001.md)
+- [B-005 — Draft delivery and later readback | 草稿交付与合并后回读](research/track-b/runtime-episodes/B-005.md)
 - [C-001 — First public-surface registration | 第一次公开面登记](research/track-b/cases/C-001.md)
 - [C-002 — Second registration and fixed-source recheck | 第二次登记与固定证据复核](research/track-b/cases/C-002.md)
 - [C-003 — Separate reviewer and fixed-evidence reconciliation | 第二执行者对固定证据的复核](research/track-b/cases/C-003.md)
 
-Track A starts with one public repository snapshot; that record is not a weekly report. Track B records cover one repository; the later read does not reconstruct the earlier live branch state. The two tracks are not linked by these cases
+These records cover Orbis itself. A draft, its later merge and independent acceptance are separate states. Later readback does not reconstruct earlier live branch states or establish a relationship with Track A
 
-A 轨已收录一份公开仓库截面，不等于周报。B 轨个案限于本仓；后来的读取不能重建此前的实时分支状态。这些个案不建立跨轨关联
+这些记录以 Orbis 自身为观测对象，草稿交付、后续合并和独立验收是不同状态。后续回读不能重建先前的实时分支状态，也不建立与 A 轨的关联
 - [Contribution guide | 贡献指南](CONTRIBUTING.md)
 
 Dated research records retain their own evidence and observation window. Publication, merge and independent acceptance are separate states
