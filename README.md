@@ -6,6 +6,14 @@ Orbis Organizations studies software ecosystem evolution and how agents trace an
 
 Orbis Organizations 独立研究软件生态演化，以及 Agent 如何在仓库工作流中追溯并核验自身行动与结果，仅在可核验证据支持时连接两条主线
 
+## Start with your task | 按任务开始
+
+| If you want to… / 如果你想… | Start here / 从这里开始 |
+| --- | --- |
+| See what needs a maintainer’s attention / 维护者想快速了解仓库动态和跟进事项 | [Weekly brief example / 周报样例](WEEKLY.md) · [Report from an archived run / 已归档运行周报](research/track-a/weekly-reports/2026-11-30/WEEKLY.md) · [Run for another repository / 换仓复用](tools/repository-weekly/README.md) |
+| Study software evolution or agent behavior / 科研读者想研究软件演化或 Agent 行为 | [Track A repository snapshot / A 轨仓库截面](research/track-a/observations/A-001.md) · [Track B runtime episode / B 轨运行记录](research/track-b/runtime-episodes/B-001.md) |
+| Check a claim or submit a record / 复核者或贡献者想核对主张或提交记录 | [Fixed-evidence review case / 固定证据复核个案](research/track-b/cases/C-003.md) · [Archive and checksums / 归档与校验值](research/track-a/weekly-reports/2026-11-30/README.md) · [Contribution guide / 贡献指南](CONTRIBUTING.md) |
+
 ## Research tracks | 研究主线
 
 **A — Software Ecosystem Evolution | 软件生态演化**
