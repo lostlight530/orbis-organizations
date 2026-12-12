@@ -71,6 +71,7 @@ The snapshots compare repository states at fixed revisions. The archived weekly 
 
 - [B-001 — Agent runtime episode | Agent 运行记录](research/track-b/runtime-episodes/B-001.md)
 - [B-005 — Draft delivery and later readback | 草稿交付与合并后回读](research/track-b/runtime-episodes/B-005.md)
+- [B-006 — Merged correction and evidence readback | 证据纠正合并与自验](research/track-b/runtime-episodes/B-006.md)
 - [C-001 — First public-surface registration | 第一次公开面登记](research/track-b/cases/C-001.md)
 - [C-002 — Second registration and fixed-source recheck | 第二次登记与固定证据复核](research/track-b/cases/C-002.md)
 - [C-003 — Separate reviewer and fixed-evidence reconciliation | 第二执行者对固定证据的复核](research/track-b/cases/C-003.md)
