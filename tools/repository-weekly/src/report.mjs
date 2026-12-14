@@ -27,8 +27,12 @@ export function reference(prs,issues,w){
  return rows;
 }
 export function compare(a,b){
+ const kinds=[...Object.keys(event),...snapshots];
+ for(const rows of [a,b]){
+  if(!Array.isArray(rows)||rows.some(r=>!r||!kinds.includes(r.kind)))throw Error('存在未分类事件行，无法完成对账');
+ }
  const cells=[];
- for(const kind of [...Object.keys(event),...snapshots]){
+ for(const kind of kinds){
   const toMap=rows=>{const q=rows.filter(r=>r.kind===kind);const m=new Map(q.map(r=>[r.number,normalize(r.event_time)]));if(m.size!==q.length)throw Error('同类事件编号重复');return m;};
   const l=toMap(a),r=toMap(b);
   cells.push({kind,a:l.size,b:r.size,avaOnly:[...l.keys()].filter(k=>!r.has(k)),restOnly:[...r.keys()].filter(k=>!l.has(k)),timeMismatch:[...l.keys()].filter(k=>r.has(k)&&l.get(k)!==r.get(k)),matched:[...l.keys()].filter(k=>r.get(k)===l.get(k)).sort((a,b)=>a-b)});

@@ -14,3 +14,8 @@ test('partial and pre-creation are never reported as zero',()=>{assert.doesNotMa
 test('verified editorial stays scoped to its window and IDs',()=>{assert.match(show(compare([row()],[row()]),[row()]),/人工判断/);assert.doesNotMatch(show(compare([row('opened_pr',5)],[row('opened_pr',5)]),[row('opened_pr',5)]),/人工判断/);assert.doesNotMatch(show(compare([row()],[row()]),[row()],{...method,window:{from:'2026-11-23',to:'2026-11-30'}}),/人工判断/);});
 test('verified empty window is readable, with no raw HTML or Chinese full stop',()=>{const s=show(compare([],[]));assert.match(s,/本周没有符合/);assert.doesNotMatch(s,/<[a-zA-Z]|。/);});
 test('same repository link for a different PR cannot anchor an editorial claim',()=>{const n=structuredClone(method);n.notes['x/y'].claims[0].evidence='https://github.com/x/y/pull/5';assert.doesNotMatch(show(compare([row()],[row()]),[row()],n),/人工判断/);});
+test('unclassified rows cannot hide behind a match',()=>{
+ const a=row(),u=row('reopened_pr');
+ for(const [l,r] of [[[a,u],[a]],[[a],[a,u]],[[a,u],[a,u]],[[u],[u]],[[null],[]]])assert.throws(()=>compare(l,r),/未分类事件行/);
+ assert.equal(compare([],[]).status,'MATCH');
+});
