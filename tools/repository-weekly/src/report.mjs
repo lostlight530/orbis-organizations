@@ -26,7 +26,7 @@ export function reference(prs,issues,w){
  }
  return rows;
 }
-export function compare(a,b){
+export function compare(a,b,w){
  const kinds=[...Object.keys(event),...snapshots];
  for(const rows of [a,b]){
   if(!Array.isArray(rows)||rows.some(r=>!r||!kinds.includes(r.kind)))throw Error('存在未分类事件行，无法完成对账');
@@ -38,13 +38,23 @@ export function compare(a,b){
   cells.push({kind,a:l.size,b:r.size,avaOnly:[...l.keys()].filter(k=>!r.has(k)),restOnly:[...r.keys()].filter(k=>!l.has(k)),timeMismatch:[...l.keys()].filter(k=>r.has(k)&&l.get(k)!==r.get(k)),matched:[...l.keys()].filter(k=>r.get(k)===l.get(k)).sort((a,b)=>a-b)});
  }
  const diff=x=>x.avaOnly.length||x.restOnly.length||x.timeMismatch.length;
- return {status:cells.some(x=>Object.hasOwn(event,x.kind)&&diff(x))?'WINDOW_MISMATCH':cells.some(diff)?'SNAPSHOT_DIFFERENCE':'MATCH',cells};
+ const differences=cells.filter(diff);
+ // The AVA GitHub loader projects PRs from /issues, while the check uses /pulls.
+ // Keep timestamp conflicts in the audit; only the same-window count can agree.
+ const openTimeOnly=w&&differences.length===1&&differences[0].kind==='opened_pr'&&
+   !differences[0].avaOnly.length&&!differences[0].restOnly.length&&differences[0].timeMismatch.every(n=>{
+     const left=normalize(a.find(x=>x.kind==='opened_pr'&&x.number===n).event_time);
+     const right=normalize(b.find(x=>x.kind==='opened_pr'&&x.number===n).event_time);
+     return include(left,w)&&include(right,w)&&Math.abs(Date.parse(left)-Date.parse(right))===1000;
+   });
+ return {status:openTimeOnly?'OPEN_TIME_DIFFERENCE':differences.some(x=>Object.hasOwn(event,x.kind))?'WINDOW_MISMATCH':differences.length?'SNAPSHOT_DIFFERENCE':'MATCH',cells};
 }
 const sentence=x=>x.replace(/。/g,'，').replace(/[，。]+$/,'');
 export function render({repo,window:w,rows,audit,editorial,readEnd,previous,availableFrom}){
  const base=['# '+repo+'｜仓库周报','北京时间 '+w.from+' 00:00 至 '+w.to+' 00:00（不含）'];
  if(audit.status==='NOT_YET_CREATED')return [...base,'这个统计窗口结束时，仓库还未建立，不计为空周'].join('\n\n')+'\n';
- if(!['MATCH','SNAPSHOT_DIFFERENCE'].includes(audit.status))return [...base,'## 本期数据还没核齐','暂不发布完整周统计或跟进判断，[查看核对结果](audit.json)'].join('\n\n')+'\n';
+ if(!['MATCH','SNAPSHOT_DIFFERENCE','OPEN_TIME_DIFFERENCE'].includes(audit.status))return [...base,'## 本期数据还没核齐','暂不发布完整周统计或跟进判断，[查看核对结果](audit.json)'].join('\n\n')+'\n';
+ if(audit.status==='OPEN_TIME_DIFFERENCE')base.push('两路周内 PR 编号一致，但 '+audit.cells.find(x=>x.kind==='opened_pr').timeMismatch.map(n=>'#'+n).join('、')+' 的创建时间不同（相差 1 秒）；周计数保留，两种时间见证据，不做秒级断言');
  if(availableFrom)base.push('仓库在本周中途建立（'+availableFrom+'）；以下只数建仓后出现的事件，不和已有完整周直接比');
  const g=Object.fromEntries([...Object.keys(event),...snapshots].map(k=>[k,rows.filter(x=>x.kind===k)]));
  const valid=n=>{
@@ -66,7 +76,7 @@ export function render({repo,window:w,rows,audit,editorial,readEnd,previous,avai
  else base.push('本期已核对仓库活动，尚未做编辑研判；不把开放 PR 写成待审，也不自动指定优先级');
  base.push('## 数字与来源','PR：新开 '+g.opened_pr.length+'，合并 '+g.merged_pr.length+'，未合并而记录关闭 '+g.closed_unmerged_pr.length+'；Issue：新开 '+g.opened_issue.length+'，记录关闭 '+g.closed_issue.length);
  if(previous)base.push('按本次可见记录回算上期：新开 PR '+previous.opened_pr+'，合并 '+previous.merged_pr+'，未合并而记录关闭 '+previous.closed_unmerged_pr+'；这不是团队绩效对比');
- base.push(audit.status==='MATCH'?'读取于 '+readEnd+' 附近：开放 PR '+g.open_pr.length+'，开放 Issue '+g.open_issue.length+'（未指派 '+g.unassigned_issue.length+'）。这是读取时快照，不是周末历史状态':'两次读取的当前队列不同，先保留差异；不把任一方当成周末状态');
+ base.push(audit.status!=='SNAPSHOT_DIFFERENCE'?'读取于 '+readEnd+' 附近：开放 PR '+g.open_pr.length+'，开放 Issue '+g.open_issue.length+'（未指派 '+g.unassigned_issue.length+'）。这是读取时快照，不是周末历史状态':'两次读取的当前队列不同，先保留差异；不把任一方当成周末状态');
  base.push('[完整事件与来源](evidence.json) · [编号及时间对账](audit.json) · [观测方法]('+editorial.method+')','这里统计公开 Issue 和 PR；记录关闭不代表全部关闭或重开事件，不据此推断发布、采用或个人绩效');
  return base.join('\n\n').replaceAll('。','')+'\n';
 }
