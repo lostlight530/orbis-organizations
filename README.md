@@ -61,6 +61,7 @@ The same read-only workflow can report on one or two public GitHub repositories.
 ### Track A | 软件生态演化
 
 - [A-001 — First repository snapshot | 首份仓库截面](research/track-a/observations/A-001.md) · [A-002 — First follow-up | 首次增量核对](research/track-a/observations/A-002.md)
+- [A-003 — Publication and schedule visibility | 公开产物与调度可见性](research/track-a/observations/A-003.md)
 - [First archived weekly run | 首次周报运行与归档](research/track-a/weekly-reports/2026-11-30/README.md)
 
 The snapshots compare repository states at fixed revisions. The archived weekly report counts events over a stated period and shows the open queue as a separate snapshot at collection time
