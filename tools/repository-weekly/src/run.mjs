@@ -72,12 +72,12 @@ for(const repo of targets){
    const prs=await list(repo,'pulls',trace);
    const issues=(await list(repo,'issues',trace)).filter(x=>!x.pull_request);
    referenceRows=reference(prs,issues,w);
-   audit=compare(rows,referenceRows);
+   audit=compare(rows,referenceRows,w);
    if(prs.length!==sourceCoverage.prs||issues.length!==sourceCoverage.issues)audit={...audit,status:'PARTIAL',reason:'AVA 和直接 REST 的源记录总数不同；可能有读取间隔变化，不推断原因'};
    if(mayCompare){
      const c=compare(previousRows,reference(prs,issues,prev));
      priorEvidence={window:prev,cells:c.cells.filter(x=>Object.hasOwn(event,x.kind)),sql:sqlFor(prev)};
-     if(['MATCH','SNAPSHOT_DIFFERENCE'].includes(audit.status)&&c.status!=='WINDOW_MISMATCH'){
+     if(['MATCH','SNAPSHOT_DIFFERENCE','OPEN_TIME_DIFFERENCE'].includes(audit.status)&&c.status!=='WINDOW_MISMATCH'){
        prior=Object.fromEntries(priorEvidence.cells.map(x=>[x.kind,x.a]));
      }
    }
@@ -96,5 +96,5 @@ await writeFile(join(run,'status.json'),JSON.stringify({window:w,generator:prove
 await writeFile(join(run,'WEEKLY.md'),rootReport(w,entries));
 if(process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT,'artifact_path='+resolve(run)+'\n');
 console.log(JSON.stringify({run,results},null,2));
-if(results.some(x=>!['MATCH','NOT_YET_CREATED'].includes(x.status)))process.exitCode=1;
+if(results.some(x=>!['MATCH','NOT_YET_CREATED','OPEN_TIME_DIFFERENCE'].includes(x.status)))process.exitCode=1;
 

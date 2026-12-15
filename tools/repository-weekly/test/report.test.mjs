@@ -19,3 +19,25 @@ test('unclassified rows cannot hide behind a match',()=>{
  for(const [l,r] of [[[a,u],[a]],[[a],[a,u]],[[a,u],[a,u]],[[u],[u]],[[null],[]]])assert.throws(()=>compare(l,r),/未分类事件行/);
  assert.equal(compare([],[]).status,'MATCH');
 });
+
+test('same-week PR opening time difference permits counts without asserting an exact match',()=>{
+ const a=row('opened_pr',54,'2026-12-01 06:22:01'),b=row('opened_pr',54);
+ const audit=compare([a],[b],w);
+ assert.equal(audit.status,'OPEN_TIME_DIFFERENCE');
+ assert.deepEqual(audit.cells[0].timeMismatch,[54]);
+ assert.deepEqual(audit.cells[0].matched,[]);
+ const s=show(audit,[a]);
+ assert.match(s,/创建时间不同/);
+ assert.match(s,/新开 1/);
+ assert.match(s,/#54/);
+});
+test('opening exception cannot hide a different identifier, window, merge time, or snapshot',()=>{
+ const a=row(),later=row('opened_pr',4,'2026-12-01T06:22:01Z');
+ assert.equal(compare([a],[row('opened_pr',5,later.event_time)],w).status,'WINDOW_MISMATCH');
+ assert.equal(compare([a],[row('opened_pr',4,w.toUtc)],w).status,'WINDOW_MISMATCH');
+ assert.equal(compare([row('opened_pr',4,w.fromUtc)],[row('opened_pr',4,'2026-11-29T15:59:59Z')],w).status,'WINDOW_MISMATCH');
+ assert.equal(compare([a],[row('opened_pr',4,'2026-12-01T06:22:02Z')],w).status,'WINDOW_MISMATCH');
+ assert.equal(compare([row('merged_pr')],[row('merged_pr',4,later.event_time)],w).status,'WINDOW_MISMATCH');
+ assert.equal(compare([a,row('open_pr')],[later],w).status,'WINDOW_MISMATCH');
+ assert.equal(compare([a],[later]).status,'WINDOW_MISMATCH');
+});
