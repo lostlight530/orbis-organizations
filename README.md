@@ -62,6 +62,7 @@ The same read-only workflow can report on one or two public GitHub repositories.
 
 - [A-001 — First repository snapshot | 首份仓库截面](research/track-a/observations/A-001.md) · [A-002 — First follow-up | 首次增量核对](research/track-a/observations/A-002.md)
 - [A-003 — Publication and schedule visibility | 公开产物与调度可见性](research/track-a/observations/A-003.md)
+- [A-004 — Founding release coverage | 创始发布覆盖核对](research/track-a/observations/A-004.md)
 - [First archived weekly run | 首次周报运行与归档](research/track-a/weekly-reports/2026-11-30/README.md)
 
 The snapshots compare repository states at fixed revisions. The archived weekly report counts events over a stated period and shows the open queue as a separate snapshot at collection time
@@ -74,6 +75,7 @@ The snapshots compare repository states at fixed revisions. The archived weekly 
 - [B-005 — Draft delivery and later readback | 草稿交付与合并后回读](research/track-b/runtime-episodes/B-005.md)
 - [B-006 — Merged correction and evidence readback | 证据纠正合并与自验](research/track-b/runtime-episodes/B-006.md)
 - [B-007 — Bounded maintenance and self-verification | 有界维护与自验](research/track-b/runtime-episodes/B-007.md)
+- [B-008 — Distinguishing a local correction from remote delivery | 本地修正与远端交付区分](research/track-b/runtime-episodes/B-008.md)
 - [C-001 — First public-surface registration | 第一次公开面登记](research/track-b/cases/C-001.md)
 - [C-002 — Second registration and fixed-source recheck | 第二次登记与固定证据复核](research/track-b/cases/C-002.md)
 - [C-003 — Separate reviewer and fixed-evidence reconciliation | 第二执行者对固定证据的复核](research/track-b/cases/C-003.md)
