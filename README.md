@@ -64,6 +64,7 @@ The same read-only workflow can report on one or two public GitHub repositories.
 - [A-003 — Publication and schedule visibility | 公开产物与调度可见性](research/track-a/observations/A-003.md)
 - [A-004 — Founding release coverage | 创始发布覆盖核对](research/track-a/observations/A-004.md)
 - [A-005 — Merged PR heads, branch retention and main ancestry | 已合并 PR 的分支保留与主线可达性](research/track-a/observations/A-005.md)
+- [A-006 — Path-level preservation in unequal merge trees | 合并全树不同时的路径保留](research/track-a/observations/A-006.md)
 - [First archived weekly run | 首次周报运行与归档](research/track-a/weekly-reports/2026-11-30/README.md)
 
 The snapshots compare repository states at fixed revisions. The archived weekly report counts events over a stated period and shows the open queue as a separate snapshot at collection time
