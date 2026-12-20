@@ -74,6 +74,8 @@ The snapshots compare repository states at fixed revisions. The archived weekly 
 ### Track B | Agent 执行溯源与运行时验证
 
 - [B-001 — Agent runtime episode | Agent 运行记录](research/track-b/runtime-episodes/B-001.md)
+- [B-002 — First public-surface registration | 首次公开面登记](research/track-b/runtime-episodes/B-002.md) · [B-003 — Second registration and fixed-source recheck | 第二次登记与固定证据复核](research/track-b/runtime-episodes/B-003.md)
+- [B-004 — Bounded review of C-001 and C-002 | C-001 与 C-002 固定证据复核](research/track-b/runtime-episodes/B-004.md)
 - [B-005 — Draft delivery and later readback | 草稿交付与合并后回读](research/track-b/runtime-episodes/B-005.md)
 - [B-006 — Merged correction and evidence readback | 证据纠正合并与自验](research/track-b/runtime-episodes/B-006.md)
 - [B-007 — Bounded maintenance and self-verification | 有界维护与自验](research/track-b/runtime-episodes/B-007.md)
@@ -84,7 +86,7 @@ The snapshots compare repository states at fixed revisions. The archived weekly 
 
 These records cover Orbis itself. A draft, its later merge and independent acceptance are separate states. Later readback does not reconstruct earlier live branch states or establish a relationship with Track A
 
-这些记录以 Orbis 自身为观测对象，草稿交付、后续合并和独立验收是不同状态。后续回读不能重建先前的实时分支状态，也不建立与 A 轨的关联
+这些记录以 Orbis 自身为观测对象，草稿交付、后续合并和独立验收是不同状态；后续回读不能重建先前的实时分支状态，也不建立与 A 轨的关联
 - [Contribution guide | 贡献指南](CONTRIBUTING.md)
 
 Dated research records retain their own evidence and observation window. Publication, merge and independent acceptance are separate states
