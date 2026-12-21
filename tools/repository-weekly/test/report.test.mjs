@@ -41,3 +41,17 @@ test('opening exception cannot hide a different identifier, window, merge time, 
  assert.equal(compare([a,row('open_pr')],[later],w).status,'WINDOW_MISMATCH');
  assert.equal(compare([a],[later]).status,'WINDOW_MISMATCH');
 });
+
+test('reject invalid IDs consistently on either or both input paths',()=>{
+ const normal=row();
+ for(const n of [undefined,null,0,-4,1.25,'4',Number.MAX_SAFE_INTEGER+1]){
+  const broken={...normal,number:n};
+  for(const [l,r] of [[[broken],[normal]],[[normal],[broken]],[[broken],[broken]]])assert.throws(()=>compare(l,r,w),/事件编号无效/);
+ }
+ assert.equal(compare([normal],[normal],w).status,'MATCH');
+});
+test('today closes exactly the Shanghai Dec14–21 window',()=>{
+ const v=windowFor('',Date.parse('2026-12-21T03:12:00Z'));
+ assert.equal(v.fromUtc,'2026-12-13T16:00:00.000Z');
+ assert.equal(v.toUtc,'2026-12-20T16:00:00.000Z');
+});
