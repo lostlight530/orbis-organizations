@@ -65,6 +65,7 @@ The same read-only workflow can report on one or two public GitHub repositories.
 - [A-004 — Founding release coverage | 创始发布覆盖核对](research/track-a/observations/A-004.md)
 - [A-005 — Merged PR heads, branch retention and main ancestry | 已合并 PR 的分支保留与主线可达性](research/track-a/observations/A-005.md)
 - [A-006 — Path-level preservation in unequal merge trees | 合并全树不同时的路径保留](research/track-a/observations/A-006.md)
+- [A-007 — Open-queue membership readback | 开放队列成员复核](research/track-a/observations/A-007.md)
 - [First archived weekly run | 首次周报运行与归档](research/track-a/weekly-reports/2026-11-30/README.md)
 - [W51 bounded public comparison | W51 公开记录对账](research/track-a/weekly-reports/2026-12-14/README.md)
 
@@ -81,6 +82,7 @@ The snapshots compare repository states at fixed revisions. The archived weekly 
 - [B-006 — Merged correction and evidence readback | 证据纠正合并与自验](research/track-b/runtime-episodes/B-006.md)
 - [B-007 — Bounded maintenance and self-verification | 有界维护与自验](research/track-b/runtime-episodes/B-007.md)
 - [B-008 — Distinguishing a local correction from remote delivery | 本地修正与远端交付区分](research/track-b/runtime-episodes/B-008.md)
+- [B-009 — Second-reader verification of a persisted draft | 草稿写入的第二执行者核验](research/track-b/runtime-episodes/B-009.md)
 - [C-001 — First public-surface registration | 第一次公开面登记](research/track-b/cases/C-001.md)
 - [C-002 — Second registration and fixed-source recheck | 第二次登记与固定证据复核](research/track-b/cases/C-002.md)
 - [C-003 — Separate reviewer and fixed-evidence reconciliation | 第二执行者对固定证据的复核](research/track-b/cases/C-003.md)
