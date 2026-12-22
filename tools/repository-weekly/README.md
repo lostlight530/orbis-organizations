@@ -25,7 +25,7 @@ GitHub 的 Run 结论、产物是否上传、各仓对账结果是三件事；Ru
 
 **到点但找不到 Run**：先看[定时事件列表](https://api.github.com/repos/lostlight530/orbis-organizations/actions/runs?event=schedule&per_page=100)，再按触发方式、实际运行时间和报告窗口核对。截止时未见对应回执，记 `NOT OBSERVED`，不记为运行失败，也不能断言从未触发；若后来出现回执，另记读取时间、Run 与 Attempt，保留原截点
 
-[W51 公开记录对账](../../research/track-a/weekly-reports/2026-12-14/README.md) 是晚于名义时点的两路 GitHub 数据核对，可复算周内事件，不是原生定时产物。不要把手动 Run 或有界对账补作定时回执
+[W51 公开记录对账](../../research/track-a/weekly-reports/2026-12-14/README.md) 是晚于名义时点的两路 GitHub 数据核对，可复算周内事件；该原始对账本身不是定时产物。[12 月 22 日后续回读](../../research/track-a/weekly-reports/2026-12-14/README.md#dated-follow-up--2026-12-22-asiashanghai--后续回读) 已单独核验原生定时 Run 50750062676 及原始 ZIP。两次观察独立保留，不把手动 Run 或有界对账补作定时回执
 
 ## 数字怎么核对
 
