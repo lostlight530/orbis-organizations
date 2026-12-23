@@ -55,3 +55,22 @@ test('today closes exactly the Shanghai Dec14–21 window',()=>{
  assert.equal(v.fromUtc,'2026-12-13T16:00:00.000Z');
  assert.equal(v.toUtc,'2026-12-20T16:00:00.000Z');
 });
+
+test('matching lifecycle events outside the window cannot pass independent reconciliation',()=>{
+ const before=new Date(Date.parse(w.fromUtc)-1000).toISOString();
+ for(const kind of ['opened_pr','merged_pr','closed_unmerged_pr','opened_issue','closed_issue']){
+  for(const time of [before,w.toUtc]){
+   const bad=row(kind,4,time);
+   const c=compare([bad],[bad],w);
+   assert.equal(c.status,'WINDOW_MISMATCH');
+   assert.deepEqual(c.outsideWindow.map(x=>x.source),['ava','rest']);
+   assert.doesNotMatch(show(c,[bad]),/PR：新开/);
+  }
+  assert.equal(compare([row(kind,4,w.fromUtc)],[row(kind,4,w.fromUtc)],w).status,'MATCH');
+ }
+});
+test('snapshot creation times are not bounded to the lifecycle window',()=>{
+ const before=new Date(Date.parse(w.fromUtc)-1000).toISOString();
+ const rows=['open_pr','open_issue','unassigned_issue'].map((kind,i)=>row(kind,i+1,before));
+ assert.equal(compare(rows,rows,w).status,'MATCH');
+});

@@ -39,6 +39,8 @@ export function compare(a,b,w){
  }
  const diff=x=>x.avaOnly.length||x.restOnly.length||x.timeMismatch.length;
  const differences=cells.filter(diff);
+ const outsideWindow=w&&[a,b].flatMap((rows,i)=>rows.filter(r=>Object.hasOwn(event,r.kind)&&!include(normalize(r.event_time),w)).map(r=>({source:i===0?'ava':'rest',kind:r.kind,number:r.number,event_time:r.event_time})));
+ if(outsideWindow?.length)return {status:'WINDOW_MISMATCH',cells,reason:'存在统计窗口之外的生命周期事件',outsideWindow};
  // The AVA GitHub loader projects PRs from /issues, while the check uses /pulls.
  // Keep timestamp conflicts in the audit; only the same-window count can agree.
  const openTimeOnly=w&&differences.length===1&&differences[0].kind==='opened_pr'&&
