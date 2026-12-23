@@ -87,6 +87,7 @@ The snapshots compare repository states at fixed revisions. The archived weekly 
 - [B-009 — Second-reader verification of a persisted draft | 草稿写入的第二执行者核验](research/track-b/runtime-episodes/B-009.md)
 - [B-010 — Signed delivery, exact tree and execution attribution | 签名交付、整树身份与执行归属](research/track-b/runtime-episodes/B-010.md)
 - [B-011 — Replaying preserved evidence without rerunning its producer | 保管证据重放与原生产执行分离](research/track-b/runtime-episodes/B-011.md)
+- [B-012 — Review-to-maintenance handoff and a false-positive verification guard | 复核交接与验证假阳性约束](research/track-b/runtime-episodes/B-012.md)
 - [C-001 — First public-surface registration | 第一次公开面登记](research/track-b/cases/C-001.md)
 - [C-002 — Second registration and fixed-source recheck | 第二次登记与固定证据复核](research/track-b/cases/C-002.md)
 - [C-003 — Separate reviewer and fixed-evidence reconciliation | 第二执行者对固定证据的复核](research/track-b/cases/C-003.md)
