@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {windowFor,compare,reference,render} from '../src/report.mjs';
+import {windowFor,compare,comparePrior,reference,render} from '../src/report.mjs';
 const now=Date.parse('2026-12-10T02:00:00Z'),w=windowFor('',now);
 const row=(kind='opened_pr',number=4,event_time='2026-12-01T06:22:00Z')=>({kind,number,event_time});
 const method={method:'https://github.com/example/orbis/test',window:{from:w.from,to:w.to},notes:{'x/y':{lead:'人工判断',claims:[{kind:'opened_pr',id:4,headline:'验证',context:'上下文',next:'后续',evidence:'https://github.com/x/y/pull/4'}]}}};
@@ -84,4 +84,19 @@ test('matching overlapping PR and standalone Issue numbers cannot pass',()=>{
  const bad=[row('open_pr',8),row('opened_issue',8)];
  for(const [l,r] of [[bad,[]],[[],bad],[bad,bad]])assert.throws(()=>compare(l,r,w),/PR 与独立 Issue 编号冲突/);
  assert.equal(compare([row('open_pr',8),row('opened_issue',9)],[row('open_pr',8),row('opened_issue',9)],w).status,'MATCH');
+});
+
+test('prior report applies its own window and preserves a bounded opening-time discrepancy',()=>{
+ const prev=windowFor('2026-12-21',Date.parse('2026-12-24T14:29:42Z'));
+ const p={number:94,created_at:'2026-12-17T06:33:48Z',merged_at:'2026-12-17T06:34:13Z',closed_at:'2026-12-17T06:34:13Z',state:'closed'};
+ const a=[row('opened_pr',94,'2026-12-17T06:33:49Z'),row('merged_pr',94,p.merged_at)];
+ const result=comparePrior(a,[p],[],prev);
+ assert.equal(result.status,'OPEN_TIME_DIFFERENCE');
+ assert.deepEqual(result.cells[0].timeMismatch,[94]);
+ assert.equal(result.cells[0].a,1);
+ assert.equal(comparePrior([row('opened_pr',94,p.created_at),a[1]],[p],[],prev).status,'MATCH');
+ assert.equal(comparePrior([row('opened_pr',94,'2026-12-17T06:33:50Z'),a[1]],[p],[],prev).status,'WINDOW_MISMATCH');
+ assert.equal(comparePrior([row('opened_pr',95,a[0].event_time),a[1]],[p],[],prev).status,'WINDOW_MISMATCH');
+ assert.equal(comparePrior([row('opened_pr',94,prev.toUtc),a[1]],[p],[],prev).status,'WINDOW_MISMATCH');
+ assert.throws(()=>comparePrior([],[],[]),/缺少上期统计窗口/);
 });

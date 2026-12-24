@@ -90,6 +90,7 @@ The snapshots compare repository states at fixed revisions. The archived weekly 
 - [B-011 — Replaying preserved evidence without rerunning its producer | 保管证据重放与原生产执行分离](research/track-b/runtime-episodes/B-011.md)
 - [B-012 — Review-to-maintenance handoff and a false-positive verification guard | 复核交接与验证假阳性约束](research/track-b/runtime-episodes/B-012.md)
 - [B-013 — Internal snapshot invariants | 内部快照语义](research/track-b/runtime-episodes/B-013.md)
+- [B-014 — Previous-window caller | 上期对账调用窗口](research/track-b/runtime-episodes/B-014.md)
 - [C-001 — First public-surface registration | 第一次公开面登记](research/track-b/cases/C-001.md)
 - [C-002 — Second registration and fixed-source recheck | 第二次登记与固定证据复核](research/track-b/cases/C-002.md)
 - [C-003 — Separate reviewer and fixed-evidence reconciliation | 第二执行者对固定证据的复核](research/track-b/cases/C-003.md)

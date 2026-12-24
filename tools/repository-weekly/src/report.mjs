@@ -55,6 +55,10 @@ export function compare(a,b,w){
    });
  return {status:openTimeOnly?'OPEN_TIME_DIFFERENCE':differences.some(x=>Object.hasOwn(event,x.kind))?'WINDOW_MISMATCH':differences.length?'SNAPSHOT_DIFFERENCE':'MATCH',cells};
 }
+export function comparePrior(rows,prs,issues,w){
+ if(!w)throw Error('缺少上期统计窗口');
+ return compare(rows,reference(prs,issues,w),w);
+}
 const sentence=x=>x.replace(/。/g,'，').replace(/[，。]+$/,'');
 export function render({repo,window:w,rows,audit,editorial,readEnd,previous,availableFrom}){
  const base=['# '+repo+'｜仓库周报','北京时间 '+w.from+' 00:00 至 '+w.to+' 00:00（不含）'];
