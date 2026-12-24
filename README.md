@@ -68,6 +68,7 @@ The same read-only workflow can report on one or two public GitHub repositories.
 - [A-007 — Open-queue membership readback | 开放队列成员复核](research/track-a/observations/A-007.md)
 - [A-008 — Zero net backlog is not zero activity | 队列净变化与区间活动分离](research/track-a/observations/A-008.md)
 - [A-009 — Metadata recency is not lifecycle activity | 元数据更新时间不等于生命周期活动](research/track-a/observations/A-009.md)
+- [A-010 — Queue growth and lifecycle transitions | 队列增长与生命周期变化](research/track-a/observations/A-010.md)
 - [First archived weekly run | 首次周报运行与归档](research/track-a/weekly-reports/2026-11-30/README.md)
 - [W51 bounded public comparison | W51 公开记录对账](research/track-a/weekly-reports/2026-12-14/README.md)
 
@@ -88,6 +89,7 @@ The snapshots compare repository states at fixed revisions. The archived weekly 
 - [B-010 — Signed delivery, exact tree and execution attribution | 签名交付、整树身份与执行归属](research/track-b/runtime-episodes/B-010.md)
 - [B-011 — Replaying preserved evidence without rerunning its producer | 保管证据重放与原生产执行分离](research/track-b/runtime-episodes/B-011.md)
 - [B-012 — Review-to-maintenance handoff and a false-positive verification guard | 复核交接与验证假阳性约束](research/track-b/runtime-episodes/B-012.md)
+- [B-013 — Internal snapshot invariants | 内部快照语义](research/track-b/runtime-episodes/B-013.md)
 - [C-001 — First public-surface registration | 第一次公开面登记](research/track-b/cases/C-001.md)
 - [C-002 — Second registration and fixed-source recheck | 第二次登记与固定证据复核](research/track-b/cases/C-002.md)
 - [C-003 — Separate reviewer and fixed-evidence reconciliation | 第二执行者对固定证据的复核](research/track-b/cases/C-003.md)
