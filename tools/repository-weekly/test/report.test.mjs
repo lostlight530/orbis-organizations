@@ -71,6 +71,17 @@ test('matching lifecycle events outside the window cannot pass independent recon
 });
 test('snapshot creation times are not bounded to the lifecycle window',()=>{
  const before=new Date(Date.parse(w.fromUtc)-1000).toISOString();
- const rows=['open_pr','open_issue','unassigned_issue'].map((kind,i)=>row(kind,i+1,before));
+ const rows=[row('open_pr',1,before),row('open_issue',2,before),row('unassigned_issue',2,before)];
  assert.equal(compare(rows,rows,w).status,'MATCH');
+});
+
+test('matching orphan or inconsistent unassigned snapshot cannot pass',()=>{
+ const opened=row('open_issue',8),orphan=row('unassigned_issue',9),wrongTime=row('unassigned_issue',8,w.fromUtc);
+ for(const bad of [[orphan],[opened,wrongTime]])for(const [l,r] of [[bad,[]],[[],bad],[bad,bad]])assert.throws(()=>compare(l,r,w),/未指派 Issue 不属于一致的开放 Issue/);
+ const good=[opened,row('unassigned_issue',8)];assert.equal(compare(good,good,w).status,'MATCH');
+});
+test('matching overlapping PR and standalone Issue numbers cannot pass',()=>{
+ const bad=[row('open_pr',8),row('opened_issue',8)];
+ for(const [l,r] of [[bad,[]],[[],bad],[bad,bad]])assert.throws(()=>compare(l,r,w),/PR 与独立 Issue 编号冲突/);
+ assert.equal(compare([row('open_pr',8),row('opened_issue',9)],[row('open_pr',8),row('opened_issue',9)],w).status,'MATCH');
 });
