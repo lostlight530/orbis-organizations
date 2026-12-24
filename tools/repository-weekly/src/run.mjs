@@ -1,7 +1,7 @@
 import {AVA} from '@antv/ava';
 import {mkdir,readFile,writeFile,appendFile,mkdtemp} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
-import {windowFor,event,reference,compare,render,rootReport} from './report.mjs';
+import {windowFor,event,reference,compare,comparePrior,render,rootReport} from './report.mjs';
 const cap=1000;
 const pfx='https://api.github.com';
 const targets=[...new Set((process.env.REPOSITORIES?.trim()||'lostlight530/assets-knowwhere,inclusionAI/ling-cookbook').split(',').map(x=>x.trim()))];
@@ -75,8 +75,8 @@ for(const repo of targets){
    audit=compare(rows,referenceRows,w);
    if(prs.length!==sourceCoverage.prs||issues.length!==sourceCoverage.issues)audit={...audit,status:'PARTIAL',reason:'AVA 和直接 REST 的源记录总数不同；可能有读取间隔变化，不推断原因'};
    if(mayCompare){
-     const c=compare(previousRows,reference(prs,issues,prev));
-     priorEvidence={window:prev,cells:c.cells.filter(x=>Object.hasOwn(event,x.kind)),sql:sqlFor(prev)};
+     const c=comparePrior(previousRows,prs,issues,prev);
+     priorEvidence={window:prev,status:c.status,cells:c.cells.filter(x=>Object.hasOwn(event,x.kind)),sql:sqlFor(prev)};
      if(['MATCH','SNAPSHOT_DIFFERENCE','OPEN_TIME_DIFFERENCE'].includes(audit.status)&&c.status!=='WINDOW_MISMATCH'){
        prior=Object.fromEntries(priorEvidence.cells.map(x=>[x.kind,x.a]));
      }
