@@ -59,10 +59,11 @@ export function compare(a,b,w){
 }
 export function comparePrior(rows,prs,issues,w){
  if(!w)throw Error('缺少上期统计窗口');
- return compare(rows,reference(prs,issues,w),w);
+ const referenceRows=reference(prs,issues,w);
+ return {...compare(rows,referenceRows,w),rows,referenceRows};
 }
 const sentence=x=>x.replace(/。/g,'，').replace(/[，。]+$/,'');
-export function render({repo,window:w,rows,audit,editorial,readEnd,previous,availableFrom}){
+export function render({repo,window:w,rows,audit,editorial,readEnd,previous,previousAudit,availableFrom}){
  const base=['# '+repo+'｜仓库周报','北京时间 '+w.from+' 00:00 至 '+w.to+' 00:00（不含）'];
  if(audit.status==='NOT_YET_CREATED')return [...base,'这个统计窗口结束时，仓库还未建立，不计为空周'].join('\n\n')+'\n';
  if(!['MATCH','SNAPSHOT_DIFFERENCE','OPEN_TIME_DIFFERENCE'].includes(audit.status))return [...base,'## 本期数据还没核齐','暂不发布完整周统计或跟进判断，[查看核对结果](audit.json)'].join('\n\n')+'\n';
@@ -88,6 +89,7 @@ export function render({repo,window:w,rows,audit,editorial,readEnd,previous,avai
  else base.push('本期已核对仓库活动，尚未做编辑研判；不把开放 PR 写成待审，也不自动指定优先级');
  base.push('## 数字与来源','PR：新开 '+g.opened_pr.length+'，合并 '+g.merged_pr.length+'，未合并而记录关闭 '+g.closed_unmerged_pr.length+'；Issue：新开 '+g.opened_issue.length+'，记录关闭 '+g.closed_issue.length);
  if(previous)base.push('按本次可见记录回算上期：新开 PR '+previous.opened_pr+'，合并 '+previous.merged_pr+'，未合并而记录关闭 '+previous.closed_unmerged_pr+'；这不是团队绩效对比');
+ if(previous&&previousAudit?.status==='OPEN_TIME_DIFFERENCE')base.push('上期两路新开 PR 编号一致，但 '+previousAudit.cells.find(x=>x.kind==='opened_pr').timeMismatch.map(n=>'#'+n).join('、')+' 的创建时间不同（相差 1 秒）；上期周计数保留，两种时间见证据，不做秒级断言');
  base.push(audit.status!=='SNAPSHOT_DIFFERENCE'?'读取于 '+readEnd+' 附近：开放 PR '+g.open_pr.length+'，开放 Issue '+g.open_issue.length+'（未指派 '+g.unassigned_issue.length+'）。这是读取时快照，不是周末历史状态':'两次读取的当前队列不同，先保留差异；不把任一方当成周末状态');
  base.push('[完整事件与来源](evidence.json) · [编号及时间对账](audit.json) · [观测方法]('+editorial.method+')','这里统计公开 Issue 和 PR；记录关闭不代表全部关闭或重开事件，不据此推断发布、采用或个人绩效');
  return base.join('\n\n').replaceAll('。','')+'\n';
