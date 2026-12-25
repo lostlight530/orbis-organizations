@@ -32,6 +32,8 @@ export function compare(a,b,w){
   if(!Array.isArray(rows)||rows.some(r=>!r||!kinds.includes(r.kind)))throw Error('存在未分类事件行，无法完成对账');
   const openIssues=new Map(rows.filter(r=>r.kind==='open_issue').map(r=>[r.number,r.event_time]));
   const prIds=new Set(rows.filter(r=>r.kind.endsWith('_pr')).map(r=>r.number));
+  const mergedPrIds=new Set(rows.filter(r=>r.kind==='merged_pr').map(r=>r.number));
+  if(rows.some(r=>r.kind==='closed_unmerged_pr'&&mergedPrIds.has(r.number)))throw Error('同一 PR 同时被归类为合并和未合并关闭，无法完成对账');
   if(rows.some(r=>r.kind.endsWith('_issue')&&prIds.has(r.number)))throw Error('PR 与独立 Issue 编号冲突，无法完成对账');
   if(rows.some(r=>r.kind==='unassigned_issue'&&(!openIssues.has(r.number)||normalize(openIssues.get(r.number))!==normalize(r.event_time))))throw Error('未指派 Issue 不属于一致的开放 Issue，无法完成对账');
  }
