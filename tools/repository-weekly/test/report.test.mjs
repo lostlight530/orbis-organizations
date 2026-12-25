@@ -109,3 +109,17 @@ test('merged and closed-unmerged classifications cannot coexist for one PR in on
  assert.equal(compare([row('opened_pr',12),merged],[row('opened_pr',12),merged],w).status,'MATCH');
  assert.equal(compare([merged,row('closed_unmerged_pr',13)],[merged,row('closed_unmerged_pr',13)],w).status,'MATCH');
 });
+
+test('prior-period opening discrepancy preserves both times and is visible in the weekly brief',()=>{
+ const prev=windowFor('2026-12-21',Date.parse('2026-12-29T00:00:00Z'));
+ const current=windowFor('2026-12-28',Date.parse('2026-12-29T00:00:00Z'));
+ const p={number:94,created_at:'2026-12-17T06:33:48Z',merged_at:'2026-12-17T06:34:13Z',closed_at:'2026-12-17T06:34:13Z',state:'closed'};
+ const a=[row('opened_pr',94,'2026-12-17T06:33:49Z'),row('merged_pr',94,p.merged_at)];
+ const audit=comparePrior(a,[p],[],prev);
+ assert.equal(audit.status,'OPEN_TIME_DIFFERENCE');
+ assert.equal(audit.rows.find(x=>x.kind==='opened_pr').event_time,a[0].event_time);
+ assert.equal(audit.referenceRows.find(x=>x.kind==='opened_pr').event_time,p.created_at);
+ const base={repo:'x/y',window:current,rows:[],audit:compare([],[],current),editorial:method,readEnd:'2026-12-29',previous:{opened_pr:1,merged_pr:1,closed_unmerged_pr:0}};
+ assert.match(render({...base,previousAudit:audit}),/上期.*#94.*相差 1 秒/);
+ assert.doesNotMatch(render({...base,previousAudit:comparePrior([row('opened_pr',94,p.created_at),a[1]],[p],[],prev)}),/相差 1 秒/);
+});

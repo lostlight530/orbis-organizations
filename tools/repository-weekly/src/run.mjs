@@ -76,7 +76,7 @@ for(const repo of targets){
    if(prs.length!==sourceCoverage.prs||issues.length!==sourceCoverage.issues)audit={...audit,status:'PARTIAL',reason:'AVA 和直接 REST 的源记录总数不同；可能有读取间隔变化，不推断原因'};
    if(mayCompare){
      const c=comparePrior(previousRows,prs,issues,prev);
-     priorEvidence={window:prev,status:c.status,cells:c.cells.filter(x=>Object.hasOwn(event,x.kind)),sql:sqlFor(prev)};
+     priorEvidence={window:prev,status:c.status,cells:c.cells.filter(x=>Object.hasOwn(event,x.kind)),sql:sqlFor(prev),rows:c.rows,referenceRows:c.referenceRows};
      if(['MATCH','SNAPSHOT_DIFFERENCE','OPEN_TIME_DIFFERENCE'].includes(audit.status)&&c.status!=='WINDOW_MISMATCH'){
        prior=Object.fromEntries(priorEvidence.cells.map(x=>[x.kind,x.a]));
      }
@@ -88,9 +88,9 @@ for(const repo of targets){
  const evidence={repo,window:w,generator:provenance,createdAt,availableFrom,sourceCoverage,readEnd,sql:sqlFor(w),rows,referenceRows,priorEvidence,qualifications:'公开 PR/Issue 对象字段，不包含完整历史状态转换和组织内部活动'};
  await writeFile(join(dir,'evidence.json'),JSON.stringify(evidence,(_k,v)=>typeof v==='bigint'?Number(v):v,2)+'\n');
  await writeFile(join(dir,'audit.json'),JSON.stringify(audit,null,2)+'\n');
- const brief=render({repo,window:w,rows,audit,editorial,readEnd,previous:prior,availableFrom});
+ const brief=render({repo,window:w,rows,audit,editorial,readEnd,previous:prior,previousAudit:priorEvidence,availableFrom});
  entries.push({repo,brief});
- results.push({repo,status:audit.status,reason:audit.reason,createdAt,availableFrom,counts:audit.cells.map(x=>[x.kind,x.a]),prior});
+ results.push({repo,status:audit.status,reason:audit.reason,createdAt,availableFrom,counts:audit.cells.map(x=>[x.kind,x.a]),prior,priorStatus:priorEvidence?.status??null});
 }
 await writeFile(join(run,'status.json'),JSON.stringify({window:w,generator:provenance,results},null,2)+'\n');
 await writeFile(join(run,'WEEKLY.md'),rootReport(w,entries));
