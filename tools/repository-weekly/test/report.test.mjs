@@ -100,3 +100,12 @@ test('prior report applies its own window and preserves a bounded opening-time d
  assert.equal(comparePrior([row('opened_pr',94,prev.toUtc),a[1]],[p],[],prev).status,'WINDOW_MISMATCH');
  assert.throws(()=>comparePrior([],[],[]),/缺少上期统计窗口/);
 });
+
+test('merged and closed-unmerged classifications cannot coexist for one PR in one projection',()=>{
+ const merged=row('merged_pr',12),closed=row('closed_unmerged_pr',12);
+ const impossible=[merged,closed];
+ for(const [l,r] of [[impossible,[]],[[],impossible],[impossible,impossible]])
+  assert.throws(()=>compare(l,r,w),/同一 PR 同时被归类为合并和未合并关闭/);
+ assert.equal(compare([row('opened_pr',12),merged],[row('opened_pr',12),merged],w).status,'MATCH');
+ assert.equal(compare([merged,row('closed_unmerged_pr',13)],[merged,row('closed_unmerged_pr',13)],w).status,'MATCH');
+});
