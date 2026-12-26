@@ -23,12 +23,16 @@ Repository observations establish repository-level facts, with scope and time re
 
 ## B — Agent Execution Provenance & Runtime Verification
 
-Study agents working in repository workflows, with Orbis itself as the initial research setting
+The current research setting is Orbis Organizations itself. Observe identified Agent tasks and attempts that actually act in, inspect, or verify this repository, including separately authorized collaborating Agents; the repository or GitHub account alone does not identify the acting Agent
 
-- **AI Runtime Dynamics** — trace one identified attempt from its inputs and observable actions to state change, human intervention and a bounded outcome
-- **AI in Software Ecosystem Evolution** — follow attributed artifacts through review, revision, adoption, withdrawal or maintenance, and assess whether evidenced changes to the work environment were encountered in a later run
+- **AI Runtime Dynamics — single attempt**: trace observed inputs, actions, tool responses, state transitions, human interventions, failures, recovery and bounded results
+- **AI in Software Ecosystem Evolution — across attempts within Orbis**: follow attributed artifacts, corrections, review, acceptance or maintenance and establish whether a later attempt actually encountered an earlier artifact or environment change
 
-Keep agent claims, requests, observed execution, effects, agent-led checks and independent acceptance separate; a later action is not evidence of causation by itself
+Maintain six complementary record roles: protocols define the question and declared method; observations record the actual read and coverage; evidence binds the claim to source identities; runtime episodes record an identifiable attempt; trust/control records the relevant authority or intervention; cases organize the applicable record chain and claim state
+
+The [Track B daily provenance index](../research/track-b/README.md) organizes the recorded evidence from the repository's origin by actual observation date and separately identifies public delivery receipts. A date with no recorded episode is not evidence of inactivity; one task can span dates, and multiple actions do not automatically create independent episodes
+
+Keep Agent claims, requests, observed execution, effects, Agent-led checks and independent acceptance separate; later action does not by itself establish causation
 
 ## Shared research method
 

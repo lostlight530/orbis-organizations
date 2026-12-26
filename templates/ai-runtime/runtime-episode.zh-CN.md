@@ -1,6 +1,8 @@
 # Agent 运行事件
 每份记录对应一次可识别的尝试，失败、受阻、取消和未完成的尝试同样保留
 
+B 轨当前场域：Orbis Organizations 自身仓库；注明相关行动或尝试，以及实际执行者或复核者的归属证据
+
 ## 身份与覆盖
 - Episode ID、任务 ID、尝试关联与起始版本：
 - Agent 与可获取的 Run、Session 或 Trace ID：

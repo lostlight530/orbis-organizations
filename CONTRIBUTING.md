@@ -3,11 +3,11 @@
 ## Scope | 范围
 
 - A studies observable public software repository evolution on GitHub: A1 Orbis self-repository and A2 cross-repository observation
-- B studies Agent execution provenance and runtime verification in repository workflows; Orbis itself is the initial research setting
+- B studies Agent execution provenance and runtime verification within Orbis itself; identify the particular attempt, actor evidence and readback scope
 - Neither track depends on the other; Link them only where evidence supports the specific relationship
 
 - A 研究 GitHub 公开软件仓库可观测演化，下设 A1 自身仓库观测与 A2 仓外仓库观测
-- B 研究仓库工作流中的 Agent 执行溯源与运行时验证，以 Orbis 自身为首个研究场域
+- B 研究 Orbis 自身仓库内的 Agent 执行溯源与运行时验证，注明具体尝试、主体证据及核验范围
 - 两条主线独立，只有具体关系有证据支持时才关联
 
 ## Contributions | 如何贡献

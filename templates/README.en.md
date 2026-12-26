@@ -21,6 +21,8 @@ Choose among these blank templates by research question; the shared records are 
 
 ## B — Agent Execution Provenance & Runtime Verification
 
+Current setting: Orbis itself. Use the applicable record for one evidenced attempt or an evidenced across-attempt relationship; [daily provenance and record roles](../research/track-b/README.md) index existing records without manufacturing a new episode per day
+
 - [Agent Runtime Episode](ai-runtime/runtime-episode.en.md) — One execution attempt and its verification
 - [Agent System and Repository Context](ai-runtime/organizational-ai-system.en.md) — Context and evidence across attempts
 - [Agent Authority and Human Intervention](ai-runtime/trust-control-observation.en.md) — Authority, human decisions and recovery
