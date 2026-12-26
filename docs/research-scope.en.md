@@ -15,14 +15,12 @@ Declare repository, fixed version, contribution object, event, relationship or o
 
 ## B — Agent Execution Provenance & Runtime Verification
 
-Study agents working in repository workflows, with Orbis itself as the initial research setting
+The current observation field is Orbis itself. Study identified Agent tasks and attempts actually associated with this repository: reading, proposing, editing, testing, requesting authorization, delivering, reviewing, verifying, failing and recovering; observe externally delegated Agents only for their work on this same repository
 
-- **AI Runtime Dynamics** — trace one identified attempt from its inputs and observable actions to state change, human intervention and a bounded outcome
-- **AI in Software Ecosystem Evolution** — follow attributed artifacts through review, revision, adoption, withdrawal or maintenance, and assess whether evidenced changes to the work environment were encountered in a later run
+- **AI Runtime Dynamics** — one identified attempt and its actually observed actions and outcome
+- **AI in Software Ecosystem Evolution** — the evidenced sequence of attributed attempts and artifacts within Orbis, including whether a later attempt encountered the prior state
 
-Keep agent claims, requests, observed execution, effects, agent-led checks and independent acceptance separate; a later action is not evidence of causation by itself
-
-The primary units are an agent task, one identified attempt, and a documented sequence of related attempts or artifacts across time; record only evidenced identity and behavior; do not infer organization-wide AI adoption from this scope
+Keep actor identity, action-specific authority, execution receipt, persistent artifact, self-verification and independent acceptance separate. Use the [daily provenance index](../research/track-b/README.md) to reconcile new actual episodes, dated readbacks and public delivery receipts without inferring the actor or a complete run from a PR. Register a new episode only for a distinct attempt supported by attributable evidence; retain an existing episode's later verification as a dated addition
 
 ## Cross-track linkage
 

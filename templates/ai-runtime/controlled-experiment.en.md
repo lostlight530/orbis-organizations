@@ -1,6 +1,8 @@
 # Controlled Agent Experiment
 Use for a comparison with conditions defined in advance, not an ordinary before-and-after observation
 
+Track B current setting: Orbis Organizations itself; identify the relevant action or attempt and whether it belongs to the executing or reviewing Agent
+
 - Experiment ID, protocol revision, question and testable hypothesis:
 - Task, expected effect, acceptance criteria and verification method:
 - Control and treatment, single intended change and pinned inputs:

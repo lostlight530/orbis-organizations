@@ -1,6 +1,8 @@
 # Agent System and Repository Context
 Record the system context for a case or a bounded sequence of attempts, not organization-wide AI adoption
 
+Track B current setting: Orbis Organizations itself; identify the relevant action or attempt and whether it belongs to the executing or reviewing Agent
+
 - Subject ID, repository and workflow scope:
 - Observed Agent and system identity, relevant revision and evidence:
 - Task boundary, role, authority and human responsibility, if relevant:

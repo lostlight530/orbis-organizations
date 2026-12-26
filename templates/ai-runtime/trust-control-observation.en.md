@@ -1,6 +1,8 @@
 # Agent Authority and Human Intervention
 Use only when a case requires a specific claim about authority, a human decision, or recovery
 
+Track B current setting: Orbis Organizations itself; identify the relevant action or attempt and whether it belongs to the executing or reviewing Agent
+
 - Observation ID, case ID, related episode and observed action:
 - Capable actor and authority for the specific action:
 - Observed decision, decision-maker role, timing and evidence:

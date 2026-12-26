@@ -1,6 +1,8 @@
 # Agent Runtime Episode
 One identified attempt per record, including failed, blocked, cancelled and incomplete attempts
 
+Track B current setting: Orbis Organizations itself; identify the relevant action or attempt and whether it belongs to the executing or reviewing Agent
+
 ## Identity and coverage
 - Episode ID, task ID, attempt link and starting revision:
 - Agent and available run, session or trace ID:

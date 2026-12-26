@@ -28,9 +28,9 @@ Both routes share the same evidence method, remain within Track A, and stand ind
 
 **B — Agent Execution Provenance & Runtime Verification | Agent 执行溯源与运行时验证**
 
-Agent actions, state transitions, self-checks and independently verified effects in repository workflows, with Orbis itself as the initial research setting
+Agent actions, state transitions, self-checks and independently verifiable effects in Orbis Organizations itself. Observe identified Agents actually operating in or reviewing this repository, and distinguish single attempts from cross-attempt evolution
 
-研究仓库工作流中 Agent 的行动、状态变化、自我核验及可独立查证的结果，以 Orbis 自身仓库作为首个研究场域
+当前仅以 Orbis 自身仓库作为 B 轨研究场域，观察实际在本仓行动或复核的 Agent，区分单次运行、跨次演化、状态变化、自我核验及可独立查证的结果
 
 ## Architecture | 研究架构
 
@@ -90,6 +90,8 @@ The snapshots compare repository states at fixed revisions. The archived weekly 
 
 ### Track B | Agent 执行溯源与运行时验证
 
+[Daily provenance and six record roles | 日度溯源与六类记录职责](research/track-b/README.md)
+
 - [B-001 — Agent runtime episode | Agent 运行记录](research/track-b/runtime-episodes/B-001.md)
 - [B-002 — First public-surface registration | 首次公开面登记](research/track-b/runtime-episodes/B-002.md) · [B-003 — Second registration and fixed-source recheck | 第二次登记与固定证据复核](research/track-b/runtime-episodes/B-003.md)
 - [B-004 — Bounded review of C-001 and C-002 | C-001 与 C-002 固定证据复核](research/track-b/runtime-episodes/B-004.md)
@@ -104,6 +106,7 @@ The snapshots compare repository states at fixed revisions. The archived weekly 
 - [B-013 — Internal snapshot invariants | 内部快照语义](research/track-b/runtime-episodes/B-013.md)
 - [B-014 — Previous-window caller | 上期对账调用窗口](research/track-b/runtime-episodes/B-014.md)
 - [B-015 — Mutually exclusive PR lifecycle classes in reconciliation | 对账中的互斥 PR 生命周期分类](research/track-b/runtime-episodes/B-015.md)
+- [B-016 — Scope-preserving documentation delivery | 范围约束与文档交付自验](research/track-b/runtime-episodes/B-016.md)
 - [C-001 — First public-surface registration | 第一次公开面登记](research/track-b/cases/C-001.md)
 - [C-002 — Second registration and fixed-source recheck | 第二次登记与固定证据复核](research/track-b/cases/C-002.md)
 - [C-003 — Separate reviewer and fixed-evidence reconciliation | 第二执行者对固定证据的复核](research/track-b/cases/C-003.md)

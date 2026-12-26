@@ -21,6 +21,8 @@
 
 ## B — Agent 执行溯源与运行时验证
 
+当前场域为 Orbis 自身，按有证据的单次尝试或跨次关系选用记录；[日度溯源及记录职责](../research/track-b/README.md) 组织已有证据，不强制每天新建运行个案
+
 - [Agent 运行事件](ai-runtime/runtime-episode.zh-CN.md) — 一次运行及其核验
 - [Agent 系统与仓库环境](ai-runtime/organizational-ai-system.zh-CN.md) — 系统环境与跨次证据
 - [Agent 权限与人工介入](ai-runtime/trust-control-observation.zh-CN.md) — 授权、人工决策与恢复
