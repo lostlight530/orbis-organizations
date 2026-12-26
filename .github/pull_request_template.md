@@ -1,6 +1,6 @@
 ## Purpose and scope | 目的与范围
 
-<!-- State what changes, the affected paths and whether it belongs to A, B or shared / 说明变更内容、影响路径和所属主线 -->
+<!-- State what changes, the affected paths and whether it belongs to A (A1 or A2 where relevant), B or shared; identify the observed repository/window / 说明变更内容、影响路径、所属主线，适用时注明 A1 或 A2、仓库和窗口 -->
 
 ## Evidence or rationale | 证据或依据
 

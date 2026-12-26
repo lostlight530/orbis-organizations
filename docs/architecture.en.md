@@ -8,11 +8,18 @@ GitHub is the first observation source — no additional platform access or orga
 
 ## A — Software Ecosystem Evolution
 
-Study organizations, projects, repositories, packages, components, dependencies, governance, contributions, maintenance, releases, version identity, distribution, preservation, and evidenced adoption
+Study publicly observable software repository evolution, using GitHub records and fixed source identities as the initial evidence surface
 
-The entity model is relational rather than a fixed hierarchy — one project may span multiple repositories and organizations, and one repository may participate in multiple projects
+Two complementary observation routes within Track A:
 
-Repository events establish repository-level events only — they do not independently establish project health, contributor productivity, organizational intent, adoption, or impact
+- **A1 — Self-repository Observation**: Orbis itself as a software repository; repository structure, tracked artifacts, version identity, Git ancestry, changes, contribution delivery and publication over time
+- **A2 — Cross-repository Observation**: bounded snapshots and periodic comparisons of other public repositories; observable Issues, PRs, recorded lifecycle fields, open queues and changes in repository state
+
+The initial A2 weekly pair is `lostlight530/assets-knowwhere` (same maintainer, separate repository) and `inclusionAI/ling-cookbook` (external repository). Record their actual repository identities, separate observation windows and visible fields. The pair is a working scientific sample, not a permanent research population
+
+Keep self-repository and cross-repository observations distinguishable without renumbering existing records. A1 and A2 are observation routes within one track, not additional independent research tracks or execution stages. Select later A2 samples by the research question, declare the next window and each new repository baseline, and retain the previous sample's evidence without joining different repositories into one longitudinal series
+
+Repository observations establish repository-level facts, with scope and time recorded. Public contribution records, fixed objects and observable relations are distinct units; report each with its own evidence and denominator
 
 ## B — Agent Execution Provenance & Runtime Verification
 

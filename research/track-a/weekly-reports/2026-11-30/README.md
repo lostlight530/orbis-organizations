@@ -1,5 +1,7 @@
 # First repository weekly report | 首次远端周报案例
 
+**Observation route / 观测路线：A2 — Cross-repository Observation | 仓外仓库观测**（2026-12-26 navigation classification / 仅补充分类入口，原统计窗口与归档证据保持原样）
+
 **[Read the weekly report | 阅读周报](WEEKLY.md)** · **Track A — Software Ecosystem Evolution**
 
 ## What this case tests | 案例问题

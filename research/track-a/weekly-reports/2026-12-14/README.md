@@ -1,5 +1,7 @@
 # W51 — Bounded public comparison | 公开记录对账
 
+**Observation route / 观测路线：A2 — Cross-repository Observation | 仓外仓库观测**（2026-12-26 navigation classification / 仅补充分类入口，原统计窗口与归档证据保持原样）
+
 **Initial cut / 初次截点状态：两路公开数据已人工对账；原生定时回执未观测到（NOT OBSERVED）**
 
 **Later readback / 后续状态：原生定时 Run 已核实成功，原始 ZIP 已核验；见[12 月 22 日后续回读](#dated-follow-up--2026-12-22-asiashanghai--后续回读)**
@@ -25,4 +27,4 @@ The earlier NOT OBSERVED status above remains a statement about the earlier read
 
 后续取得 [artifact 17415926759](https://github.com/lostlight530/orbis-organizations/actions/runs/50750062676/artifacts/17415926759)，9,899 字节，实取 ZIP 的 SHA-256 为 `17e0fa6222f460775ce322e137200804629591da495a8510ec74df9712217a93`，压缩包完整性检查通过；GitHub 标记的到期日为 2027-01-04 UTC，此链接不是永久归档
 
-包内 `status.json` 与 `WEEKLY.md` 的统计窗口及以上两仓计数相符；Assets 为 `OPEN_TIME_DIFFERENCE`，`audit.json` 对应新开 PR #94；Ling 为 `MATCH`。开放队列分别读取于 07:18:38.632Z 和 07:18:42.015Z，仍不是周末历史状态。这里核验的是已取得的原生回执和产物，不是重跑采集、独立提供方复现或科研接受
+包内 `status.json` 与 `WEEKLY.md` 的统计窗口及以上两仓计数相符；Assets 为 `OPEN_TIME_DIFFERENCE`，`audit.json` 对应新开 PR #94；Ling 为 `MATCH`；开放队列分别读取于 07:18:38.632Z 和 07:18:42.015Z，仍不是周末历史状态；这里核验的是已取得的原生回执和产物，不是重跑采集、独立提供方复现或科研接受

@@ -1,10 +1,10 @@
 # Project Observation Record
 
-Observe a software project and its ecosystem over time — a project may span multiple repositories, organizations, packages, and services
+Optional context record for Track A1 or A2: document a publicly evidenced project identity and its relationship to the observed repository over time
 
 - Project ID, name, purpose, and canonical references:
 - Owner, steward, or governance body with evidence:
-- Included repositories, packages, services, and components:
+- Observed repository and directly evidenced relevant project relationships:
 - Excluded entities and rationale:
 - Unit of analysis, observation period, timezone, and cutoff:
 - Sources, access basis, collection method, inclusion rules, baseline, comparable windows, and coverage:

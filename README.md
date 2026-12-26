@@ -18,9 +18,13 @@ Orbis Organizations 独立研究软件生态演化，以及 Agent 如何在仓�
 
 **A — Software Ecosystem Evolution | 软件生态演化**
 
-Organizations, projects, repositories, packages, components, dependencies, governance, contributions, maintenance, releases, distribution, and evidenced adoption
+Public software repository evolution through two observation routes: Orbis itself (A1), and scoped comparisons of other public repositories (A2). Study source identities, changes, contribution delivery, recorded activity and repository state over time
 
-组织、项目、仓库、软件包、组件、依赖、治理、贡献、维护、发布、分发与有证据支持的采用情况
+公开软件仓库的可观测演化，包括自身仓库（A1）与仓外仓库对照（A2），研究来源身份、变更、贡献交付、可见活动及长期状态变化
+
+Both routes share the same evidence method, remain within Track A, and stand independently of Track B
+
+两类观测路线均属于 A 轨，共享证据方法，独立于 B 轨
 
 **B — Agent Execution Provenance & Runtime Verification | Agent 执行溯源与运行时验证**
 
@@ -60,17 +64,25 @@ The same read-only workflow can report on one or two public GitHub repositories.
 ## Research records | 研究记录
 ### Track A | 软件生态演化
 
+**A1 — Self-repository Observation | 自身仓库观测**
+
 - [A-001 — First repository snapshot | 首份仓库截面](research/track-a/observations/A-001.md) · [A-002 — First follow-up | 首次增量核对](research/track-a/observations/A-002.md)
 - [A-003 — Publication and schedule visibility | 公开产物与调度可见性](research/track-a/observations/A-003.md)
 - [A-004 — Founding release coverage | 创始发布覆盖核对](research/track-a/observations/A-004.md)
 - [A-005 — Merged PR heads, branch retention and main ancestry | 已合并 PR 的分支保留与主线可达性](research/track-a/observations/A-005.md)
 - [A-006 — Path-level preservation in unequal merge trees | 合并全树不同时的路径保留](research/track-a/observations/A-006.md)
+**A2 — Cross-repository Observation | 仓外仓库观测**
+
 - [A-007 — Open-queue membership readback | 开放队列成员复核](research/track-a/observations/A-007.md)
 - [A-008 — Zero net backlog is not zero activity | 队列净变化与区间活动分离](research/track-a/observations/A-008.md)
 - [A-009 — Metadata recency is not lifecycle activity | 元数据更新时间不等于生命周期活动](research/track-a/observations/A-009.md)
 - [A-010 — Queue growth and lifecycle transitions | 队列增长与生命周期变化](research/track-a/observations/A-010.md)
 - [First archived weekly run | 首次周报运行与归档](research/track-a/weekly-reports/2026-11-30/README.md)
 - [W51 bounded public comparison | W51 公开记录对账](research/track-a/weekly-reports/2026-12-14/README.md)
+
+The current A2 weekly cohort comprises [Assets Knowhere](https://github.com/lostlight530/assets-knowwhere), a separate repository under the same maintainer, and [Ling Cookbook](https://github.com/inclusionAI/ling-cookbook), an external repository. The initial cohort continues through W52 (2026-12-21 to 2026-12-28 exclusive, Asia/Shanghai). Ling Cookbook's current observation series is planned to conclude with W52; later sample selection is a separate decision. Preserve each earlier repository series and its original window
+
+A2 当前周报样本为同维护方下的独立仓库 Assets Knowhere 与外部仓库 Ling Cookbook，沿用至 W52（北京时间 12 月 21 日至 28 日，不含结束），Ling Cookbook 本轮观测序列计划在 W52 收尾；后续样本按科研问题独立选择，既有序列和原始窗口保留
 
 The snapshots compare repository states at fixed revisions. The archived weekly report counts events over a stated period and shows the open queue as a separate snapshot at collection time
 

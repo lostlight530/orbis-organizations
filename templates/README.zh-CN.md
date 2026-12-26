@@ -15,10 +15,9 @@
 
 ## A — 软件生态演化
 
-- [组织观测](software-ecosystem/organization-observation.zh-CN.md) — 组织身份与关系
-- [项目观测](software-ecosystem/project-observation.zh-CN.md) — 项目及纵向变化
-- [仓库截面观测](software-ecosystem/repository-snapshot.zh-CN.md) — 一次有界仓库读取，分别记录固定和实时证据
-- [仓库周报](software-ecosystem/repository-weekly-report.zh-CN.md) — 仓库事件与快照
+- **A1｜自身仓库观测**：[仓库截面观测](software-ecosystem/repository-snapshot.zh-CN.md) — Orbis 软件对象，区分固定与实时证据
+- **A2｜仓外仓库观测**：[仓库截面观测](software-ecosystem/repository-snapshot.zh-CN.md) · [仓库周报](software-ecosystem/repository-weekly-report.zh-CN.md) — 其他公开仓库、明确窗口与样本基线
+- 按需公开身份背景：[组织观测](software-ecosystem/organization-observation.zh-CN.md) · [项目观测](software-ecosystem/project-observation.zh-CN.md) — 仅使用与所观测仓库相关且有来源的背景，不要求额外开展组织全域研究
 
 ## B — Agent 执行溯源与运行时验证
 

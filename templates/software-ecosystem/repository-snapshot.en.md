@@ -2,7 +2,9 @@
 
 Use this template for a bounded point-in-time observation of one repository, not a weekly report or an organizational assessment
 
+- Track A observation route: A1 Orbis itself / A2 other repository
 - Record ID, repository URL and repository identity:
+- Repository ownership relationship to Orbis maintainer and baseline (if part of A2 sample):
 - Observer role, prior involvement with the subject, and review independence if claimed:
 - Scope, unit of analysis, exclusions, and public source surface:
 - Target time (if specified), actual read interval, timezone, and evidence cutoff:

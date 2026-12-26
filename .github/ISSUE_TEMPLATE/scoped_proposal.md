@@ -5,7 +5,7 @@ about: "Propose a bounded change to Track A, Track B or shared material"
 
 ## Question and scope | 问题与范围
 
-<!-- Track, object and intended outcome / 所属主线、对象与预期结果 -->
+<!-- Track, observation route for A, object and intended outcome / 所属主线、A轨观测路线、对象与预期结果 -->
 
 ## Evidence and verification plan | 依据与验证计划
 
