@@ -15,10 +15,9 @@ Choose among these blank templates by research question; the shared records are 
 
 ## A — Software Ecosystem Evolution
 
-- [Organization Observation](software-ecosystem/organization-observation.en.md) — Organization identity and relationships
-- [Project Observation](software-ecosystem/project-observation.en.md) — Project and changes over time
-- [Repository Snapshot](software-ecosystem/repository-snapshot.en.md) — One bounded read of a repository and its fixed or live evidence
-- [Repository Weekly Report](software-ecosystem/repository-weekly-report.en.md) — Repository events and snapshots
+- **A1 — Self-repository Observation:** [Repository Snapshot](software-ecosystem/repository-snapshot.en.md) — Orbis as a software object, with fixed and live evidence distinguished
+- **A2 — Cross-repository Observation:** [Repository Snapshot](software-ecosystem/repository-snapshot.en.md) · [Repository Weekly Report](software-ecosystem/repository-weekly-report.en.md) — other public repositories, explicitly identified windows and sample baselines
+- Optional public identity context: [Organization Observation](software-ecosystem/organization-observation.en.md) · [Project Observation](software-ecosystem/project-observation.en.md) — use only relevant source-linked context for the observed repositories; do not require separate organization-wide studies
 
 ## B — Agent Execution Provenance & Runtime Verification
 

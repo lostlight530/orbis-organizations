@@ -4,7 +4,9 @@ Use this report for one repository and one explicit reporting window; it describ
 
 ## Report identity
 
+- Track A observation route: A2 cross-repository observation
 - Repository: Owner and full repository name
+- Sample baseline, entry/exit or continuation decision and window; same-maintainer or external repository:
 - Canonical repository URL:
 - Branch or repository scope observed:
 - Reporting window: Start and end timestamps
@@ -107,7 +109,7 @@ Separate an explicit maintainer commitment or scheduled event from an analyst su
 - Result: Match / Mismatch / Not verified, with explanation
 - Coverage check: which indicators are complete and which checks only validate individual rows
 - Collection gaps, inaccessible records, pagination issues, and API errors:
-- Comparability with the previous report: Same scope, query, timezone, event definitions, and collection coverage?
+- Comparability with the previous report: Same repository identity, scope, query, timezone, event definitions, and collection coverage? For a replacement sample establish a separate baseline, preserve earlier series and do not join different repositories as one trend
 - Report-generation process and any transformations:
 - Claims this report does not establish:
 

@@ -4,11 +4,14 @@ GitHub is the first observation source — no additional platform access or orga
 
 ## A — Software Ecosystem Evolution
 
-In scope: organizations, projects, repositories, packages, components, services, dependencies, ownership and governance relationships, development, review, maintenance, releases, versioning, distribution, preservation, collaboration, and evidenced adoption
+The operational scope is observable evolution of public software repositories, using source-linked GitHub objects and bounded acquisition windows
 
-Do not treat one repository as a whole project, event volume as project health or individual productivity, names as proof of ownership or control, repository activity as proof of AI participation, or downloads and views as proof of active use or impact
+- **A1 — Self-repository Observation**: the Orbis repository as a software object. Study fixed main and tree identity, tracked files and versions, PR delivery, ancestry, public releases and retained evidence
+- **A2 — Cross-repository Observation**: other public repositories selected for a specific research question. Study reported Issues and PRs, recorded lifecycle fields, open-item membership, metadata recency, and comparable repository-level change over a declared window
 
-Declare the unit of analysis — organization, project, repository, package, component, release, relationship, event, or observation window — do not mix units in a denominator without an explicit transformation and rationale
+For A2 record the repository owner and identity, whether it shares the Orbis maintainer, sample entry/exit windows, source, queries, pagination, definitions and comparable baseline. A sample may change after a completed reporting window and a declared selection decision; preserve earlier source identities, evidence and unresolved states. A new repository starts a separate series. The current pair is Assets Knowhere and Ling Cookbook through W52 (2026-12-21 to 2026-12-28 exclusive, Asia/Shanghai); complete and verify that window under its existing sample. Ling Cookbook's current observation series is planned to conclude at that boundary; select the next period's sample separately
+
+Declare repository, fixed version, contribution object, event, relationship or observation window as appropriate; keep snapshot stock, recorded event flow and observed metadata recency distinct. Use evidenced public organization/project context only when it helps identify or interpret the observed repository; it does not expand the observation denominator. Interpret a count or relationship at the level actually observed
 
 ## B — Agent Execution Provenance & Runtime Verification
 
