@@ -62,3 +62,18 @@ AVA 读取公开仓库，SQL 统计新开、合并和记录关闭，再用 GitHu
 两路结果都必须属于既定的八类事件或快照行；未知类别或无效行不能被静默丢弃后判为 MATCH，而应交由现有采集错误处理标记 PARTIAL，保留已取得的数据，不发布完整周统计；这是覆盖完整性约束，不增加新的事件类型，也不意味着已经观察到真实的 reopen 事件
 
 AVA 4.0.7 的 GitHub 源从 Issues 列表投影出 PR，对账路径读取 Pulls 列表；若周内事件与当前快照的编号均一致，唯一区别是新开 PR 的创建时间差 1 秒，且两边时间都在同一半开周窗内，则标记 `OPEN_TIME_DIFFERENCE`，周计数可用，秒级时间仍有分歧；产物保留两份原始读数和差异编号，不把它标记为 `MATCH`，也不让有冲突的时间支持编辑判断；编号、跨窗、合并时间或混合差异仍按原规则阻断；上期使用各自周窗的同一例外，仅保留通过对账的周计数；上期原始两路投影和对账状态保存在 `evidence.json` 的 `priorEvidence`，`status.json` 记录 `priorStatus`，周报明确标示上期存在的 1 秒差异；旧归档可能没有新增字段，不能由后来读取补作原始证据
+
+## 离线复算 | Offline replay
+
+在已有周报证据包的条件下，使用 Python 3.10+ 标准库复算已保管的两路派生记录
+
+```sh
+python tools/repository-weekly/src/replay.py INPUT_DIRECTORY --week-end YYYY-MM-DD --repository OWNER/REPO
+python -m unittest discover -s tools/repository-weekly/test -p 'test_replay.py'
+```
+
+双仓证据包重复传入 `--repository`，明确选择与原证据包相同的观察窗口与仓库
+
+输出独立 JSON 回执，包含原始观测与本次复算时间、输入摘要、逐类对账结果及上期可复算状态，不修改输入，不调用外部服务，不把既有派生记录当作未保留的原始采集材料；缺失或不一致保留阻断状态，旧归档未保存的上期明细不补写
+
+Replay uses retained derived rows only, preserves original observation identity and coverage qualifications, and emits a separate read-only receipt to stdout. A successful row comparison does not establish new observation, collection completeness, or independent scientific acceptance.
