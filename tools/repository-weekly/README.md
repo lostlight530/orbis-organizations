@@ -35,6 +35,21 @@ GitHub 的 Run 结论、产物是否上传、各仓对账结果是三件事；Ru
 
 [W51 公开记录对账](../../research/track-a/weekly-reports/2026-12-14/README.md) 是晚于名义时点的两路 GitHub 数据核对，可复算周内事件；该原始对账本身不是定时产物；[12 月 22 日后续回读](../../research/track-a/weekly-reports/2026-12-14/README.md#dated-follow-up--2026-12-22-asiashanghai--后续回读) 已单独核验原生定时 Run 50750062676 及原始 ZIP；两次观察独立保留，不把手动 Run 或有界对账补作定时回执
 
+## 2026-12-28 周报失败与修正
+
+本次四次异常按北京时间及证据等级区分，早期回执不可见时不重造 Run 或推断根因；以下历史链接记录原先核验的身份，不保证这些 Run 仍可访问
+
+| 时间 | Run / 观测身份 | 实际结果与原因 | 处置 |
+| --- | --- | --- | --- |
+| 16:45 前后 | 维护者报告误触发，原 Run ID 未取得 | 原始触发类型、结论与根因未知 | 保留 UNKNOWN，不补造回执 |
+| 17:15 | [52264160466](https://github.com/lostlight530/orbis-organizations/actions/runs/52264160466) | 手动填入尚未结束的 2027-01-04 周一截点，窗口校验拒绝，未生成周报产物 | 日期保护正常生效，不放宽未来窗口 |
+| 17:19 | [52264685461](https://github.com/lostlight530/orbis-organizations/actions/runs/52264685461) | 日期留空但显式选 AgentScope，使用历史全量读取路径；活动表未加载，后续查询缺表，AgentScope 为 PARTIAL | 显式选样使用有界读取并限制所需活动表；最初底层错误原因仍未知 |
+| 17:23 | [52265489709](https://github.com/lostlight530/orbis-organizations/actions/runs/52265489709) | 默认 W52 的 Ling Cookbook 同一 PR #42 创建时间相差 1 秒，在周内新开与开放快照中重复出现，误判为 WINDOW_MISMATCH | 严格限定同一创建时间差异并保留两路读数，不当作 MATCH |
+
+[#59 修正](https://github.com/lostlight530/orbis-organizations/pull/59) 同时通过真实数据回放与受控测试补齐显式选样、分页终点及创建时间差异的边界；对于真的编号差异、跨窗、时间边界不明或覆盖不足，仍保留 PARTIAL / WINDOW_MISMATCH 等原有阻断，不制造完整结果
+
+**修正后真实回执**：2026-12-28 19:06 手动触发 [Run 52281901067](https://github.com/lostlight530/orbis-organizations/actions/runs/52281901067)，主干 `6353f68eba7d68ec319297a825da2158f646e8ac`，Attempt 1，34/34 测试通过，Assets Knowhere 为 MATCH，Ling Cookbook 为 OPEN_TIME_DIFFERENCE，Artifact 18043383004 上传成功；这是已经结束的 W52 窗口的实际运行，不改变早先失败的历史结果，也不替代 09:17 定时回执；W53 尚未结束，不能声称已实际验收新样本
+
 ## 数字怎么核对
 
 AVA 读取公开仓库，SQL 统计新开、合并和记录关闭，再用 GitHub REST 逐项核对编号与事件时间；两条读取路径都来自 GitHub，不是独立提供方，缺数据时不报完整周，当前开放队列也不当作历史周末的队列
