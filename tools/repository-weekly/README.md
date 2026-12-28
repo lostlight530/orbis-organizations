@@ -24,6 +24,8 @@ GitHub Actions 配置了北京时间每周一 09:17（01:17 UTC），也可以�
 
 运行不回写仓库，不发布网页，也不会替维护者发评论、指派或关闭任务
 
+已有证据包的离线复算使用独立 [Evidence Replay Suite（L1）](../evidence-replay/README.md)，并不在本脚本中采集新数据或修改历史回执
+
 ## 怎么读运行结果
 
 GitHub 的 Run 结论、产物是否上传、各仓对账结果是三件事；Run 失败时仍可能上传诊断产物，不能拿 ZIP 存在当作统计通过；先核对 GitHub 的触发方式、Run 和 Attempt，再读 `status.json` 和各仓的 `audit.json`；原始回执不可读时，保留已登记的历史结果，另记当前可见性
