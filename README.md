@@ -71,6 +71,7 @@ The same read-only workflow can report on one or two public GitHub repositories.
 - [A-004 — Founding release coverage | 创始发布覆盖核对](research/track-a/observations/A-004.md)
 - [A-005 — Merged PR heads, branch retention and main ancestry | 已合并 PR 的分支保留与主线可达性](research/track-a/observations/A-005.md)
 - [A-006 — Path-level preservation in unequal merge trees | 合并全树不同时的路径保留](research/track-a/observations/A-006.md)
+- [A-011 — Delivery lineage and repository state | 交付谱系与仓库状态](research/track-a/observations/A-011.md)
 **A2 — Cross-repository Observation | 仓外仓库观测**
 
 - [A-007 — Open-queue membership readback | 开放队列成员复核](research/track-a/observations/A-007.md)
@@ -79,6 +80,7 @@ The same read-only workflow can report on one or two public GitHub repositories.
 - [A-010 — Queue growth and lifecycle transitions | 队列增长与生命周期变化](research/track-a/observations/A-010.md)
 - [First archived weekly run | 首次周报运行与归档](research/track-a/weekly-reports/2026-11-30/README.md)
 - [W51 bounded public comparison | W51 公开记录对账](research/track-a/weekly-reports/2026-12-14/README.md)
+- [W52 native weekly delivery | W52 原生周报交付](research/track-a/weekly-reports/2026-12-21/README.md)
 
 The initial A2 weekly cohort comprises [Assets Knowhere](https://github.com/lostlight530/assets-knowwhere), a separate repository under the same maintainer, and [Ling Cookbook](https://github.com/inclusionAI/ling-cookbook), an external repository, through W52 (2026-12-21 to 2026-12-28 exclusive, Asia/Shanghai). Starting with W53 (2026-12-28 to 2027-01-04 exclusive), retain Assets Knowhere and replace Ling Cookbook with [AgentScope](https://github.com/agentscope-ai/agentscope) as a new independent repository series. Earlier windows retain their original sample; this prospective cohort choice is not an observation or scheduled-run acceptance
 
@@ -107,6 +109,7 @@ The snapshots compare repository states at fixed revisions. The archived weekly 
 - [B-014 — Previous-window caller | 上期对账调用窗口](research/track-b/runtime-episodes/B-014.md)
 - [B-015 — Mutually exclusive PR lifecycle classes in reconciliation | 对账中的互斥 PR 生命周期分类](research/track-b/runtime-episodes/B-015.md)
 - [B-016 — Scope-preserving documentation delivery | 范围约束与文档交付自验](research/track-b/runtime-episodes/B-016.md)
+- [B-017 — Candidate verification and durable delivery | 候选核验与持久化交付](research/track-b/runtime-episodes/B-017.md)
 - [C-001 — First public-surface registration | 第一次公开面登记](research/track-b/cases/C-001.md)
 - [C-002 — Second registration and fixed-source recheck | 第二次登记与固定证据复核](research/track-b/cases/C-002.md)
 - [C-003 — Separate reviewer and fixed-evidence reconciliation | 第二执行者对固定证据的复核](research/track-b/cases/C-003.md)

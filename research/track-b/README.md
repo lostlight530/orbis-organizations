@@ -73,3 +73,9 @@ The December 26 index above was fixed at #52; its 52-row inventory is retained. 
 The subsequent Pulls and Issues all lists (`per_page=30`, 30+24 per route), read with their open counterparts in the bounded collection ending `2026-12-27T09:03:05.120Z`, returned 54 distinct merged PRs and no open PR or standalone Issue. [#54](https://github.com/lostlight530/orbis-organizations/pull/54) adds one creation and merge on the December 27 Shanghai logical date (UTC `2026-12-26T16:41:59Z` / `16:42:15Z`). [Main](https://github.com/lostlight530/orbis-organizations/commit/579a019d6bbf8eac93f1a7c5c4683730a56fbe36), Tree `141ec959dc2052435040f823a945fc47a13b3b93`; see [the additional fixed-source readback of B-016](runtime-episodes/B-016.md#dated-fixed-source-continuation--2026-12-27-asiashanghai--后续交付回读). The 16 primary episode IDs remain unchanged; this is a later public delivery readback, not an actor-specific execution count or new primary episode
 
 中文：保留52项、53项的各自历史截点及最新54项公开交付，本日仍未结束，未将公开字段当成全量实际行动或独立验收，不重新触发周报
+
+### Dated delivery reconciliation · 2026-12-28 Asia/Shanghai | 当日部分交付续查
+
+At the subsequent bounded read around 11:48 UTC, the all-list Pulls and Issues representations contained the same 61 PR identities; 60 merged, one open (#56), no standalone Issue. The fixed main is [42a2b23](https://github.com/lostlight530/orbis-organizations/commit/42a2b236bd6d51a4db330c3105d0de2a027f685c). Six additional deliveries (#55 and #57–#61) are present relative to the previous 54-merge cutoff; #57–#61 were created and merged on December 28 Shanghai logical date, #55 on December 27. [B-017](runtime-episodes/B-017.md) registers one actual maintenance attempt associated with #61, not five Agent attempts or six new episodes
+
+中文：日度索引继续区分公开 PR 交付、实际 Agent 任务、自验与独立验收；本次为12月28日未结束前的部分观测，17个原生运行记录标识，不代表全史真实运行数；未填补早期未知或隐含状态
