@@ -48,7 +48,7 @@ GitHub 的 Run 结论、产物是否上传、各仓对账结果是三件事；Ru
 
 [#59 修正](https://github.com/lostlight530/orbis-organizations/pull/59) 同时通过真实数据回放与受控测试补齐显式选样、分页终点及创建时间差异的边界；对于真的编号差异、跨窗、时间边界不明或覆盖不足，仍保留 PARTIAL / WINDOW_MISMATCH 等原有阻断，不制造完整结果
 
-**修正后真实回执**：2026-12-28 19:06 手动触发 [Run 52281901067](https://github.com/lostlight530/orbis-organizations/actions/runs/52281901067)，主干 `6353f68eba7d68ec319297a825da2158f646e8ac`，Attempt 1，34/34 测试通过，Assets Knowhere 为 MATCH，Ling Cookbook 为 OPEN_TIME_DIFFERENCE，Artifact 18043383004 上传成功。这是已经结束的 W52 窗口的实际运行，不改变早先失败的历史结果，也不替代 09:17 定时回执。W53 尚未结束，不能声称已实际验收新样本
+**修正后真实回执**：2026-12-28 19:06 手动触发 [Run 52281901067](https://github.com/lostlight530/orbis-organizations/actions/runs/52281901067)，主干 `6353f68eba7d68ec319297a825da2158f646e8ac`，Attempt 1，34/34 测试通过，Assets Knowhere 为 MATCH，Ling Cookbook 为 OPEN_TIME_DIFFERENCE，Artifact 18043383004 上传成功；这是已经结束的 W52 窗口的实际运行，不改变早先失败的历史结果，也不替代 09:17 定时回执；W53 尚未结束，不能声称已实际验收新样本
 
 ## 数字怎么核对
 
