@@ -15,7 +15,7 @@ Two complementary observation routes within Track A:
 - **A1 — Self-repository Observation**: Orbis itself as a software repository; repository structure, tracked artifacts, version identity, Git ancestry, changes, contribution delivery and publication over time
 - **A2 — Cross-repository Observation**: bounded snapshots and periodic comparisons of other public repositories; observable Issues, PRs, recorded lifecycle fields, open queues and changes in repository state
 
-The initial A2 weekly pair is `lostlight530/assets-knowwhere` (same maintainer, separate repository) and `inclusionAI/ling-cookbook` (external repository). Record their actual repository identities, separate observation windows and visible fields. The pair is a working scientific sample, not a permanent research population
+The initial A2 weekly pair through W52 is `lostlight530/assets-knowwhere` (same maintainer, separate repository) and `inclusionAI/ling-cookbook` (external repository). Record their actual repository identities, separate observation windows and visible fields. Starting with W53 (2026-12-28, Asia/Shanghai), the external sample becomes `agentscope-ai/agentscope`; Assets Knowhere continues. These are phase-specific scientific samples, not a permanent research population
 
 Keep self-repository and cross-repository observations distinguishable without renumbering existing records. A1 and A2 are observation routes within one track, not additional independent research tracks or execution stages. Select later A2 samples by the research question, declare the next window and each new repository baseline, and retain the previous sample's evidence without joining different repositories into one longitudinal series
 

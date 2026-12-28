@@ -80,9 +80,9 @@ The same read-only workflow can report on one or two public GitHub repositories.
 - [First archived weekly run | 首次周报运行与归档](research/track-a/weekly-reports/2026-11-30/README.md)
 - [W51 bounded public comparison | W51 公开记录对账](research/track-a/weekly-reports/2026-12-14/README.md)
 
-The current A2 weekly cohort comprises [Assets Knowhere](https://github.com/lostlight530/assets-knowwhere), a separate repository under the same maintainer, and [Ling Cookbook](https://github.com/inclusionAI/ling-cookbook), an external repository. The initial cohort continues through W52 (2026-12-21 to 2026-12-28 exclusive, Asia/Shanghai). Ling Cookbook's current observation series is planned to conclude with W52; later sample selection is a separate decision. Preserve each earlier repository series and its original window
+The initial A2 weekly cohort comprises [Assets Knowhere](https://github.com/lostlight530/assets-knowwhere), a separate repository under the same maintainer, and [Ling Cookbook](https://github.com/inclusionAI/ling-cookbook), an external repository, through W52 (2026-12-21 to 2026-12-28 exclusive, Asia/Shanghai). Starting with W53 (2026-12-28 to 2027-01-04 exclusive), retain Assets Knowhere and replace Ling Cookbook with [AgentScope](https://github.com/agentscope-ai/agentscope) as a new independent repository series. Earlier windows retain their original sample; this prospective cohort choice is not an observation or scheduled-run acceptance
 
-A2 当前周报样本为同维护方下的独立仓库 Assets Knowhere 与外部仓库 Ling Cookbook，沿用至 W52（北京时间 12 月 21 日至 28 日，不含结束），Ling Cookbook 本轮观测序列计划在 W52 收尾；后续样本按科研问题独立选择，既有序列和原始窗口保留
+A2 初始周报样本为 Assets Knowhere（同维护方下的独立仓库）与 Ling Cookbook（外部仓库），沿用至 W52（北京时间 2026-12-21 至 2026-12-28，不含结束）；W53（2026-12-28 至 2027-01-04，不含结束）起保留 Assets Knowhere，外部样本切换为 AgentScope，建立独立序列；之前窗口保留原样本，此次选样不代表已经观测或完成定时周报验收
 
 The snapshots compare repository states at fixed revisions. The archived weekly report counts events over a stated period and shows the open queue as a separate snapshot at collection time
 

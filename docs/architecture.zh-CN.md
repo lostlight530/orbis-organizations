@@ -15,7 +15,7 @@ A 轨内部包含两类互补的观测路线：
 - **A1｜自身仓库观测（Self-repository Observation）**：以 Orbis 自身作为软件仓库研究对象，观测结构、跟踪产物、版本身份、Git 谱系、变更、贡献交付与公开发布的长期演化
 - **A2｜仓外仓库观测（Cross-repository Observation）**：对其他公开仓库开展有界截面与周期对照，观测 Issues、PR、可见生命周期字段、开放队列和仓库状态变化
 
-当前 A2 周报样本为 `lostlight530/assets-knowwhere`（同一维护方下的独立仓库）与 `inclusionAI/ling-cookbook`（外部仓库），分别记录仓库身份、观测窗口与可见字段；这是一组阶段性科研样本，不是永久研究总体
+W52 及以前 A2 周报样本为 `lostlight530/assets-knowwhere`（同一维护方下的独立仓库）与 `inclusionAI/ling-cookbook`（外部仓库），分别记录仓库身份、观测窗口与可见字段；W53（北京时间 2026-12-28 起）保留 Assets Knowhere，外部样本切换为 `agentscope-ai/agentscope`；这是阶段性科研样本，不是永久研究总体
 
 两类路线分类导航，既有记录身份不重新编号；A1 与 A2 是同一主线下的观测路线，不是新增独立科研主线或执行阶段；后续按研究问题选择 A2 样本，声明新窗口与新仓库基线，保留此前样本证据，不将不同仓库拼接为同一纵向序列
 

@@ -106,3 +106,96 @@ export function rootReport(w,entries){
  });
  return ['# 开源仓库周报','北京时间 '+w.from+' 00:00 至 '+w.to+' 00:00（不含）',...sections,'[本期采集状态](status.json)'].join('\n\n')+'\n';
 }
+
+const cohortStart='2026-12-28';
+const cohortNew='agentscope-ai/agentscope';
+export function repositoriesFor(w,override=''){
+ const defaultRepos=w.from<cohortStart?'lostlight530/assets-knowwhere,inclusionAI/ling-cookbook':'lostlight530/assets-knowwhere,'+cohortNew;
+ const targets=[...new Set((override?.trim()||defaultRepos).split(',').map(x=>x.trim()))];
+ if(targets.length>2||targets.some(s=>!/^[A-Za-z0-9][A-Za-z0-9-]*\/[A-Za-z0-9_.-]+$/.test(s)))throw Error('请输入至多两个公开仓库 owner/repo');
+ return targets;
+}
+export function priorAllowed(repo,w){
+ return repo.toLowerCase()!==cohortNew||w.from!==cohortStart;
+}
+// Bounded coverage starts in W53; historical replay retains the original full-list path.
+export function boundedSince(w,prev,mayCompare){
+ if(w.from<cohortStart)return null;
+ return mayCompare?prev.fromUtc:w.fromUtc;
+}
+export function sourceSince(cutoff){return new Date(Date.parse(cutoff)-1000).toISOString().replace('.000Z','Z');}
+export const boundedCap=2000;
+const apiOrigin='https://api.github.com';
+function safeTime(value){
+ const t=typeof value==='string'?Date.parse(value):NaN;
+ if(!Number.isFinite(t))throw Error('事件时间无效，无法核实覆盖');
+ return t;
+}
+function validActivity(item,endpoint,repo){
+ if(!item||!Number.isSafeInteger(item.number)||item.number<1||!['open','closed'].includes(item.state))throw Error('活动对象身份无效');
+ const created=safeTime(item.created_at),updated=safeTime(item.updated_at);
+ if(updated<created)throw Error('活动更新时间早于创建时间');
+ if(endpoint==='issues'&&!item.pull_request&&item.state==='open'&&!Array.isArray(item.assignees))throw Error('开放 Issue 缺少负责人字段');
+ if(item.closed_at&&safeTime(item.closed_at)>updated)throw Error('关闭时间晚于更新时间');
+ const merged=endpoint==='pulls'?item.merged_at:item.pull_request?.merged_at;
+ if(merged&&safeTime(merged)>updated)throw Error('合并时间晚于更新时间');
+ const kind=endpoint==='pulls'||item.pull_request?'pull':'issues';
+ if(item.html_url){const u=new URL(item.html_url);if(u.origin!=='https://github.com'||u.pathname.toLowerCase()!==('/'+repo+'/'+kind+'/'+item.number).toLowerCase())throw Error('活动对象所属仓库或类型无效');}
+ return updated;
+}
+// Collect every open object and every object updated on/after the required boundary.
+// Pulls has no since parameter: stop only after observing a verified descending page
+// with a value strictly older than the boundary. Issues uses the documented since filter.
+export async function collectBoundedActivity({repo,repoId,endpoint,cutoff,readPage,maxPages=20,cap=boundedCap}){
+ if(!['pulls','issues'].includes(endpoint)||!Number.isSafeInteger(repoId)||repoId<1)throw Error('活动范围身份无效');
+ const threshold=safeTime(cutoff),path='/repos/'+repo+'/'+endpoint;
+ async function scan(query,updatedMode){
+  const wanted=new URLSearchParams({per_page:'100',...query});
+  let url=apiOrigin+path+'?'+wanted,previous=Infinity,pages=0,done=false;
+  const seenLinks=new Set(),seenIds=new Set(),selected=[];
+  while(url){
+   const u=new URL(url);
+   if(u.origin!==apiOrigin||u.username||u.password||u.hash||!(u.pathname.toLowerCase()===path.toLowerCase()||u.pathname==='/repositories/'+repoId+'/'+endpoint)||seenLinks.has(url)||++pages>maxPages)throw Error('分页未完整核实');
+   for(const [key,value] of wanted)if(u.searchParams.getAll(key).length!==1||u.searchParams.get(key)!==value)throw Error('分页查询条件变化');
+   for(const key of u.searchParams.keys())if(!wanted.has(key)&&key!=='page')throw Error('分页查询条件变化');
+   seenLinks.add(url);
+   const [rows,link]=await readPage(url);
+   if(!Array.isArray(rows)||rows.length>100)throw Error('列表响应不完整');
+   let older=false;
+   for(const item of rows){
+    const updated=validActivity(item,endpoint,repo);
+    if(seenIds.has(item.number))throw Error('跨页编号重复');
+    seenIds.add(item.number);
+    if(updatedMode){
+     if(updated>previous)throw Error('更新时间未按降序返回');
+     previous=updated;
+     if(updated<threshold){older=true;continue;}
+    }else if(item.state!=='open')throw Error('开放列表返回非开放对象');
+    selected.push(item);
+    if(selected.length>=cap)throw Error('活动覆盖达到安全上限');
+   }
+   const next=link.match(/<([^>]+)>\s*;\s*rel="next"/)?.[1];
+   if(link.includes('rel="next"')&&!next)throw Error('分页未完整核实');
+   if(!older&&!next&&rows.length===100)throw Error('满页缺少后续分页边界');
+   if(older||!next){done=true;break;}
+   if(rows.length===0)throw Error('分页未完整核实');
+   url=next;
+  }
+  if(!done)throw Error('分页未完整核实');
+  return {rows:selected,pages,stop:updatedMode&&previous<threshold?'older_than_cutoff':'terminal_page'};
+ }
+ const open=await scan({state:'open'},false);
+ const recent=await scan({state:'all',sort:'updated',direction:'desc',...(endpoint==='issues'?{since:sourceSince(cutoff)}:{})},true);
+ // Overlapping reads must agree on retained fields; do not hide concurrent changes.
+ const records=new Map(open.rows.map(item=>[item.number,item]));
+ const fields=item=>[item.state,item.created_at,item.updated_at,item.closed_at??null,endpoint==='pulls'?item.merged_at??null:item.pull_request?.merged_at??null,Boolean(item.pull_request),Array.isArray(item.assignees)?item.assignees.map(x=>x.login??x.id).sort():null];
+ for(const item of recent.rows){
+  if(records.has(item.number)&&JSON.stringify(fields(records.get(item.number)))!==JSON.stringify(fields(item)))throw Error('开放和更新列表之间状态变化，覆盖未核实');
+  records.set(item.number,item);
+  if(records.size>=cap)throw Error('活动覆盖达到安全上限');
+ }
+ // Every open item updated within the window must appear in both scans.
+ const recentIds=new Set(recent.rows.map(item=>item.number)),openIds=new Set(open.rows.map(item=>item.number));
+ if(open.rows.some(item=>safeTime(item.updated_at)>=threshold&&!recentIds.has(item.number))||recent.rows.some(item=>item.state==='open'&&!openIds.has(item.number)))throw Error('开放和更新列表覆盖不一致');
+ return {rows:[...records.values()],coverage:{cutoff,openPages:open.pages,updatedPages:recent.pages,updatedStop:recent.stop,openCount:open.rows.length,updatedCount:recent.rows.length,uniqueCount:records.size}};
+}
