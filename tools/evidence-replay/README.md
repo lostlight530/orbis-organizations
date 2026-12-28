@@ -2,7 +2,7 @@
 
 ## Scope
 
-Independent read-only research tool for Orbis evidence, implemented for the repository-weekly retained package format and bounded public GitHub response replay. It does not collect sources, run a model, require AVA or Node, alter the weekly schedule, or accept scientific claims on the maintainer's behalf.
+Independent read-only research tool for Orbis evidence, implemented for the repository-weekly retained package format and bounded public GitHub response replay. The L1 and L2 replay entry points do not collect sources or access the network. The separate, optional `capture_github.py` entry point performs explicitly requested, bounded public GitHub HTTP acquisition for L2. Neither replay nor optional capture runs a model, requires AVA or Node, alters the weekly schedule, or accepts scientific claims on the maintainer's behalf.
 
 | 层级 | 能力 | 实际状态 |
 | --- | --- | --- |
@@ -57,6 +57,6 @@ python -m unittest discover -s tools/evidence-replay/test -p 'test_*.py'
 
 ## Research ownership
 
-The suite serves Track A2 when replaying external repository observation evidence and Track A1 when applied to Orbis itself. It is a research tool, not a third research track or a Track B case by default. The online collector stays in [repository-weekly](../repository-weekly/README.md). Archived observations and evidence packages retain their original location and identity; L1 does not certify authenticity or upstream collection completeness.
+The suite serves Track A2 when replaying external repository observation evidence and Track A1 when applied to Orbis itself. It is a research tool, not a third research track or a Track B case by default. The weekly production collector stays in [repository-weekly](../repository-weekly/README.md); the optional L2 public-response capture is a separate research-tool entry point and does not modify or replace weekly production. Archived observations and evidence packages retain their original location and identity; L1 does not certify authenticity or upstream collection completeness.
 
-The previous online tool remained authoritative during #56's review. This standalone suite continues its bounded L1 work without importing the old README or rewriting archived observations.
+The weekly production tool remained authoritative during the #56 review. This standalone suite preserves the implemented L1 and L2 boundaries without rewriting archived observations. #56 subsequently delivered formal Track A and Track B research records, rather than merging the historical offline-tool proposal into production.
