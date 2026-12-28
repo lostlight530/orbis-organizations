@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {windowFor,compare,comparePrior,reference,render} from '../src/report.mjs';
+import {windowFor,compare,comparePrior,reference,render,repositoriesFor,priorAllowed,boundedSince,sourceSince,collectBoundedActivity} from '../src/report.mjs';
 const now=Date.parse('2026-12-10T02:00:00Z'),w=windowFor('',now);
 const row=(kind='opened_pr',number=4,event_time='2026-12-01T06:22:00Z')=>({kind,number,event_time});
 const method={method:'https://github.com/example/orbis/test',window:{from:w.from,to:w.to},notes:{'x/y':{lead:'人工判断',claims:[{kind:'opened_pr',id:4,headline:'验证',context:'上下文',next:'后续',evidence:'https://github.com/x/y/pull/4'}]}}};
@@ -122,4 +122,88 @@ test('prior-period opening discrepancy preserves both times and is visible in th
  const base={repo:'x/y',window:current,rows:[],audit:compare([],[],current),editorial:method,readEnd:'2026-12-29',previous:{opened_pr:1,merged_pr:1,closed_unmerged_pr:0}};
  assert.match(render({...base,previousAudit:audit}),/上期.*#94.*相差 1 秒/);
  assert.doesNotMatch(render({...base,previousAudit:comparePrior([row('opened_pr',94,p.created_at),a[1]],[p],[],prev)}),/相差 1 秒/);
+});
+
+const beforeCut='2026-12-27T15:59:59Z',cutoff='2026-12-27T16:00:00.000Z',afterCut='2026-12-28T06:00:00Z';
+const cohortFixture={repo:'x/y',repoId:42,cutoff};
+const activity=(number,state='open',updated_at=afterCut,pr=false)=>({number,state,created_at:'2025-01-01T00:00:00Z',updated_at,assignees:[],closed_at:state==='closed'?updated_at:null,html_url:'https://github.com/x/y/'+(pr?'pull':'issues')+'/'+number,...(pr?{pull_request:{merged_at:state==='closed'?updated_at:null}}:{})});
+function mockPages(open,recent,mutate){
+ const calls=[];
+ return {calls,readPage:async url=>{
+   calls.push(url);const u=new URL(url),p=Number(u.searchParams.get('page')||1),pages=u.searchParams.get('state')==='open'?open:recent;
+   if(p>pages.length)throw Error('unexpected page');
+   const next=new URL(u);next.searchParams.set('page',p+1);
+   const response=[pages[p-1],p<pages.length?'<'+next.href+'>; rel="next"':''];
+   return mutate?mutate(response,u):response;
+ }};
+}
+test('W52 replay remains old sample; W53 only after exclusive cutoff; explicit override persists',()=>{
+ const now=Date.parse('2027-01-04T01:17:00Z'),old=windowFor('2026-12-28',now),fresh=windowFor('',now);
+ assert.deepEqual(repositoriesFor(old),['lostlight530/assets-knowwhere','inclusionAI/ling-cookbook']);
+ assert.deepEqual(repositoriesFor(fresh),['lostlight530/assets-knowwhere','agentscope-ai/agentscope']);
+ assert.deepEqual(repositoriesFor(fresh,' x/y, x/y, a/b '),['x/y','a/b']);
+ assert.deepEqual(repositoriesFor(fresh,'inclusionAI/ling-cookbook'),['inclusionAI/ling-cookbook']);
+ assert.throws(()=>repositoriesFor(fresh,'x/a,x/b,x/c'));assert.throws(()=>repositoriesFor(fresh,'x'));
+ assert.equal(boundedSince(old,old,true),null);assert.equal(boundedSince(fresh,old,true),old.fromUtc);
+ assert.equal(boundedSince(fresh,old,false),fresh.fromUtc);
+ assert.equal(priorAllowed('agentscope-ai/agentscope',fresh),false);
+ assert.equal(priorAllowed('lostlight530/assets-knowwhere',fresh),true);
+ assert.equal(priorAllowed('agentscope-ai/agentscope',fresh,'agentscope-ai/agentscope'),false);
+ assert.equal(sourceSince(cutoff),beforeCut);
+});
+test('bounded scan keeps older open items, current open overlap and exact boundary; stops before older history',async()=>{
+ const openOld=activity(1,'open','2025-12-01T00:00:00Z'),openRecent=activity(2),at=activity(3,'closed',cutoff),behind=activity(4,'closed',beforeCut);
+ const later=Array.from({length:100},(_,i)=>activity(100+i,'closed','2026-12-28T07:00:00Z'));
+ const history=Array.from({length:100},(_,i)=>activity(200+i,'closed','2025-12-01T00:00:00Z'));
+ const fake=mockPages([[openOld,openRecent]],[later,[openRecent,at,behind],history]);
+ const actual=await collectBoundedActivity({...cohortFixture,endpoint:'issues',readPage:fake.readPage});
+ assert.equal(actual.rows.length,103);assert.equal(actual.coverage.updatedStop,'older_than_cutoff');
+ assert.equal(actual.coverage.openCount,2);assert.equal(actual.coverage.updatedPages,2);assert.equal(fake.calls.length,3);
+ assert.ok(actual.rows.some(x=>x.number===1));assert.ok(actual.rows.some(x=>x.number===3));assert.ok(!actual.rows.some(x=>x.number===4));assert.equal(new URL(fake.calls[1]).searchParams.get('since'),beforeCut);
+});
+test('pulls route uses updated-desc order but no unsupported since filter, and retains oldest open PR',async()=>{
+ const a=activity(1,'open','2025-12-01T00:00:00Z',true),b=activity(2,'closed',cutoff,true),c=activity(3,'closed',beforeCut,true);
+ for(const x of [a,b,c]){x.merged_at=x.pull_request.merged_at;delete x.pull_request;}
+ const fake=mockPages([[a]],[[b,c]]);
+ const actual=await collectBoundedActivity({...cohortFixture,endpoint:'pulls',readPage:fake.readPage});
+ assert.deepEqual(actual.rows.map(x=>x.number),[1,2]);assert.ok(!new URL(fake.calls[1]).searchParams.has('since'));
+ const refs=reference(actual.rows,[],windowFor('2027-01-04',Date.parse('2027-01-04T01:17:00Z')));
+ assert.ok(refs.some(x=>x.kind==='open_pr'&&x.number===1));assert.ok(refs.some(x=>x.kind==='merged_pr'&&x.number===2));
+});
+test('mixed issues projection keeps PR identity while standalone issues stay separately countable',async()=>{
+ const p=activity(4,'open',afterCut,true),i=activity(5,'open',afterCut),old=activity(6,'closed',beforeCut);
+ const fake=mockPages([[p,i]],[[p,i,old]]);
+ const got=await collectBoundedActivity({...cohortFixture,endpoint:'issues',readPage:fake.readPage});
+ assert.deepEqual(got.rows.filter(x=>!!x.pull_request).map(x=>x.number),[4]);
+ assert.deepEqual(got.rows.filter(x=>!x.pull_request).map(x=>x.number),[5]);
+});
+test('bounded coverage rejects duplicate numbers, ordering drift, overlapping state changes and missing overlap',async()=>{
+ const a=activity(1),b=activity(2,'closed',cutoff),c=activity(3);
+ const cases=[mockPages([[a]],[[a,a]]),mockPages([[a]],[[b,a]]),mockPages([[a]],[[{...a,state:'closed',closed_at:afterCut}]]),mockPages([[a]],[[b]]),mockPages([[a]],[[a,c]])];
+ for(const f of cases)await assert.rejects(collectBoundedActivity({...cohortFixture,endpoint:'issues',readPage:f.readPage}));
+});
+test('bounded coverage rejects altered pagination query, full terminal page, cap, page ceiling and API failure',async()=>{
+ const rows=Array.from({length:100},(_,i)=>activity(i+1,'open',beforeCut));
+ const fixtures=[
+  [mockPages([rows,[]],[[]],(response,u)=>u.searchParams.get('state')==='open'?[response[0],response[1].replace('state=open','state=all')]:response),{}],
+  [mockPages([rows],[[]]),{}],
+  [mockPages([[activity(1)]],[[activity(1)]]),{cap:1}],
+  [mockPages([rows,[]],[[]]),{maxPages:1}],
+  [{readPage:async()=>{throw Error('GitHub HTTP 403');}},{}]
+ ];
+ for(const [f,opts] of fixtures)await assert.rejects(collectBoundedActivity({...cohortFixture,endpoint:'issues',readPage:f.readPage,...opts}));
+});
+
+test('large legacy history is never loaded; >1000 relevant items still have bounded proof',async()=>{
+ const open=Array.from({length:995},(_,i)=>activity(i+1,'open',i<100?afterCut:beforeCut,i%2===0));
+ const closed=Array.from({length:300},(_,i)=>activity(1000+i,'closed',afterCut,i%2===0));
+ const history=Array.from({length:4000},(_,i)=>activity(2000+i,'closed',beforeCut));
+ const chunks=rows=>Array.from({length:Math.ceil(rows.length/100)},(_,i)=>rows.slice(i*100,(i+1)*100));
+ const updated=[...closed,...open.slice(0,100),...history];
+ const fake=mockPages(chunks(open),chunks(updated));
+ const actual=await collectBoundedActivity({...cohortFixture,endpoint:'issues',readPage:fake.readPage});
+ assert.equal(actual.rows.length,1295);assert.equal(actual.coverage.openPages,10);
+ assert.equal(actual.coverage.updatedPages,5);assert.equal(fake.calls.length,15);
+ assert.equal(actual.coverage.updatedStop,'older_than_cutoff');
+ assert.equal(actual.rows.some(x=>x.number>=2000),false);
 });
