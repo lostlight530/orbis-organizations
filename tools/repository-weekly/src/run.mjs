@@ -57,10 +57,10 @@ for(const repo of targets){
   else{
    if(Date.parse(createdAt)>Date.parse(w.fromUtc)) availableFrom=createdAt;
    const mayCompare=Date.parse(createdAt)<=Date.parse(prev.fromUtc)&&priorAllowed(repo,w);
-   const cutoff=boundedSince(w,prev,mayCompare),cap=cutoff?boundedCap:1000;
+   const cutoff=boundedSince(w,prev,mayCompare,Boolean(process.env.REPOSITORIES?.trim())),cap=cutoff?boundedCap:1000;
    ava=new AVA({});
    const avaStart=stamp();
-   await ava.source({type:'github',options:{repository:repo,maxRecords:cap,timeoutMs:cutoff?60000:30000,...(cutoff?{since:sourceSince(cutoff),tables:['issues','pull_requests']}:{} )}});
+   await ava.source({type:'github',options:{repository:repo,maxRecords:cap,timeoutMs:cutoff?60000:30000,tables:['issues','pull_requests'],...(cutoff?{since:sourceSince(cutoff)}:{} )}});
    const raw=guardResult(await ava.query('SELECT (SELECT count(*) FROM issues) AS issues,(SELECT count(*) FROM pull_requests) AS prs'))[0];
    const rawCount=Number(raw?.issues)+Number(raw?.prs);
    if(!Number.isSafeInteger(rawCount)||rawCount>=cap)throw Error('AVA 源覆盖不确定');
@@ -101,7 +101,7 @@ for(const repo of targets){
    if(mayCompare){
      const c=comparePrior(previousRows,prs,issues,prev);
      priorEvidence={window:prev,status:c.status,cells:c.cells.filter(x=>Object.hasOwn(event,x.kind)),sql:sqlFor(prev),rows:c.rows,referenceRows:c.referenceRows};
-     if(['MATCH','SNAPSHOT_DIFFERENCE','OPEN_TIME_DIFFERENCE'].includes(audit.status)&&c.status!=='WINDOW_MISMATCH'){
+     if(['MATCH','SNAPSHOT_DIFFERENCE','OPEN_TIME_DIFFERENCE','SNAPSHOT_TIME_DIFFERENCE'].includes(audit.status)&&c.status!=='WINDOW_MISMATCH'){
        prior=Object.fromEntries(priorEvidence.cells.map(x=>[x.kind,x.a]));
      }
    }
@@ -120,5 +120,5 @@ await writeFile(join(run,'status.json'),JSON.stringify({window:w,generator:prove
 await writeFile(join(run,'WEEKLY.md'),rootReport(w,entries));
 if(process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT,'artifact_path='+resolve(run)+'\n');
 console.log(JSON.stringify({run,results},null,2));
-if(results.some(x=>!['MATCH','NOT_YET_CREATED','OPEN_TIME_DIFFERENCE'].includes(x.status)))process.exitCode=1;
+if(results.some(x=>!['MATCH','NOT_YET_CREATED','OPEN_TIME_DIFFERENCE','SNAPSHOT_TIME_DIFFERENCE'].includes(x.status)))process.exitCode=1;
 
