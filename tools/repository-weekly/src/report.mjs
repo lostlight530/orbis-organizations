@@ -49,13 +49,24 @@ export function compare(a,b,w){
  if(outsideWindow?.length)return {status:'WINDOW_MISMATCH',cells,reason:'存在统计窗口之外的生命周期事件',outsideWindow};
  // The AVA GitHub loader projects PRs from /issues, while the check uses /pulls.
  // Keep timestamp conflicts in the audit; only the same-window count can agree.
- const openTimeOnly=w&&differences.length===1&&differences[0].kind==='opened_pr'&&
-   !differences[0].avaOnly.length&&!differences[0].restOnly.length&&differences[0].timeMismatch.every(n=>{
-     const left=normalize(a.find(x=>x.kind==='opened_pr'&&x.number===n).event_time);
-     const right=normalize(b.find(x=>x.kind==='opened_pr'&&x.number===n).event_time);
-     return include(left,w)&&include(right,w)&&Math.abs(Date.parse(left)-Date.parse(right))===1000;
-   });
- return {status:openTimeOnly?'OPEN_TIME_DIFFERENCE':differences.some(x=>Object.hasOwn(event,x.kind))?'WINDOW_MISMATCH':differences.length?'SNAPSHOT_DIFFERENCE':'MATCH',cells};
+ const opening=differences.find(c=>c.kind==='opened_pr');
+ const openSnapshot=differences.find(c=>c.kind==='open_pr');
+ const time=(rows,kind,n)=>{const r=rows.find(x=>x.kind===kind&&x.number===n);return r?normalize(r.event_time):null;};
+ const oneSecond=(l,r)=>l!==null&&r!==null&&Math.abs(Date.parse(l)-Date.parse(r))===1000;
+ const openingValid=n=>{
+   const l=time(a,'opened_pr',n),r=time(b,'opened_pr',n),lo=time(a,'open_pr',n),ro=time(b,'open_pr',n);
+   return oneSecond(l,r)&&include(l,w)&&include(r,w)&&((lo===null&&ro===null)||(lo===l&&ro===r));
+ };
+ const snapshotValid=n=>{
+   const l=time(a,'open_pr',n),r=time(b,'open_pr',n);
+   if(!oneSecond(l,r))return false;
+   // Opening time inside this window must also be represented in the week rows.
+   if(include(l,w)||include(r,w))return Boolean(opening?.timeMismatch.includes(n)&&openingValid(n));
+   return true;
+ };
+ const qualified=w&&differences.length>0&&differences.every(c=>['opened_pr','open_pr'].includes(c.kind)&&!c.avaOnly.length&&!c.restOnly.length)&&
+   (!opening||opening.timeMismatch.every(openingValid))&&(!openSnapshot||openSnapshot.timeMismatch.every(snapshotValid));
+ return {status:qualified?(opening?'OPEN_TIME_DIFFERENCE':'SNAPSHOT_TIME_DIFFERENCE'):differences.some(x=>Object.hasOwn(event,x.kind))?'WINDOW_MISMATCH':differences.length?'SNAPSHOT_DIFFERENCE':'MATCH',cells};
 }
 export function comparePrior(rows,prs,issues,w){
  if(!w)throw Error('缺少上期统计窗口');
@@ -66,8 +77,9 @@ const sentence=x=>x.replace(/。/g,'，').replace(/[，。]+$/,'');
 export function render({repo,window:w,rows,audit,editorial,readEnd,previous,previousAudit,availableFrom}){
  const base=['# '+repo+'｜仓库周报','北京时间 '+w.from+' 00:00 至 '+w.to+' 00:00（不含）'];
  if(audit.status==='NOT_YET_CREATED')return [...base,'这个统计窗口结束时，仓库还未建立，不计为空周'].join('\n\n')+'\n';
- if(!['MATCH','SNAPSHOT_DIFFERENCE','OPEN_TIME_DIFFERENCE'].includes(audit.status))return [...base,'## 本期数据还没核齐','暂不发布完整周统计或跟进判断，[查看核对结果](audit.json)'].join('\n\n')+'\n';
+ if(!['MATCH','SNAPSHOT_DIFFERENCE','OPEN_TIME_DIFFERENCE','SNAPSHOT_TIME_DIFFERENCE'].includes(audit.status))return [...base,'## 本期数据还没核齐','暂不发布完整周统计或跟进判断，[查看核对结果](audit.json)'].join('\n\n')+'\n';
  if(audit.status==='OPEN_TIME_DIFFERENCE')base.push('两路周内 PR 编号一致，但 '+audit.cells.find(x=>x.kind==='opened_pr').timeMismatch.map(n=>'#'+n).join('、')+' 的创建时间不同（相差 1 秒）；周计数保留，两种时间见证据，不做秒级断言');
+ if(['OPEN_TIME_DIFFERENCE','SNAPSHOT_TIME_DIFFERENCE'].includes(audit.status)&&audit.cells.find(x=>x.kind==='open_pr')?.timeMismatch.length)base.push('当前开放 PR 的编号一致，'+audit.cells.find(x=>x.kind==='open_pr').timeMismatch.length+' 个创建时间差异为 1 秒；队列计数保留，具体两路时间见核对证据');
  if(availableFrom)base.push('仓库在本周中途建立（'+availableFrom+'）；以下只数建仓后出现的事件，不和已有完整周直接比');
  const g=Object.fromEntries([...Object.keys(event),...snapshots].map(k=>[k,rows.filter(x=>x.kind===k)]));
  const valid=n=>{
@@ -105,4 +117,116 @@ export function rootReport(w,entries){
      .replaceAll('(audit.json)','(evidence/'+key+'/audit.json)').trim();
  });
  return ['# 开源仓库周报','北京时间 '+w.from+' 00:00 至 '+w.to+' 00:00（不含）',...sections,'[本期采集状态](status.json)'].join('\n\n')+'\n';
+}
+
+const cohortStart='2026-12-28';
+const cohortNew='agentscope-ai/agentscope';
+export function repositoriesFor(w,override=''){
+ const defaultRepos=w.from<cohortStart?'lostlight530/assets-knowwhere,inclusionAI/ling-cookbook':'lostlight530/assets-knowwhere,'+cohortNew;
+ const targets=[...new Set((override?.trim()||defaultRepos).split(',').map(x=>x.trim()))];
+ if(targets.length>2||targets.some(s=>!/^[A-Za-z0-9][A-Za-z0-9-]*\/[A-Za-z0-9_.-]+$/.test(s)))throw Error('请输入至多两个公开仓库 owner/repo');
+ return targets;
+}
+export function priorAllowed(repo,w){
+ return repo.toLowerCase()!==cohortNew||w.from>cohortStart;
+}
+// Default historical replay retains the original full-list path; explicit samples may be large.
+export function boundedSince(w,prev,mayCompare,explicitOverride=false){
+ if(w.from<cohortStart&&!explicitOverride)return null;
+ return mayCompare?prev.fromUtc:w.fromUtc;
+}
+export function sourceSince(cutoff){return new Date(Date.parse(cutoff)-1000).toISOString().replace('.000Z','Z');}
+export const boundedCap=2000;
+const apiOrigin='https://api.github.com';
+function safeTime(value){
+ const t=typeof value==='string'?Date.parse(value):NaN;
+ if(!Number.isFinite(t))throw Error('事件时间无效，无法核实覆盖');
+ return t;
+}
+function validActivity(item,endpoint,repo){
+ if(!item||!Number.isSafeInteger(item.number)||item.number<1||!['open','closed'].includes(item.state))throw Error('活动对象身份无效');
+ const created=safeTime(item.created_at),updated=safeTime(item.updated_at);
+ if(updated<created)throw Error('活动更新时间早于创建时间');
+ if(endpoint==='issues'&&!item.pull_request&&item.state==='open'&&!Array.isArray(item.assignees))throw Error('开放 Issue 缺少负责人字段');
+ if(item.closed_at&&safeTime(item.closed_at)>updated)throw Error('关闭时间晚于更新时间');
+ const merged=endpoint==='pulls'?item.merged_at:item.pull_request?.merged_at;
+ if(merged&&safeTime(merged)>updated)throw Error('合并时间晚于更新时间');
+ const kind=endpoint==='pulls'||item.pull_request?'pull':'issues';
+ if(item.html_url){const u=new URL(item.html_url);if(u.origin!=='https://github.com'||u.pathname.toLowerCase()!==('/'+repo+'/'+kind+'/'+item.number).toLowerCase())throw Error('活动对象所属仓库或类型无效');}
+ return updated;
+}
+// Collect every open object and every object updated on/after the required boundary.
+// Pulls has no since parameter: stop only after observing a verified descending page
+// with a value strictly older than the boundary. Issues uses the documented since filter.
+export async function collectBoundedActivity({repo,repoId,endpoint,cutoff,readPage,maxPages=20,cap=boundedCap}){
+ if(!['pulls','issues'].includes(endpoint)||!Number.isSafeInteger(repoId)||repoId<1)throw Error('活动范围身份无效');
+ const threshold=safeTime(cutoff),path='/repos/'+repo+'/'+endpoint;
+ async function scan(query,updatedMode){
+  const wanted=new URLSearchParams({per_page:'100',...query});
+  let url=apiOrigin+path+'?'+wanted,previous=Infinity,pages=0,done=false,orderDrift=0;
+  const seenLinks=new Set(),seenIds=new Set(),selected=[];
+  while(url){
+   const u=new URL(url);
+   if(u.origin!==apiOrigin||u.username||u.password||u.hash||!(u.pathname.toLowerCase()===path.toLowerCase()||u.pathname==='/repositories/'+repoId+'/'+endpoint)||seenLinks.has(url)||++pages>maxPages)throw Error('分页未完整核实');
+   for(const [key,value] of wanted)if(u.searchParams.getAll(key).length!==1||u.searchParams.get(key)!==value)throw Error('分页查询条件变化');
+   for(const key of u.searchParams.keys())if(!wanted.has(key)&&key!=='page')throw Error('分页查询条件变化');
+   seenLinks.add(url);
+   const [rows,link]=await readPage(url);
+   if(!Array.isArray(rows)||rows.length>100)throw Error('列表响应不完整');
+   let older=false;
+   for(const item of rows){
+    const updated=validActivity(item,endpoint,repo);
+    if(seenIds.has(item.number))throw Error('跨页编号重复');
+    seenIds.add(item.number);
+    if(updatedMode){
+     if(updated>previous){
+      if(endpoint==='pulls')throw Error('更新时间未按降序返回');
+      // Issues has a server-side since filter and is scanned through its terminal page.
+      // Ordering is not a coverage assumption on this route; retain observed drift.
+      orderDrift++;
+     }
+     previous=updated;
+     if(updated<threshold){
+      if(endpoint==='issues'){
+       if(updated<threshold-1000)throw Error('Issues 返回早于 since 的对象');
+      }else older=true;
+      continue;
+     }
+    }else if(item.state!=='open')throw Error('开放列表返回非开放对象');
+    selected.push(item);
+    if(selected.length>=cap)throw Error('活动覆盖达到安全上限');
+   }
+   const next=link.match(/<([^>]+)>\s*;\s*rel="next"/)?.[1];
+   if(link.includes('rel="next"')&&!next)throw Error('分页未完整核实');
+   if(!older&&!next&&rows.length===100){
+    // Exactly 100 records may be a legitimate last page; confirm an empty next page
+    // rather than assuming completeness or rejecting an otherwise valid result.
+    const page=Number(u.searchParams.get('page')||1);
+    if(!Number.isSafeInteger(page)||page<1||++pages>maxPages)throw Error('满页缺少后续分页边界');
+    const probe=new URL(u);probe.searchParams.set('page',String(page+1));
+    if(seenLinks.has(probe.href))throw Error('分页未完整核实');
+    const [terminal,terminalLink]=await readPage(probe.href);
+    if(!Array.isArray(terminal)||terminal.length!==0||terminalLink.includes('rel="next"'))throw Error('满页缺少后续分页边界');
+   }
+   if(older||!next){done=true;break;}
+   if(rows.length===0)throw Error('分页未完整核实');
+   url=next;
+  }
+  if(!done)throw Error('分页未完整核实');
+  return {rows:selected,pages,stop:updatedMode&&endpoint==='pulls'&&previous<threshold?'older_than_cutoff':'terminal_page',orderDrift};
+ }
+ const open=await scan({state:'open'},false);
+ const recent=await scan({state:'all',sort:'updated',direction:'desc',...(endpoint==='issues'?{since:sourceSince(cutoff)}:{})},true);
+ // Overlapping reads must agree on retained fields; do not hide concurrent changes.
+ const records=new Map(open.rows.map(item=>[item.number,item]));
+ const fields=item=>[item.state,item.created_at,item.updated_at,item.closed_at??null,endpoint==='pulls'?item.merged_at??null:item.pull_request?.merged_at??null,Boolean(item.pull_request),Array.isArray(item.assignees)?item.assignees.map(x=>x.login??x.id).sort():null];
+ for(const item of recent.rows){
+  if(records.has(item.number)&&JSON.stringify(fields(records.get(item.number)))!==JSON.stringify(fields(item)))throw Error('开放和更新列表之间状态变化，覆盖未核实');
+  records.set(item.number,item);
+  if(records.size>=cap)throw Error('活动覆盖达到安全上限');
+ }
+ // Every open item updated within the window must appear in both scans.
+ const recentIds=new Set(recent.rows.map(item=>item.number)),openIds=new Set(open.rows.map(item=>item.number));
+ if(open.rows.some(item=>safeTime(item.updated_at)>=threshold&&!recentIds.has(item.number))||recent.rows.some(item=>item.state==='open'&&!openIds.has(item.number)))throw Error('开放和更新列表覆盖不一致');
+ return {rows:[...records.values()],coverage:{cutoff,openPages:open.pages,updatedPages:recent.pages,updatedStop:recent.stop,updatedOrderDrift:recent.orderDrift,openCount:open.rows.length,updatedCount:recent.rows.length,uniqueCount:records.size}};
 }

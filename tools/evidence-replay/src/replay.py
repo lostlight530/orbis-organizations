@@ -13,7 +13,14 @@ KINDS = EVENTS + ("open_pr", "open_issue", "unassigned_issue")
 SHANGHAI = timezone(timedelta(hours=8))
 UTC = timezone.utc
 REPO = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_][A-Za-z0-9_.-]*")
-SUCCESS = {"MATCH", "OPEN_TIME_DIFFERENCE"}
+SUCCESS = {"MATCH", "OPEN_TIME_DIFFERENCE", "SNAPSHOT_TIME_DIFFERENCE"}
+# Exact observed source revisions at the policy transition, not a version guess.
+KNOWN_GENERATOR_POLICIES = {
+    "3f05538a32f91a2a0cbfb5962c2f1f67ba97a7b9": "legacy",
+    "ea2b31336c8727f32929bf18da6dd99a900a73ec": "current",
+    "6353f68eba7d68ec319297a825da2158f646e8ac": "current",
+    "373e1a1637c30ebf94b38c4a8cfa56bda159859f": "current",
+}
 
 
 class ReplayError(ValueError):
@@ -103,8 +110,9 @@ def row_map(rows):
     return maps
 
 
-def compare(rows, reference_rows, window):
+def compare(rows, reference_rows, window, policy="legacy"):
     """Recompute eight row-level comparisons from the retained projections."""
+    require(policy in {"legacy", "current"}, "Unrecognized comparison policy")
     left, right = row_map(rows), row_map(reference_rows)
     start, end = stamp(window["fromUtc"]), stamp(window["toUtc"])
     cells = []
@@ -122,16 +130,95 @@ def compare(rows, reference_rows, window):
         status = "WINDOW_MISMATCH"
     elif not different:
         status = "MATCH"
-    elif (len(different) == 1 and different[0]["kind"] == "opened_pr"
+    elif policy == "legacy" and (len(different) == 1 and different[0]["kind"] == "opened_pr"
           and not different[0]["avaOnly"] and not different[0]["restOnly"]
           and all(abs(left["opened_pr"][n] - right["opened_pr"][n]) == timedelta(seconds=1)
                   for n in different[0]["timeMismatch"])):
         status = "OPEN_TIME_DIFFERENCE"
+    elif policy == "current":
+        opening = next((c for c in different if c["kind"] == "opened_pr"), None)
+        snapshot = next((c for c in different if c["kind"] == "open_pr"), None)
+
+        def one_second(a, b):
+            return a is not None and b is not None and abs(a - b) == timedelta(seconds=1)
+
+        def within(t):
+            return t is not None and start <= t < end
+
+        def opening_valid(n):
+            a, b = left["opened_pr"].get(n), right["opened_pr"].get(n)
+            ao, bo = left["open_pr"].get(n), right["open_pr"].get(n)
+            return (one_second(a, b) and within(a) and within(b)
+                    and ((ao is None and bo is None) or (ao == a and bo == b)))
+
+        def snapshot_valid(n):
+            a, b = left["open_pr"].get(n), right["open_pr"].get(n)
+            if not one_second(a, b):
+                return False
+            if within(a) or within(b):
+                return opening is not None and n in opening["timeMismatch"] and opening_valid(n)
+            return True
+
+        qualified = (all(c["kind"] in {"opened_pr", "open_pr"}
+                         and not c["avaOnly"] and not c["restOnly"] for c in different)
+                     and (opening is None or all(opening_valid(n) for n in opening["timeMismatch"]))
+                     and (snapshot is None or all(snapshot_valid(n) for n in snapshot["timeMismatch"])))
+        if qualified:
+            status = "OPEN_TIME_DIFFERENCE" if opening else "SNAPSHOT_TIME_DIFFERENCE"
+        else:
+            status = "WINDOW_MISMATCH" if any(c["kind"] in EVENTS for c in different) else "SNAPSHOT_DIFFERENCE"
     elif any(c["kind"] in EVENTS for c in different):
         status = "WINDOW_MISMATCH"
     else:
         status = "SNAPSHOT_DIFFERENCE"
     return status, cells
+
+
+def compare_recorded(rows, reference_rows, window, recorded_status, known_policy=None):
+    """Preserve recorded status; compatibility does not prove the generator's policy."""
+    legacy, cells = compare(rows, reference_rows, window, policy="legacy")
+    current, current_cells = compare(rows, reference_rows, window, policy="current")
+    require(cells == current_cells, "Policy cell identity differs")
+    matching = [name for name, result in (("legacy", legacy), ("current", current))
+                if result == recorded_status]
+    require(bool(matching), "Recomputed status disagrees with recorded result")
+    require(known_policy is None or known_policy in matching, "Recorded status disagrees with known generator policy")
+    return recorded_status, cells, current, matching
+
+
+def validate_coverage(coverage, reference_coverage, rows, reference_rows, window):
+    require(isinstance(coverage, dict) and all(type(coverage.get(k)) is int for k in ("issues", "prs", "cap"))
+            and min(coverage["issues"], coverage["prs"]) >= 0
+            and coverage["issues"] + coverage["prs"] < coverage["cap"], "Unusable source coverage")
+    if coverage.get("mode") is None:
+        return "LEGACY_RECORDED_COUNTS_ONLY"
+    require(coverage.get("mode") == "open_and_updated", "Unknown source coverage mode")
+    require(type(coverage.get("rawCount")) is int
+            and coverage["issues"] + coverage["prs"] <= coverage["rawCount"] < coverage["cap"], "Unusable raw source count")
+    cut = stamp(coverage.get("cutoff"))
+    valid_cuts = {stamp(window["fromUtc"]), stamp(window_for(window["from"])["fromUtc"])}
+    require(cut in valid_cuts and stamp(coverage.get("since")) == cut - timedelta(seconds=1), "Invalid source cutoff")
+    membership = coverage.get("membership")
+    require(isinstance(membership, dict), "Missing bounded membership")
+    ids = {}
+    for key in ("issues", "prs"):
+        values = membership.get(key)
+        require(isinstance(values, list) and all(type(n) is int and 0 < n <= 2**53 - 1 for n in values)
+                and len(set(values)) == len(values) == coverage[key], "Invalid bounded membership")
+        ids[key] = set(values)
+    require(not ids["issues"] & ids["prs"], "Overlapping source identities")
+    for side in (rows, reference_rows):
+        maps = row_map(side)
+        require(all(set(maps[kind]) <= ids["prs" if kind.endswith("_pr") else "issues"] for kind in KINDS),
+                "Retained rows not in bounded membership")
+    require(isinstance(reference_coverage, dict)
+            and isinstance(reference_coverage.get("pulls"), dict)
+            and isinstance(reference_coverage.get("issuesProjection"), dict)
+            and reference_coverage["pulls"].get("uniqueCount") == coverage["prs"]
+            and reference_coverage["issuesProjection"].get("uniqueCount") == coverage["prs"] + coverage["issues"]
+            and reference_coverage.get("projectedPrCount") == coverage["prs"]
+            and reference_coverage.get("standaloneIssueCount") == coverage["issues"], "Reference coverage count mismatch")
+    return "INTERNAL_BOUNDED_IDENTITIES_CHECKED"
 
 
 def normalized_cells(cells):
@@ -151,7 +238,7 @@ def normalized_cells(cells):
     return clean
 
 
-def prior_replay(prior, current_window, recorded):
+def prior_replay(prior, current_window, recorded, known_policy=None):
     if prior is None:
         require(recorded.get("prior") is None and recorded.get("priorStatus") is None,
                 "Missing retained prior evidence")
@@ -164,15 +251,15 @@ def prior_replay(prior, current_window, recorded):
         # A summary is not sufficient to reproduce a row-level comparison.
         return {"replay_status": "NOT_REPLAYABLE", "reason": "Prior row projections not retained",
                 "window": w}
-    status, cells = compare(prior.get("rows"), prior.get("referenceRows"), w)
+    require(prior.get("status") == recorded.get("priorStatus"), "Prior status mismatch")
+    status, cells, current, policies = compare_recorded(prior.get("rows"), prior.get("referenceRows"), w, prior.get("status"), known_policy)
     event_cells = [cell for cell in cells if cell["kind"] in EVENTS]
-    require(prior.get("status") == status and recorded.get("priorStatus") == status,
-            "Prior status mismatch")
     require(normalized_cells(prior.get("cells")) == event_cells, "Prior cell mismatch")
     counts = {cell["kind"]: cell["a"] for cell in event_cells}
     if recorded.get("prior") is not None:
         require(status != "WINDOW_MISMATCH" and recorded["prior"] == counts, "Prior counts mismatch")
-    return {"replay_status": "RECOMPUTED", "recomputed_status": status, "window": w, "cells": event_cells}
+    return {"replay_status": "RECOMPUTED", "recomputed_status": status, "current_rule_status": current,
+            "compatible_policies": policies, "window": w, "cells": event_cells}
 
 
 def repository_replay(root, recorded, window, generator, digests):
@@ -186,6 +273,7 @@ def repository_replay(root, recorded, window, generator, digests):
                 and obj.get("availableFrom") == recorded.get("availableFrom"), "Repository time mismatch")
     require(evidence.get("generator") == generator, "Generator identity mismatch")
     original = recorded.get("status")
+    known_policy = KNOWN_GENERATOR_POLICIES.get(generator.get("generatorSha"))
     require(isinstance(original, str) and original in SUCCESS | {"PARTIAL", "NOT_YET_CREATED", "WINDOW_MISMATCH", "SNAPSHOT_DIFFERENCE"},
             "Unknown recorded status")
     require(audit.get("status") == original, "Recorded status mismatch")
@@ -197,20 +285,20 @@ def repository_replay(root, recorded, window, generator, digests):
         return {**result, "replay_status": "NOT_REPLAYABLE",
                 "reason": "Original material does not establish a complete comparison"}
     coverage = evidence.get("sourceCoverage")
-    require(isinstance(coverage, dict) and all(type(coverage.get(k)) is int for k in ("issues", "prs", "cap"))
-            and min(coverage["issues"], coverage["prs"]) >= 0
-            and coverage["issues"] + coverage["prs"] < coverage["cap"], "Unusable source coverage")
+    require(evidence.get("referenceCoverage") == audit.get("referenceCoverage"), "Reference coverage identity mismatch")
+    coverage_check = validate_coverage(coverage, evidence.get("referenceCoverage"),
+                                       evidence.get("rows"), evidence.get("referenceRows"), window)
     require(stamp(audit.get("collectionStart")) <= stamp(coverage.get("avaStart"))
             <= stamp(evidence.get("readEnd")) <= stamp(audit.get("checkedAt")), "Observation time ordering")
-    status, cells = compare(evidence.get("rows"), evidence.get("referenceRows"), window)
-    require(status == original, "Recomputed status disagrees with recorded result")
+    status, cells, current, policies = compare_recorded(evidence.get("rows"), evidence.get("referenceRows"), window, original, known_policy)
     require(normalized_cells(audit.get("cells")) == cells, "Stored comparison disagrees with retained rows")
     require(recorded.get("counts") == [[c["kind"], c["a"]] for c in cells], "Stored counts disagree with retained rows")
-    return {**result, "replay_status": "RECOMPUTED", "recomputed_status": status, "cells": cells,
+    return {**result, "replay_status": "RECOMPUTED", "recomputed_status": status,
+            "current_rule_status": current, "compatible_policies": policies, "known_generator_policy": known_policy, "coverage_check": coverage_check, "cells": cells,
             "counts": {c["kind"]: c["a"] for c in cells},
             "week_counts_usable": status in SUCCESS or status == "SNAPSHOT_DIFFERENCE",
             "snapshot_counts_usable": status in SUCCESS,
-            "prior": prior_replay(evidence.get("priorEvidence"), window, recorded)}
+            "prior": prior_replay(evidence.get("priorEvidence"), window, recorded, known_policy)}
 
 
 def replay(root, week_end, repositories):
@@ -243,7 +331,7 @@ def replay(root, week_end, repositories):
     return {"mode": "DERIVED_EVIDENCE_REPLAY", "source_retrieval": "NOT_EXECUTED",
             "original_generator": generator, "window": window,
             "replayed_at_utc": iso(datetime.now(UTC)), "input_sha256": digests,
-            "qualification": "Retained row comparison only; hashes do not establish collection completeness or source authenticity",
+            "qualification": "L1 retained row comparison only; compatible policies do not identify the original generator rule; hashes do not establish collection completeness or source authenticity",
             "results": results}
 
 

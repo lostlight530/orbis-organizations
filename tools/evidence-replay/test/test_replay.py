@@ -137,5 +137,50 @@ class ReplayTests(unittest.TestCase):
         self.assertIn("replayed_at_utc", data)
 
 
+    def test_current_rules_qualify_mirrored_and_snapshot_creation_times(self):
+        week = replay.window_for("2026-12-28")
+        old_a = {"kind": "open_pr", "number": 2330, "event_time": "2026-08-16 16:16:45"}
+        old_b = dict(old_a, event_time="2026-08-16T16:16:44Z")
+        a = [{"kind": k, "number": 42, "event_time": "2026-12-21 07:47:11"} for k in ("opened_pr", "open_pr")]
+        b = [dict(r, event_time="2026-12-21T07:47:10Z") for r in a]
+        self.assertEqual(replay.compare(a,b,week)[0], "WINDOW_MISMATCH")
+        self.assertEqual(replay.compare(a,b,week,policy="current")[0], "OPEN_TIME_DIFFERENCE")
+        self.assertEqual(replay.compare([old_a],[old_b],week,policy="current")[0], "SNAPSHOT_TIME_DIFFERENCE")
+        self.assertEqual(replay.compare(a+[old_a],b+[old_b],week,policy="current")[0], "OPEN_TIME_DIFFERENCE")
+        self.assertEqual(replay.compare(a,b[:1],week,policy="current")[0], "WINDOW_MISMATCH")
+        self.assertEqual(replay.compare([old_a],[dict(old_b,event_time="2026-08-16T16:16:43Z")],week,policy="current")[0],"SNAPSHOT_DIFFERENCE")
+
+    def test_recorded_failure_is_not_rewritten_by_current_rules(self):
+        week = replay.window_for("2026-12-28")
+        a = [{"kind": k, "number": 42, "event_time": "2026-12-21 07:47:11"} for k in ("opened_pr", "open_pr")]
+        b = [dict(r, event_time="2026-12-21T07:47:10Z") for r in a]
+        original,cells,current,policies = replay.compare_recorded(a,b,week,"WINDOW_MISMATCH")
+        self.assertEqual(original,"WINDOW_MISMATCH")
+        self.assertEqual(current,"OPEN_TIME_DIFFERENCE")
+        self.assertEqual(policies,["legacy"])
+        self.assertEqual(cells[0]["timeMismatch"],[42])
+        original,cells,current,policies = replay.compare_recorded(a,b,week,"OPEN_TIME_DIFFERENCE")
+        self.assertEqual(policies,["current"])
+        with self.assertRaises(replay.ReplayError):
+            replay.compare_recorded(a,b,week,"MATCH")
+        with self.assertRaises(replay.ReplayError):
+            replay.compare_recorded(a,b,week,"OPEN_TIME_DIFFERENCE",known_policy="legacy")
+        with self.assertRaises(replay.ReplayError):
+            replay.compare_recorded(a,b,week,"WINDOW_MISMATCH",known_policy="current")
+
+    def test_bounded_coverage_is_internal_consistency_not_source_retrieval(self):
+        window = replay.window_for("2026-12-28")
+        cutoff=window["fromUtc"]
+        coverage={"mode":"open_and_updated","cutoff":cutoff,"since":"2026-12-20T15:59:59Z","issues":1,"prs":1,"cap":2000,"rawCount":2,"membership":{"issues":[2],"prs":[1]}}
+        reference_coverage={"pulls":{"uniqueCount":1},"issuesProjection":{"uniqueCount":2},"projectedPrCount":1,"standaloneIssueCount":1}
+        a=[{"kind":"open_pr","number":1,"event_time":"2026-12-21 07:47:11"},{"kind":"open_issue","number":2,"event_time":"2026-12-21 07:47:11"}]
+        self.assertEqual(replay.validate_coverage(coverage,reference_coverage,a,a,window),"INTERNAL_BOUNDED_IDENTITIES_CHECKED")
+        broken=copy.deepcopy(coverage);broken["membership"]["prs"]=[3]
+        with self.assertRaises(replay.ReplayError):
+            replay.validate_coverage(broken,reference_coverage,a,a,window)
+        with self.assertRaises(replay.ReplayError):
+            replay.validate_coverage(coverage,dict(reference_coverage,projectedPrCount=2),a,a,window)
+
+
 if __name__ == "__main__":
     unittest.main()

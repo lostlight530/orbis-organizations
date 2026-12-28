@@ -1,13 +1,11 @@
 import {AVA} from '@antv/ava';
 import {mkdir,readFile,writeFile,appendFile,mkdtemp} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
-import {windowFor,event,reference,compare,comparePrior,render,rootReport} from './report.mjs';
-const cap=1000;
+import {windowFor,event,reference,compare,comparePrior,render,rootReport,repositoriesFor,priorAllowed,boundedSince,sourceSince,collectBoundedActivity,boundedCap} from './report.mjs';
 const pfx='https://api.github.com';
-const targets=[...new Set((process.env.REPOSITORIES?.trim()||'lostlight530/assets-knowwhere,inclusionAI/ling-cookbook').split(',').map(x=>x.trim()))];
-if(targets.length>2||targets.some(s=>!/^[A-Za-z0-9][A-Za-z0-9-]*\/[A-Za-z0-9_][A-Za-z0-9_.-]*$/.test(s)))throw Error('请输入至多两个公开仓库 owner/repo');
 const w=windowFor(process.env.WEEK_END||'');
 const prev=windowFor(w.from);
+const targets=repositoriesFor(w,process.env.REPOSITORIES);
 const editorial=JSON.parse(await readFile(new URL('./editorial.json',import.meta.url),'utf8'));
 const output=process.env.OUTPUT_ROOT||'out';
 if(/[\r\n]/.test(output))throw Error('输出目录不得包含换行');
@@ -47,7 +45,7 @@ async function list(repo,endpoint,trace){
 function guardResult(q){if(!Array.isArray(q.data)||q.truncated||q.rowCount!==q.data.length)throw Error('SQL 结果不完整');return q.data;}
 const results=[],entries=[];
 for(const repo of targets){
- let rows=[],readEnd=null,prior=null,priorEvidence=null,referenceRows=null,sourceCoverage=null,createdAt=null,availableFrom=null,audit={status:'PARTIAL',cells:[]};
+ let rows=[],readEnd=null,prior=null,priorEvidence=null,referenceRows=null,sourceCoverage=null,referenceCoverage=null,createdAt=null,availableFrom=null,audit={status:'PARTIAL',cells:[]};
  const trace=[],start=stamp(),dir=join(run,'evidence',repo.replace('/','--'));
  await mkdir(dir,{recursive:true});
  let ava;
@@ -58,34 +56,60 @@ for(const repo of targets){
   if(Date.parse(createdAt)>=Date.parse(w.toUtc))audit.status='NOT_YET_CREATED';
   else{
    if(Date.parse(createdAt)>Date.parse(w.fromUtc)) availableFrom=createdAt;
+   const mayCompare=Date.parse(createdAt)<=Date.parse(prev.fromUtc)&&priorAllowed(repo,w);
+   const cutoff=boundedSince(w,prev,mayCompare,Boolean(process.env.REPOSITORIES?.trim())),cap=cutoff?boundedCap:1000;
    ava=new AVA({});
    const avaStart=stamp();
-   await ava.source({type:'github',options:{repository:repo,maxRecords:cap,timeoutMs:30000}});
-   const q=guardResult(await ava.query('SELECT (SELECT count(*) FROM issues) AS issues,(SELECT count(*) FROM pull_requests) AS prs'))[0];
+   await ava.source({type:'github',options:{repository:repo,maxRecords:cap,timeoutMs:cutoff?60000:30000,tables:['issues','pull_requests'],...(cutoff?{since:sourceSince(cutoff)}:{} )}});
+   const raw=guardResult(await ava.query('SELECT (SELECT count(*) FROM issues) AS issues,(SELECT count(*) FROM pull_requests) AS prs'))[0];
+   const rawCount=Number(raw?.issues)+Number(raw?.prs);
+   if(!Number.isSafeInteger(rawCount)||rawCount>=cap)throw Error('AVA 源覆盖不确定');
+   const where=cutoff?" WHERE state='open' OR updated_at >= TIMESTAMP '"+cutoff.slice(0,19).replace('T',' ')+"'":"";
+   const q=cutoff?guardResult(await ava.query('SELECT (SELECT count(*) FROM issues'+where+') AS issues,(SELECT count(*) FROM pull_requests'+where+') AS prs'))[0]:raw;
    const count=Number(q?.issues)+Number(q?.prs);
-   if(!Number.isSafeInteger(count)||count>=cap)throw Error('AVA 源覆盖不确定');
-   sourceCoverage={avaStart,issues:Number(q.issues),prs:Number(q.prs),cap};
+   if(!Number.isSafeInteger(count)||count>=cap||count>rawCount)throw Error('AVA 源覆盖不确定');
+   sourceCoverage={avaStart,issues:Number(q.issues),prs:Number(q.prs),cap,...(cutoff?{cutoff,since:sourceSince(cutoff),rawCount,mode:'open_and_updated'}:{})};
+   if(cutoff){
+     sourceCoverage.membership={};
+     for(const [key,table] of [['issues','issues'],['prs','pull_requests']]){
+       const ids=guardResult(await ava.query('SELECT number FROM '+table+where+' ORDER BY number',{maxRows:cap,maxResultBytes:8388608})).map(x=>Number(x.number));
+       if(ids.length!==sourceCoverage[key]||ids.some(x=>!Number.isSafeInteger(x)||x<1)||new Set(ids).size!==ids.length)throw Error('AVA 源编号覆盖不确定');
+       sourceCoverage.membership[key]=ids;
+     }
+   }
    rows=guardResult(await ava.query(sqlFor(w),{maxRows:5000,maxResultBytes:8388608}));
-   const mayCompare=Date.parse(meta.created_at)<=Date.parse(prev.fromUtc);
    const previousRows=mayCompare?guardResult(await ava.query(sqlFor(prev),{maxRows:5000,maxResultBytes:8388608})):[];
    readEnd=stamp();
-   const prs=await list(repo,'pulls',trace);
-   const issues=(await list(repo,'issues',trace)).filter(x=>!x.pull_request);
+   let prs,issues;
+   if(cutoff){
+     const readPage=url=>api(url,trace);
+     const p=await collectBoundedActivity({repo,repoId:meta.id,endpoint:'pulls',cutoff,readPage});
+     const i=await collectBoundedActivity({repo,repoId:meta.id,endpoint:'issues',cutoff,readPage});
+     prs=p.rows;
+     issues=i.rows.filter(x=>!x.pull_request);
+     const projectedPrs=i.rows.filter(x=>x.pull_request);
+     const numbers=rows=>rows.map(x=>x.number).sort((a,b)=>a-b);
+     referenceCoverage={pulls:p.coverage,issuesProjection:i.coverage,projectedPrCount:projectedPrs.length,standaloneIssueCount:issues.length};
+     if(prs.length+issues.length>=cap||JSON.stringify(numbers(prs))!==JSON.stringify(numbers(projectedPrs))||JSON.stringify(numbers(prs))!==JSON.stringify(sourceCoverage.membership.prs)||JSON.stringify(numbers(issues))!==JSON.stringify(sourceCoverage.membership.issues))throw Error('两路活动源编号覆盖不一致');
+   }else{
+     prs=await list(repo,'pulls',trace);
+     issues=(await list(repo,'issues',trace)).filter(x=>!x.pull_request);
+   }
    referenceRows=reference(prs,issues,w);
    audit=compare(rows,referenceRows,w);
    if(prs.length!==sourceCoverage.prs||issues.length!==sourceCoverage.issues)audit={...audit,status:'PARTIAL',reason:'AVA 和直接 REST 的源记录总数不同；可能有读取间隔变化，不推断原因'};
    if(mayCompare){
      const c=comparePrior(previousRows,prs,issues,prev);
      priorEvidence={window:prev,status:c.status,cells:c.cells.filter(x=>Object.hasOwn(event,x.kind)),sql:sqlFor(prev),rows:c.rows,referenceRows:c.referenceRows};
-     if(['MATCH','SNAPSHOT_DIFFERENCE','OPEN_TIME_DIFFERENCE'].includes(audit.status)&&c.status!=='WINDOW_MISMATCH'){
+     if(['MATCH','SNAPSHOT_DIFFERENCE','OPEN_TIME_DIFFERENCE','SNAPSHOT_TIME_DIFFERENCE'].includes(audit.status)&&c.status!=='WINDOW_MISMATCH'){
        prior=Object.fromEntries(priorEvidence.cells.map(x=>[x.kind,x.a]));
      }
    }
   }
  }catch(err){audit={status:'PARTIAL',cells:[],reason:err.message};}
  finally{if(ava)await ava.dispose();}
- Object.assign(audit,{repo,window:w,collectionStart:start,avaReadEnd:readEnd,createdAt,availableFrom,checkedAt:stamp(),trace});
- const evidence={repo,window:w,generator:provenance,createdAt,availableFrom,sourceCoverage,readEnd,sql:sqlFor(w),rows,referenceRows,priorEvidence,qualifications:'公开 PR/Issue 对象字段，不包含完整历史状态转换和组织内部活动'};
+ Object.assign(audit,{repo,window:w,collectionStart:start,avaReadEnd:readEnd,createdAt,availableFrom,checkedAt:stamp(),trace,...(referenceCoverage?{referenceCoverage}:{})});
+ const evidence={repo,window:w,generator:provenance,createdAt,availableFrom,sourceCoverage,...(referenceCoverage?{referenceCoverage}:{}),readEnd,sql:sqlFor(w),rows,referenceRows,priorEvidence,qualifications:'公开 PR/Issue 对象字段，不包含完整历史状态转换和组织内部活动'};
  await writeFile(join(dir,'evidence.json'),JSON.stringify(evidence,(_k,v)=>typeof v==='bigint'?Number(v):v,2)+'\n');
  await writeFile(join(dir,'audit.json'),JSON.stringify(audit,null,2)+'\n');
  const brief=render({repo,window:w,rows,audit,editorial,readEnd,previous:prior,previousAudit:priorEvidence,availableFrom});
@@ -96,5 +120,5 @@ await writeFile(join(run,'status.json'),JSON.stringify({window:w,generator:prove
 await writeFile(join(run,'WEEKLY.md'),rootReport(w,entries));
 if(process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT,'artifact_path='+resolve(run)+'\n');
 console.log(JSON.stringify({run,results},null,2));
-if(results.some(x=>!['MATCH','NOT_YET_CREATED','OPEN_TIME_DIFFERENCE'].includes(x.status)))process.exitCode=1;
+if(results.some(x=>!['MATCH','NOT_YET_CREATED','OPEN_TIME_DIFFERENCE','SNAPSHOT_TIME_DIFFERENCE'].includes(x.status)))process.exitCode=1;
 
