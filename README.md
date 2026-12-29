@@ -79,6 +79,7 @@ The same read-only workflow can report on one or two public GitHub repositories.
 - [A-009 — Metadata recency is not lifecycle activity | 元数据更新时间不等于生命周期活动](research/track-a/observations/A-009.md)
 - [A-010 — Queue growth and lifecycle transitions | 队列增长与生命周期变化](research/track-a/observations/A-010.md)
 - [A-012 — First AgentScope fixed-source comparison | AgentScope 首次固定源码截面比较](research/track-a/observations/A-012.md)
+- [A-013 — Rename-aware AgentScope fixed-source follow-up | AgentScope 重命名感知固定源码追加截面](research/track-a/observations/A-013.md)
 - [First archived weekly run | 首次周报运行与归档](research/track-a/weekly-reports/2026-11-30/README.md)
 - [W51 bounded public comparison | W51 公开记录对账](research/track-a/weekly-reports/2026-12-14/README.md)
 - [W52 native weekly delivery | W52 原生周报交付](research/track-a/weekly-reports/2026-12-21/README.md)
