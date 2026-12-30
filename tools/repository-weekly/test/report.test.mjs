@@ -1,4 +1,5 @@
 import {test} from 'node:test';
+import * as report from '../src/report.mjs';
 import assert from 'node:assert/strict';
 import {windowFor,compare,comparePrior,reference,render,repositoriesFor,priorAllowed,boundedSince,sourceSince,collectBoundedActivity} from '../src/report.mjs';
 const now=Date.parse('2026-12-10T02:00:00Z'),w=windowFor('',now);
@@ -275,4 +276,40 @@ test('open queue with identical IDs and only old PR creation times differing by 
  assert.equal(compare([a[0]],[row('open_pr',2330,'2026-08-16T16:16:43Z')],week).status,'SNAPSHOT_DIFFERENCE');
  assert.equal(compare([a[0]],[row('open_pr',2331,b[0].event_time)],week).status,'SNAPSHOT_DIFFERENCE');
  assert.equal(compare([row('open_pr',42,'2026-12-21T07:47:11Z')],[row('open_pr',42,'2026-12-21T07:47:10Z')],week).status,'SNAPSHOT_DIFFERENCE');
+});
+
+
+// Scale only the real AbortSignal deadline for a deterministic local transport test.
+// The simulated body honors the signal, like fetch response consumption does.
+test('heavy Pulls response body has a bounded longer deadline; no incomplete body is accepted',async(t)=>{
+ const originalTimeout=AbortSignal.timeout.bind(AbortSignal),deadlines=[];
+ t.mock.method(AbortSignal,'timeout',ms=>{deadlines.push(ms);return originalTimeout(ms/1000);});
+ const headers=new Headers({'etag':'fixture'});
+ const body=(wait,data,signal)=>new Promise((resolve,reject)=>{
+  const timer=setTimeout(()=>{signal.removeEventListener('abort',abort);resolve(data);},wait);
+  function abort(){clearTimeout(timer);reject(signal.reason);}
+  if(signal.aborted)abort();else signal.addEventListener('abort',abort,{once:true});
+ });
+ const fetcher=wait=>async(_url,{signal})=>({ok:true,status:200,headers,json:()=>body(wait,[{number:1}],signal)});
+ const trace=[];
+ const url='https://api.github.com/repos/x/y/pulls?per_page=100&state=all&sort=updated&direction=desc';
+ const [rows]=await report.readRestPage(url,trace,fetcher(35));
+ assert.deepEqual(rows,[{number:1}]);
+ assert.deepEqual(deadlines,[60000]);
+ assert.equal(trace[0].timeoutMs,60000);assert.equal(trace[0].records,1);
+ const stopped=[];
+ await assert.rejects(report.readRestPage(url,stopped,fetcher(90)),{name:'TimeoutError'});
+ assert.equal(stopped[0].http,200);assert.equal(stopped[0].timeoutMs,60000);
+ assert.equal(stopped[0].records,undefined);assert.equal(stopped[0].failureStage,'body');
+ assert.ok(stopped[0].endedAt);
+ const other=[];
+ await assert.rejects(report.readRestPage('https://api.github.com/repos/x/y/issues?state=all',other,fetcher(35)),{name:'TimeoutError'});
+ assert.equal(other[0].timeoutMs,18000);assert.equal(other[0].records,undefined);
+ const pagination=[];
+ await report.readRestPage('https://api.github.com/repositories/1/pulls?page=2',pagination,fetcher(35));
+ assert.equal(pagination[0].timeoutMs,60000);
+ const denied=[];
+ await assert.rejects(report.readRestPage(url,denied,async()=>({ok:false,status:403,headers})),/GitHub HTTP 403/);
+ assert.equal(denied[0].http,403);assert.equal(denied[0].records,undefined);
+ assert.deepEqual(deadlines,[60000,60000,18000,60000,60000]);
 });

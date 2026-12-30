@@ -1,7 +1,7 @@
 import {AVA} from '@antv/ava';
 import {mkdir,readFile,writeFile,appendFile,mkdtemp} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
-import {windowFor,event,reference,compare,comparePrior,render,rootReport,repositoriesFor,priorAllowed,boundedSince,sourceSince,collectBoundedActivity,boundedCap} from './report.mjs';
+import {windowFor,event,reference,compare,comparePrior,render,rootReport,repositoriesFor,priorAllowed,boundedSince,sourceSince,collectBoundedActivity,boundedCap,readRestPage} from './report.mjs';
 const pfx='https://api.github.com';
 const w=windowFor(process.env.WEEK_END||'');
 const prev=windowFor(w.from);
@@ -12,21 +12,10 @@ if(/[\r\n]/.test(output))throw Error('输出目录不得包含换行');
 await mkdir(output,{recursive:true});
 const run=await mkdtemp(join(output,'weekly-'));
 const provenance={node:process.version,ava:JSON.parse(await readFile(new URL('../node_modules/@antv/ava/package.json',import.meta.url),'utf8')).version,generatorSha:process.env.GITHUB_SHA??null,runId:process.env.GITHUB_RUN_ID??null,runAttempt:process.env.GITHUB_RUN_ATTEMPT??null};
-const headers={accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
 const stamp=()=>new Date().toISOString();
 const sqlTemplate=await readFile(new URL('./weekly.sql',import.meta.url),'utf8');
 function sqlFor(w){const utc=s=>s.slice(0,19).replace('T',' ');return sqlTemplate.replaceAll(/\{\{([a-z_]+)\}\}/g,(_m,c)=>c+" >= TIMESTAMP '"+utc(w.fromUtc)+"' AND "+c+" < TIMESTAMP '"+utc(w.toUtc)+"'");}
-async function api(url,trace){
- const meta={url,startedAt:stamp()};trace.push(meta);
- try{
-  const r=await fetch(url,{headers,redirect:'error',signal:AbortSignal.timeout(18000)});
-  meta.http=r.status;meta.etag=r.headers.get('etag');
-  if(!r.ok)throw Error('GitHub HTTP '+r.status);
-  const json=await r.json();
-  meta.records=Array.isArray(json)?json.length:1;
-  return [json,r.headers.get('link')||''];
- } finally {meta.endedAt=stamp();}
-}
+const api=readRestPage;
 async function list(repo,endpoint,trace){
  const rows=[];let url=pfx+'/repos/'+repo+'/'+endpoint+'?state=all&per_page=100', pages=0;
  const seen=new Set();
