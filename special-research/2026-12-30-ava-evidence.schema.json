@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AVA December selected evidence record",
+  "description": "A single record from the public research summary; not a complete raw execution record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "event_date",
+    "subject",
+    "evidence_kind",
+    "scenario",
+    "sdk_scope",
+    "status",
+    "source_url",
+    "report",
+    "report_section",
+    "metrics",
+    "qualification"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "subject": {
+      "enum": [
+        "antvis/AVA",
+        "lostlight530/orbis-organizations"
+      ]
+    },
+    "evidence_kind": {
+      "enum": [
+        "upstream_report",
+        "author_experiment",
+        "author_observation",
+        "controlled_experiment",
+        "native_run_receipt",
+        "native_artifact_receipt"
+      ]
+    },
+    "scenario": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sdk_scope": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "REPORTED",
+        "PARTIAL",
+        "MATCH",
+        "RECORDED"
+      ]
+    },
+    "source_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "report": {
+      "const": "2026-12-30-ava-failure-provenance.md"
+    },
+    "report_section": {
+      "enum": [
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    "metrics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "value",
+          "unit"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "value": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unit": {
+            "enum": [
+              "count",
+              "ms",
+              "byte",
+              "exit_code"
+            ]
+          }
+        }
+      }
+    },
+    "qualification": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

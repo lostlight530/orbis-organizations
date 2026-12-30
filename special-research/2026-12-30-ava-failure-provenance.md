@@ -376,4 +376,75 @@ Pulls实际取得68个原始对象，用时0.338秒，记录60秒预算
 
 本专题的核心结论是：数据源、查询和呈现各阶段的成功，应与完整性验收、失败历史及来源身份分别记录；插件集成可以复用 AVA 的分析能力，宿主仍需依据实际研究目标完成端到端核对
 
+## 9. 双受众研究成果表达与离线实践
+
+本节是我在实际研究过程中对成果表达和复用方式的理解；GitHub 只承担文件分发与版本记录，文件被获取后仍应能够在本地独立阅读、解析及分析
+
+### 9.1 为什么采用两类受众表达
+
+人类阅读研究材料，需要首先理解问题背景、研究动机、分析过程、结论、证据与局限；机器读取同一份材料，则需要明确的对象身份、字段类型、数据状态、来源关系和可验证的输入
+
+这里的机器受众包括具有语言理解能力的 AI Agent、执行确定性检查的 Bot，以及提取公开文件与元数据的程序；三者不必使用同一读取方式，亦不需要为每一种程序另写一套研究事实
+
+我认为可以保留自然的研究叙事，同时将其中适合计算、检索和独立对账的证据表达为结构化数据；人类阅读正文，机器也可以读取正文的上下文，而人类同样可以使用工具消费结构化数据
+
+这不是要求所有研究产物同时提供多种格式，选择应由内容及使用目标决定；不同表达形式必须保持同一事实来源，结构化投影不应把作者观点变成实验结果，也不应将不可验证、未完成和数值为零混为一谈
+
+### 9.2 本专题的文件选择
+
+| 文件 | 面向的读取方式 | 范围 |
+| --- | --- | --- |
+| 本报告（Markdown） | 人类与 AI 阅读、研究背景和整体判断 | 研究叙事、事实来源、实验及个人观点 |
+| [证据记录（JSONL）](2026-12-30-ava-evidence.jsonl) | Agent、Bot 及数据处理程序 | 8 条有界公开证据摘要，分别保存实际来源、状态及限制 |
+| [指标表（CSV）](2026-12-30-ava-metrics.csv) | 表格工具、SQL、Python 与可视化程序 | 从上述记录提取的 31 条数值指标，可凭 record_id 回到证据条目 |
+| [记录结构（JSON Schema）](2026-12-30-ava-evidence.schema.json) | 结构检查与数据交换 | 约束每条 JSONL 记录的字段和数据类型 |
+
+Markdown 采用 [GitHub Flavored Markdown](https://github.github.com/gfm/) 的标题、表格与链接；[JSON Lines](https://jsonlines.org/) 采用 UTF-8、每行一个 JSON 对象；CSV 保留字段头及明确的数值单位，参考 [W3C CSV on the Web](https://www.w3.org/TR/tabular-data-model/) 的表格表达；记录结构采用 [JSON Schema Draft 2020-12](https://json-schema.org/draft/2020-12)
+
+JSONL 的 event_date 仅表达事件对应的日历日期，精度为日，本文观察日期采用北京时间；不补造具体时分秒；source_url 若为 null，表示该条目没有单独的公开原始回执链接，其正文第 report_section 节为公开摘要，不是原始文件
+
+CSV 是量化投影而非完整证据正文，空 sdk_scope 单元格对应 JSONL 的 null，不等同于 0；每个 metric 的 unit 分别为 count、ms、byte 或 exit_code，不能对不同指标或不同试验状态直接求和
+
+例如，本专题的 Windows 两轮实网候选计数与 GitHub 原生运行已验收计数分别保留状态，不因数值相近而合并为同一个事件；上游 PR 作者报告的测试量也不计入本研究实际执行量
+
+### 9.3 获取文件之后的实际复用
+
+下载或 clone 这组文件后，可直接使用 Python 标准库读取 JSONL 和 CSV，无需调用模型或者配置远端服务；已经安装相应版本 AVA 的环境，还可将同一份指标作为本地数据源执行确定性查询
+
+例如，通过 AVA SDK 加载指标 CSV，查阅公开原生运行的三个同量纲字段：
+
+```javascript
+import { AVA } from '@antv/ava'
+
+const ava = new AVA({})
+try {
+  await ava.source({
+    type: 'csv-file',
+    options: { path: './special-research/2026-12-30-ava-metrics.csv' }
+  })
+  const result = await ava.query(`
+    SELECT metric, value
+    FROM data
+    WHERE record_id = 'ORBIS-W52-NATIVE-52694872152'
+      AND metric IN ('opened_pr', 'merged_pr', 'matched_events')
+    ORDER BY metric
+  `)
+  console.log(result.data)
+} finally {
+  await ava.dispose()
+}
+```
+
+此示例从仓库根目录运行，需要已安装 AVA 4.0.7 及其运行依赖；不要求模型凭证
+
+12 月 30 日，我在 Node 24.24.0 / Linux x64 的隔离工作目录内实际安装固定锁文件版本 AVA 4.0.7，分别以 csv-file 加载 CSV、以 json-file 的 newline_delimited 选项加载 JSONL，再将嵌套 metrics 展开为记录
+
+两路均得到 31 条指标，分别对照 record_id、status、metric、value、unit 五项字段，共 155 项字段完全一致，独立 Python 对照亦将 CSV 的 310 个字段与 JSONL 投影逐一核验；8 条 JSONL 记录通过结构校验
+
+原生 Run 52694872152 中实际得到 opened_pr = 23、merged_pr = 22、matched_events = 45，23 + 22 = 45；该运算在两种输入方式下结果相同，另核对原生测试数为 35
+
+安装阶段进行了依赖获取，实际读取及查询阶段拦截 JavaScript HTTP 入口，记录网络请求尝试为 0；未调用模型，未将数据提交到外部分析服务
+
+本次是对已载于专题正文的少量证据摘要进行真实格式转换、解析与复算，不是重新运行原始实网实验，也不代表大规模文件性能比较
+
 **归属：** 本专项属于问题驱动的 Track A2，不是常规周报或月报，不改变 Ling Cookbook 与 AgentScope 的历史样本分母，也不替代 Track B 对真实 Agent 运行的独立研究
