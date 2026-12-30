@@ -99,3 +99,16 @@ A fresh bounded read around 2026-12-28T16:13–16:14Z (December 29 Asia/Shanghai
 Correction history: the prior index [fixed at #62](https://github.com/lostlight530/orbis-organizations/blob/91a4b246d895444275caef469ef8b6cf3eae9d20/research/track-b/README.md), Blob `4708d841b0efc5315a8282cf6b0758b0b681d85c`, incorrectly labelled both #56 timestamps as December 28 Asia/Shanghai. The original UTC fields remain unchanged; creation 2026-12-27T15:58:25Z converts to December 27 23:58:25, and merge 2026-12-28T12:07:06Z to December 28 20:07:06. The earlier 61-row cutoff is not overwritten by this new 62-row read.
 
 中文：依据公开字段纠正日期归属而非重写原始UTC记录；当前仍为17个登记主运行记录标识，新增交付回执不会自动产生 Agent 运行记录；今日仅部分观测，不补造新个案，不将日期划分、公开对象状态与独立科研验收混为一谈
+
+### Dated delivery reconciliation · 2026-12-30 Asia/Shanghai | 日期化交付及实际运行续查
+
+A later direct public Pulls and Issues read at 08:27:52Z–08:27:59Z on December 30 returned 69 matching PR identities, both explicit second pages empty, all merged; no standalone Issue or open PR observed. The observed main is [25e6e9f](https://github.com/lostlight530/orbis-organizations/commit/25e6e9f48ab00a6dc2da7857b7ba6c32a9c34e4c), Tree `3e108c1f1709c63de6f7096473ce80362ca9576a`. See the separate [A-011 fixed-object continuation](../track-a/observations/A-011.md) for Git delivery identities; this index does not equate them with executed Agent tasks.
+
+| Shanghai logical date | Primary episode newly registered in this continuation | PR created | PR merged |
+| --- | --- | --- | --- |
+| 2026-12-29 | No additional primary episode registered | #63, #64 | #63, #64 |
+| 2026-12-30 (partial read) | [B-018](runtime-episodes/B-018.md), [B-019](runtime-episodes/B-019.md) | #65–#69 | #65–#69 |
+
+Two scoped actual maintenance attempts are registered, associated with #68 and #69; there are now 19 primary local episode identifiers. The separate manual native run [52694872152](https://github.com/lostlight530/orbis-organizations/actions/runs/52694872152) and failed post-merge cloud retrieval are retained as distinct execution outcomes, not additional primary Agent records. Publication and user merge are not independent scientific acceptance. Earlier 62-identity cutoff and no-PR-at-that-time statement remain valid at their original cutoff.
+
+中文：第63–69项公开交付的创建和合并时间按北京时间分别转换；19个记录标识不等于全史实际运行次数；今日仍为部分时点，新增两项确有行动与验证的记录，不将外仓贡献、周报样本或公开账户自动归入B轨，不触发额外调度
