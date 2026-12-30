@@ -62,6 +62,9 @@ The same read-only workflow can report on one or two public GitHub repositories.
 同一套只读工作流可复用于一至两个公开 GitHub 仓库，AI 辅助实现与核对，周报运行不调用模型
 
 ## Research records | 研究记录
+
+- [Special research | 特殊研究](special-research/README.md) — Question-led studies outside periodic reporting / 固定周期之外按研究问题开展的独立专题
+
 ### Track A | 软件生态演化
 
 **A1 — Self-repository Observation | 自身仓库观测**
