@@ -1,6 +1,6 @@
 # AntV AVA 2026-12 月度观察与 SDK 边界实证专报
 
-**研究对象：** [antvis/AVA](https://github.com/antvis/AVA)　|　**科研路线：** Track A2（软件生态演化）　|　**类型：** 特殊研究
+**研究对象：** [antvis/AVA](https://github.com/antvis/AVA)（外部开源项目）　|　**科研路线：** Track A2（软件生态演化）　|　**类型：** 特殊研究
 
 **观察区间：** 2026年12月1日至12月30日（北京时间）；生态观察集实际截止12月30日12:20，后续实验与运行回执分别注明实际发生时间，不表示12月自然月已经结算
 
@@ -23,9 +23,9 @@
 
 长期科研软件工程中的问题往往不是能否生成一个看似合理的数字或图表，而是当数据缺失、选择粒度变化、来源版本不同或者执行被中断时，系统能否给出正确的边界，并允许后来者逐项核对
 
-维护者近半年接触企业级数据计算与开发治理产品，参与不同阶段的产品测试和体验反馈，包括云原生大数据计算 [MaxCompute](https://help.aliyun.com/zh/maxcompute/user-guide/what-is-maxcompute)、数据开发治理平台 [DataWorks](https://help.aliyun.com/zh/dataworks/user-guide/functions-and-features) 与 [Data Agent](https://www.aliyun.com/product/dataworks/dataagent)
+本报告作者近半年接触企业级数据计算与开发治理产品，参与不同阶段的产品测试和体验反馈，包括云原生大数据计算 [MaxCompute](https://help.aliyun.com/zh/maxcompute/user-guide/what-is-maxcompute)、数据开发治理平台 [DataWorks](https://help.aliyun.com/zh/dataworks/user-guide/functions-and-features) 与 [Data Agent](https://www.aliyun.com/product/dataworks/dataagent)
 
-这些产品体验和自身长期运行的科研软件共同构成了选择数据可靠性研究方向的背景
+这些产品体验和 Orbis 项目方长期开展的科研软件工程实践共同构成了选择数据可靠性研究方向的背景
 
 ### 1.1 初次接触 AVA 时的印象
 
@@ -73,7 +73,7 @@
 
 本专题的主体仅为 antvis/AVA，观察窗口为 12 月 1 日至 12 月 30 日；原始 AVA 观察资料包含 198 项 PR 和 38 项 Issue，部分早于 12 月的记录作为历史参照
 
-以下分主题追溯 AVA 自身公开源码、PR 与 Issue，不以该观察集推算全仓贡献量、合并率或采用效果
+以下分主题追溯 AVA 项目的公开源码、PR 与 Issue，不以该观察集推算全仓贡献量、合并率或采用效果
 
 ### 2.2 框架、数据上下文与确定性分析
 
@@ -144,7 +144,7 @@ SQL运行成功、报告结构存在、依据满足合同是不同判断
 
 ### 2.7 我们理解的 AVA 架构与产品方向
 
-结合一个月的观察和实际使用，我们认为更值得优先考虑的是 AVA 自身已有能力的可靠、安全、易用和可复用，而不是过度框架化或将所有使用方式统一到某一种 Agent 实现
+结合一个月的观察和实际使用，我们认为更值得优先考虑的是 AVA 项目已有能力的可靠、安全、易用和可复用，而不是过度框架化或将所有使用方式统一到某一种 Agent 实现
 
 下面是我们理解的四个能力区域与应关注的问题，并非 AVA 官方架构图或新的开发框架
 
@@ -283,7 +283,7 @@ Orbis 的[固定 runner](https://github.com/lostlight530/orbis-organizations/blo
 
 ## 5. Windows 实网观察、实际修正与原生验证
 
-选取 Orbis 自仓 W52（北京时间2026-12-21 00:00至12-28 00:00，右端不含）作为宿主集成定点诊断，12月30日才实际采集，采用 AVA 4.0.9
+选取 Orbis 仓库的 W52（北京时间2026-12-21 00:00至12-28 00:00，右端不含）作为宿主集成定点诊断，12月30日才实际采集，采用 AVA 4.0.9
 
 不替代原有双仓周报，不修改正式A2样本
 
@@ -307,7 +307,7 @@ Orbis 的[固定 runner](https://github.com/lostlight530/orbis-organizations/blo
 
 这是受控传输复现，而非实网网络吞吐测试
 
-维护者随后合并至 [f9c083a](https://github.com/lostlight530/orbis-organizations/commit/f9c083aa30e1f90e9f24951923aea189f3750a0f)，手动触发 [原生Run 52694872152](https://github.com/lostlight530/orbis-organizations/actions/runs/52694872152)，明确W52窗口及Orbis自身对象
+Orbis 仓库维护者随后合并至 [f9c083a](https://github.com/lostlight530/orbis-organizations/commit/f9c083aa30e1f90e9f24951923aea189f3750a0f)，手动触发 [原生Run 52694872152](https://github.com/lostlight530/orbis-organizations/actions/runs/52694872152)，明确 W52 窗口及 Orbis 仓库这一诊断对象
 
 实际35项测试与10个可见步骤成功，本期、上期均MATCH
 
@@ -319,7 +319,7 @@ Pulls实际取得68个原始对象，用时0.338秒，记录60秒预算
 
 实际 [Artifact 18217865684](https://github.com/lostlight530/orbis-organizations/actions/runs/52694872152/artifacts/18217865684) 有4文件、6766字节，原始ZIP SHA-256 与GitHub上传回执一致：65005d66a465b13c52f5ce058285e3f57188d7102dc349f71dadf77fb5a7a22a，原始字节另行保管，原链接受平台保留期限制
 
-合并后的独立云端复测在初始元数据阶段出现 fetch failed，后续匿名配额探针为 0；上述原生成功 Run 由维护者触发
+合并后的独立云端复测在初始元数据阶段出现 fetch failed，后续匿名配额探针为 0；上述原生成功 Run 由 Orbis 仓库维护者触发
 
 原生结果证明修改后的真实流水线在该次网络条件完成核对，不证明用户原Windows慢链路已经恢复，仍需以后按需实网复验
 
@@ -366,7 +366,7 @@ Pulls实际取得68个原始对象，用时0.338秒，记录60秒预算
 
 公开原生Run回执展示本次定点输入及实际生成产物；重新读取只形成新观察，不重建过去实时状态
 
-四版本原始隔离复现、Windows原始回执、三包655项哈希清单及937项指定字段比较由维护者分别保管，未在公开仓库披露受限原件
+四版本原始隔离复现、Windows原始回执、三包655项哈希清单及937项指定字段比较由本研究方分别保管，未在公开仓库披露受限原件
 
 因此公众可以核对固定源码、上游测试、PR与原生回执，但不能把资料对账写成完整公开独立复现
 
