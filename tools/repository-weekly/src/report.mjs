@@ -230,3 +230,24 @@ export async function collectBoundedActivity({repo,repoId,endpoint,cutoff,readPa
  if(open.rows.some(item=>safeTime(item.updated_at)>=threshold&&!recentIds.has(item.number))||recent.rows.some(item=>item.state==='open'&&!openIds.has(item.number)))throw Error('开放和更新列表覆盖不一致');
  return {rows:[...records.values()],coverage:{cutoff,openPages:open.pages,updatedPages:recent.pages,updatedStop:recent.stop,updatedOrderDrift:recent.orderDrift,openCount:open.rows.length,updatedCount:recent.rows.length,uniqueCount:records.size}};
 }
+
+// Pull objects include substantially heavier nested repository data than Issues.
+// Keep the existing page size and coverage ceilings; extend only their read deadline.
+export async function readRestPage(url,trace,fetcher=fetch){
+ const headers={accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+ const stamp=()=>new Date().toISOString();
+ const timeoutMs=/\/pulls\/?$/i.test(new URL(url).pathname)?60000:18000;
+ const meta={url,startedAt:stamp(),timeoutMs};trace.push(meta);
+ let stage='headers';
+ try{
+  const r=await fetcher(url,{headers,redirect:'error',signal:AbortSignal.timeout(timeoutMs)});
+  meta.http=r.status;meta.etag=r.headers.get('etag');
+  stage='http';
+  if(!r.ok)throw Error('GitHub HTTP '+r.status);
+  stage='body';
+  const json=await r.json();
+  meta.records=Array.isArray(json)?json.length:1;
+  return [json,r.headers.get('link')||''];
+ }catch(err){meta.failureStage=stage;throw err;}
+ finally{meta.endedAt=stamp();}
+}
