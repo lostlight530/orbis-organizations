@@ -44,6 +44,13 @@ python -m unittest discover -s tools/evidence-replay/test -p 'test_*.py'
 
 离线入口仅从已保管原始响应核对身份及分页，重新归类八项结果，并按现行 L1 对账判定；输出保留两路派生行、原始响应摘要、数据覆盖范围及适用性，不访问网络，不依赖 AVA。HTTP 响应是采集时状态，不能据此还原历史周末的开放队列
 
+### L2 package and command disposition / 证据包与命令状态
+
+- `protocol.json` declares the requested repository, closed window, acquisition clock and ordered routes; `capture-manifest.json` records each role/page and body filename, bytes, SHA-256, response status and observed clocks. Replay rejects mismatched references, identity, chronology or incomplete pagination rather than accepting a good hash alone / 哈希一致仍需核对身份、时钟、路由及分页终点
+- `capture_github.py` returns 0 for `CAPTURE_COMPLETE`; handled input or acquisition failures emit `PARTIAL` and return 2. Failed HTTP responses within byte bounds are retained; a size-bound failure can stop before writing that response body or manifest row / 超限时可能在写入该响应文件与行之前终止，不能承诺每个失败都保管了正文
+- `raw_replay.py` returns 2 with `BLOCKED` if the package cannot be validated, 0 for a usable success disposition in `replay.SUCCESS`, otherwise 1. `week_counts_usable` and `snapshot_counts_usable` are separate flags; a snapshot-only difference can leave weekly counts usable without making the entire result a success / 周内事件与当前快照分别判定，退出状态不替代实际字段
+- Existing [raw replay regressions](test/test_raw_replay.py) check tampering, wrong repository identity, failed responses, missing routes, pagination and network prohibition; these are controlled fixtures, not a live GitHub acquisition or independent scientific acceptance / 既有测试为受控夹具，并非实时采集
+
 **真实演示（2026-12-28 北京时间 19:40）**：对 Orbis 自仓以 W52 已结束窗口做独立实采，四次 HTTP 200，实际保管 1,927,508 字节，61 个 PR 对象且无独立 Issue，两路对象身份和八项事件/队列计数一致（23 新开 PR、22 合并 PR、0 未合并关闭、采集时 2 开放 PR），离线禁止网络后重复运行结果一致。此为本地实证，不是正式周报定时回执，不改变 W53 样本；原始响应不纳入公开版本；只保留下列本次实测字节身份，后续重新采集不能替代这次的观测
 
 | 响应角色 | 字节数 | SHA-256 |
