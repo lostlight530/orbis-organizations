@@ -24,6 +24,6 @@ Both A1 and A2 study observable software repository state and delivery, rather t
 
 At the partial December 30 16:35–16:37 Shanghai acquisition, [A-011](observations/A-011.md) read 70 matching merged PR identities for Orbis, and [A-014](observations/A-014.md) reconciled AgentScope's unchanged fixed source and Assets' net fixed-tree comparison. Those records own their exact evidence; this index is navigation, not another observation or an annual/weekly closure.
 
-中文：A1研究自身仓库，A2研究其他公开仓库；同一维护方的独立仓库不归入A1；静态源码、开放存量、区间活动、最新字段与发布版本分别判断，旧样本不回填、新样本不拼接，特殊专题不改变周期系列。B轨仍以实际发生的Orbis Agent任务及可验证效果为对象，不以跨轨引用代替关系证据
+中文：A1研究自身仓库，A2研究其他公开仓库；同一维护方的独立仓库不归入A1；静态源码、开放存量、区间活动、最新字段与发布版本分别判断，旧样本不回填、新样本不拼接，特殊专题不改变周期系列；B轨仍以实际发生的Orbis Agent任务及可验证效果为对象，不以跨轨引用代替关系证据
 
 [Repository index](../../README.md) · [Track B](../track-b/README.md)

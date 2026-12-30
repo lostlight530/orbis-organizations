@@ -21,7 +21,7 @@ python tools/evidence-replay/src/replay.py INPUT_DIRECTORY --week-end YYYY-MM-DD
 python -m unittest discover -s tools/evidence-replay/test -p 'test_replay.py'
 ```
 
-双仓证据包重复传入 `--repository`，限定与证据包一致的身份及北京时间周窗。输入为已有解包的 `status.json`、`evidence/<repo>/evidence.json` 和 `audit.json`，输出独立 JSON 至标准输出，不改输入
+双仓证据包重复传入 `--repository`，限定与证据包一致的身份及北京时间周窗；输入为已有解包的 `status.json`、`evidence/<repo>/evidence.json` 和 `audit.json`，输出独立 JSON 至标准输出，不改输入
 
 - 复核仓库身份、原观测窗口、生成器、保管文件摘要、两路派生数据编号及八类结果
 - 对有界来源的记录核对内部成员身份、截点、数量与适用的参考覆盖字段，不把这种一致性解释为重新取得原始响应
@@ -40,9 +40,9 @@ python tools/evidence-replay/src/raw_replay.py NEW_LOCAL_DIRECTORY --repository 
 python -m unittest discover -s tools/evidence-replay/test -p 'test_*.py'
 ```
 
-采集现行公开 GitHub 仓库元数据、Issues 投影、独立 Pulls 与 Issues 列表，保留原始响应字节、状态、时间、分页及 SHA-256。单次仅一个仓库，每条路线有页数、记录数及容量上限（最多 20 页、2,000 个对象、单响应 16 MiB、整体 64 MiB），不处理未结束周窗或私有数据。失败回执保留在本地，不把未完整采集解释为空列表
+采集现行公开 GitHub 仓库元数据、Issues 投影、独立 Pulls 与 Issues 列表，保留原始响应字节、状态、时间、分页及 SHA-256；单次仅一个仓库，三个活动列表均请求 state=all，并非周报工具的 open-and-updated 有界筛选；每条路线最多 20 页、2,000 个对象，单响应最多 16 MiB、整体最多 64 MiB，满页无下一页时需额外空页核验（计入 20 页），不处理未结束周窗或私有数据；失败回执保留在本地，不把未完整采集解释为空列表
 
-离线入口仅从已保管原始响应核对身份及分页，重新归类八项结果，并按现行 L1 对账判定；输出保留两路派生行、原始响应摘要、数据覆盖范围及适用性，不访问网络，不依赖 AVA。HTTP 响应是采集时状态，不能据此还原历史周末的开放队列
+离线入口仅从已保管原始响应核对身份及分页，重新归类八项结果，并按现行 L1 对账判定；输出保留两路派生行、原始响应摘要、数据覆盖范围及适用性，不访问网络，不依赖 AVA；HTTP 响应是采集时状态，不能据此还原历史周末的开放队列
 
 ### L2 package and command disposition / 证据包与命令状态
 
