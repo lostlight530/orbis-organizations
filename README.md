@@ -115,6 +115,8 @@ The snapshots compare repository states at fixed revisions. The archived weekly 
 - [B-015 — Mutually exclusive PR lifecycle classes in reconciliation | 对账中的互斥 PR 生命周期分类](research/track-b/runtime-episodes/B-015.md)
 - [B-016 — Scope-preserving documentation delivery | 范围约束与文档交付自验](research/track-b/runtime-episodes/B-016.md)
 - [B-017 — Candidate verification and durable delivery | 候选核验与持久化交付](research/track-b/runtime-episodes/B-017.md)
+- [B-018 — Bounded response recovery and separate native readback | 有界响应恢复与原生回读](research/track-b/runtime-episodes/B-018.md)
+- [B-019 — Structured evidence projection and persisted handoff | 结构化证据投影与持久交付](research/track-b/runtime-episodes/B-019.md)
 - [C-001 — First public-surface registration | 第一次公开面登记](research/track-b/cases/C-001.md)
 - [C-002 — Second registration and fixed-source recheck | 第二次登记与固定证据复核](research/track-b/cases/C-002.md)
 - [C-003 — Separate reviewer and fixed-evidence reconciliation | 第二执行者对固定证据的复核](research/track-b/cases/C-003.md)
