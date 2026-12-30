@@ -127,3 +127,9 @@ A later direct public Pulls and Issues read at 08:27:52Z–08:27:59Z on December
 Two scoped actual maintenance attempts are registered, associated with #68 and #69; there are now 19 primary local episode identifiers. The separate manual native run [52694872152](https://github.com/lostlight530/orbis-organizations/actions/runs/52694872152) and failed post-merge cloud retrieval are retained as distinct execution outcomes, not additional primary Agent records. Publication and user merge are not independent scientific acceptance. Earlier 62-identity cutoff and no-PR-at-that-time statement remain valid at their original cutoff.
 
 中文：第63–69项公开交付的创建和合并时间按北京时间分别转换；19个记录标识不等于全史实际运行次数；今日仍为部分时点，新增两项确有行动与验证的记录，不将外仓贡献、周报样本或公开账户自动归入B轨，不触发额外调度
+
+### Dated delivery readback · 2026-12-31 Asia/Shanghai | 公开交付续查
+
+At 2026-12-30T16:28:01.460Z–2026-12-30T16:28:02.434Z UTC, the bounded GitHub connector read produced 72 matching merged PR identities, detailed in the separate [A-011 fixed-object continuation](../track-a/observations/A-011.md). #71 and #72 were created and merged December 30 Shanghai. #71 publishes the already identified B-020 account of its earlier task; #72 is a documentation delivery. Neither the delivery count nor the new B record's publication date establishes a distinct additional runtime attempt. Twenty primary local episode identifiers remain; no new episode or independent acceptance is asserted by this readback. No new scheduled/manual native run was executed by this observation.
+
+中文：公开对象72项与20个主运行记录标识分别计量；本次仅追加日期化回读，不新增运行个案或回填过去状态
