@@ -67,6 +67,8 @@ The same read-only workflow can report on one or two public GitHub repositories.
 
 ### Track A | 软件生态演化
 
+[Observation routes, sample and evidence navigation | 观测路线、样本与证据导航](research/track-a/README.md)
+
 **A1 — Self-repository Observation | 自身仓库观测**
 
 - [A-001 — First repository snapshot | 首份仓库截面](research/track-a/observations/A-001.md) · [A-002 — First follow-up | 首次增量核对](research/track-a/observations/A-002.md)
@@ -83,6 +85,7 @@ The same read-only workflow can report on one or two public GitHub repositories.
 - [A-010 — Queue growth and lifecycle transitions | 队列增长与生命周期变化](research/track-a/observations/A-010.md)
 - [A-012 — First AgentScope fixed-source comparison | AgentScope 首次固定源码截面比较](research/track-a/observations/A-012.md)
 - [A-013 — Rename-aware AgentScope fixed-source follow-up | AgentScope 重命名感知固定源码追加截面](research/track-a/observations/A-013.md)
+- [A-014 — W53 bounded paired fixed-source readback | W53 双仓固定源码有界续查](research/track-a/observations/A-014.md)
 - [First archived weekly run | 首次周报运行与归档](research/track-a/weekly-reports/2026-11-30/README.md)
 - [W51 bounded public comparison | W51 公开记录对账](research/track-a/weekly-reports/2026-12-14/README.md)
 - [W52 native weekly delivery | W52 原生周报交付](research/track-a/weekly-reports/2026-12-21/README.md)
@@ -117,6 +120,7 @@ The snapshots compare repository states at fixed revisions. The archived weekly 
 - [B-017 — Candidate verification and durable delivery | 候选核验与持久化交付](research/track-b/runtime-episodes/B-017.md)
 - [B-018 — Bounded response recovery and separate native readback | 有界响应恢复与原生回读](research/track-b/runtime-episodes/B-018.md)
 - [B-019 — Structured evidence projection and persisted handoff | 结构化证据投影与持久交付](research/track-b/runtime-episodes/B-019.md)
+- [B-020 — Dated self-audit and environment-scoped verification | 日期化自审与隔离环境核验](research/track-b/runtime-episodes/B-020.md)
 - [C-001 — First public-surface registration | 第一次公开面登记](research/track-b/cases/C-001.md)
 - [C-002 — Second registration and fixed-source recheck | 第二次登记与固定证据复核](research/track-b/cases/C-002.md)
 - [C-003 — Separate reviewer and fixed-evidence reconciliation | 第二执行者对固定证据的复核](research/track-b/cases/C-003.md)
