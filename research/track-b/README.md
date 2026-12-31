@@ -19,6 +19,12 @@ Choose only applicable records. The three early registration/review cases use bu
 
 三类早期个案及对应协议、观测、证据与权限记录仍按原身份维护；后续独立运行按实际科研价值引用固定对象和回执，不强制补齐一套重复材料
 
+## 2027 record continuity | 2027 年目录接续
+
+Retain the six owning directories above, all existing record identifiers and fixed source links in place. A new identified Orbis attempt uses the next applicable record identity only when its actions and outcome are actually supported. Dated continuations may refer to prior evidence without duplicating it or converting historic publication into a new execution. The year boundary creates neither a runtime episode nor an action/acceptance receipt; cross-repository external observation does not expand this track's Orbis-only scope.
+
+中文：运行事件、方案、观测、证据、权限与控制、个案继续沿用各自目录及连续标识，2026 已保管记录原位保留，跨年后只按实际可识别运行建立对应新记录
+
 ## Existing record-chain navigation | 既有记录链直达
 
 | Case | Protocol | Observation | Evidence bundle (individual IDs within file) | Primary episode | Trust & control | Delivery and conclusion boundary |
