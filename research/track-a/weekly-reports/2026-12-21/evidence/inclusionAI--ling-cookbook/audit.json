@@ -1,0 +1,155 @@
+{
+  "status": "OPEN_TIME_DIFFERENCE",
+  "cells": [
+    {
+      "kind": "opened_pr",
+      "a": 8,
+      "b": 8,
+      "avaOnly": [],
+      "restOnly": [],
+      "timeMismatch": [
+        42
+      ],
+      "matched": [
+        41,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    {
+      "kind": "merged_pr",
+      "a": 0,
+      "b": 0,
+      "avaOnly": [],
+      "restOnly": [],
+      "timeMismatch": [],
+      "matched": []
+    },
+    {
+      "kind": "closed_unmerged_pr",
+      "a": 0,
+      "b": 0,
+      "avaOnly": [],
+      "restOnly": [],
+      "timeMismatch": [],
+      "matched": []
+    },
+    {
+      "kind": "opened_issue",
+      "a": 0,
+      "b": 0,
+      "avaOnly": [],
+      "restOnly": [],
+      "timeMismatch": [],
+      "matched": []
+    },
+    {
+      "kind": "closed_issue",
+      "a": 0,
+      "b": 0,
+      "avaOnly": [],
+      "restOnly": [],
+      "timeMismatch": [],
+      "matched": []
+    },
+    {
+      "kind": "open_pr",
+      "a": 25,
+      "b": 25,
+      "avaOnly": [],
+      "restOnly": [],
+      "timeMismatch": [
+        42
+      ],
+      "matched": [
+        4,
+        12,
+        17,
+        23,
+        24,
+        25,
+        26,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ]
+    },
+    {
+      "kind": "open_issue",
+      "a": 1,
+      "b": 1,
+      "avaOnly": [],
+      "restOnly": [],
+      "timeMismatch": [],
+      "matched": [
+        11
+      ]
+    },
+    {
+      "kind": "unassigned_issue",
+      "a": 0,
+      "b": 0,
+      "avaOnly": [],
+      "restOnly": [],
+      "timeMismatch": [],
+      "matched": []
+    }
+  ],
+  "repo": "inclusionAI/ling-cookbook",
+  "window": {
+    "from": "2026-12-21",
+    "to": "2026-12-28",
+    "fromUtc": "2026-12-20T16:00:00.000Z",
+    "toUtc": "2026-12-27T16:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "collectionStart": "2026-12-28T11:06:56.522Z",
+  "avaReadEnd": "2026-12-28T11:06:58.373Z",
+  "createdAt": "2026-08-13T06:42:16Z",
+  "availableFrom": null,
+  "checkedAt": "2026-12-28T11:06:59.992Z",
+  "trace": [
+    {
+      "url": "https://api.github.com/repos/inclusionAI/ling-cookbook",
+      "startedAt": "2026-12-28T11:06:56.522Z",
+      "http": 200,
+      "etag": "W/\"d32003ff94a68528d21a9361d1470b698bfaf410fd393cfbb4dcc17bc8c4efcd\"",
+      "records": 1,
+      "endedAt": "2026-12-28T11:06:56.917Z"
+    },
+    {
+      "url": "https://api.github.com/repos/inclusionAI/ling-cookbook/pulls?state=all&per_page=100",
+      "startedAt": "2026-12-28T11:06:58.373Z",
+      "http": 200,
+      "etag": "\"0ab4757d87dfd36ce06e4faa441102f15cce808fa9ee2ff3b8ca8eb416a3d6eb\"",
+      "records": 47,
+      "endedAt": "2026-12-28T11:06:58.793Z"
+    },
+    {
+      "url": "https://api.github.com/repos/inclusionAI/ling-cookbook/issues?state=all&per_page=100",
+      "startedAt": "2026-12-28T11:06:58.793Z",
+      "http": 200,
+      "etag": "W/\"56f4e7f598991b60aef55896f1d6fec6ea4e38f24e93019b2843b1a44086dfcc\"",
+      "records": 48,
+      "endedAt": "2026-12-28T11:06:59.984Z"
+    }
+  ]
+}

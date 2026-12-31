@@ -1,0 +1,1038 @@
+{
+  "repo": "inclusionAI/ling-cookbook",
+  "window": {
+    "from": "2026-12-21",
+    "to": "2026-12-28",
+    "fromUtc": "2026-12-20T16:00:00.000Z",
+    "toUtc": "2026-12-27T16:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "generator": {
+    "node": "v24.24.0",
+    "ava": "4.0.7",
+    "generatorSha": "6353f68eba7d68ec319297a825da2158f646e8ac",
+    "runId": "52281901067",
+    "runAttempt": "1"
+  },
+  "createdAt": "2026-08-13T06:42:16Z",
+  "availableFrom": null,
+  "sourceCoverage": {
+    "avaStart": "2026-12-28T11:06:56.917Z",
+    "issues": 1,
+    "prs": 47,
+    "cap": 1000
+  },
+  "readEnd": "2026-12-28T11:06:58.373Z",
+  "sql": "SELECT 'opened_pr' AS kind, number, title, html_url, created_at AS event_time FROM pull_requests WHERE created_at >= TIMESTAMP '2026-12-20 16:00:00' AND created_at < TIMESTAMP '2026-12-27 16:00:00'\nUNION ALL SELECT 'merged_pr',number,title,html_url,merged_at FROM pull_requests WHERE merged_at >= TIMESTAMP '2026-12-20 16:00:00' AND merged_at < TIMESTAMP '2026-12-27 16:00:00'\nUNION ALL SELECT 'closed_unmerged_pr',number,title,html_url,closed_at FROM pull_requests WHERE merged_at IS NULL AND closed_at >= TIMESTAMP '2026-12-20 16:00:00' AND closed_at < TIMESTAMP '2026-12-27 16:00:00'\nUNION ALL SELECT 'opened_issue',number,title,html_url,created_at FROM issues WHERE created_at >= TIMESTAMP '2026-12-20 16:00:00' AND created_at < TIMESTAMP '2026-12-27 16:00:00'\nUNION ALL SELECT 'closed_issue',number,title,html_url,closed_at FROM issues WHERE closed_at >= TIMESTAMP '2026-12-20 16:00:00' AND closed_at < TIMESTAMP '2026-12-27 16:00:00'\nUNION ALL SELECT 'open_pr',number,title,html_url,created_at FROM pull_requests WHERE state='open'\nUNION ALL SELECT 'open_issue',number,title,html_url,created_at FROM issues WHERE state='open'\nUNION ALL SELECT 'unassigned_issue',number,title,html_url,created_at FROM issues WHERE state='open' AND array_length(assignees)=0\nORDER BY kind,event_time,number\n",
+  "rows": [
+    {
+      "kind": "open_issue",
+      "number": 11,
+      "title": "[2026 开源轻训营专属 Issue] Ling-3.0-tiny 微调与应用 Recipe (支持多人认领)",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/issues/11",
+      "event_time": "2026-10-12 14:33:19"
+    },
+    {
+      "kind": "open_pr",
+      "number": 4,
+      "title": "feat: add OpenRouter agent setup bundle",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/4",
+      "event_time": "2026-09-08 08:30:47"
+    },
+    {
+      "kind": "open_pr",
+      "number": 12,
+      "title": "docs: add Ling-3.0-tiny QLoRA fine-tuning recipe for invoice JSON extraction",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/12",
+      "event_time": "2026-10-16 05:11:21"
+    },
+    {
+      "kind": "open_pr",
+      "number": 17,
+      "title": "docs(finetuning): add Ling word-memory LoRA pilot recipe",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/17",
+      "event_time": "2026-11-07 03:24:52"
+    },
+    {
+      "kind": "open_pr",
+      "number": 23,
+      "title": "docs(finetuning): add Ling-3.0-tiny Galgame release extraction recipe",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/23",
+      "event_time": "2026-12-01 16:09:47"
+    },
+    {
+      "kind": "open_pr",
+      "number": 24,
+      "title": "docs(finetuning): add WebShop RAG QLoRA recipe for Ling-3.0-tiny",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/24",
+      "event_time": "2026-12-02 07:21:05"
+    },
+    {
+      "kind": "open_pr",
+      "number": 25,
+      "title": "docs(finetuning): add Ling-3.0-tiny Chinese conversational query rewriting recipe",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/25",
+      "event_time": "2026-12-03 15:04:54"
+    },
+    {
+      "kind": "open_pr",
+      "number": 26,
+      "title": "docs(finetuning): add Ling-3.0-tiny CUDA log triage recipe",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/26",
+      "event_time": "2026-12-06 15:45:42"
+    },
+    {
+      "kind": "open_pr",
+      "number": 32,
+      "title": "feat(finetuning): add Ling-3.0-tiny Scientific Claim Verifier BF16 Surgical MoE LoRA recipe (#11)",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/32",
+      "event_time": "2026-12-16 16:25:44"
+    },
+    {
+      "kind": "open_pr",
+      "number": 33,
+      "title": "docs(finetuning): route Chinese campus IT tickets with Ling-3.0-tiny and MLX LoRA",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/33",
+      "event_time": "2026-12-17 09:36:18"
+    },
+    {
+      "kind": "open_pr",
+      "number": 34,
+      "title": "docs(finetuning): add Ling-3.0-tiny Subagent Delegation & Context Isolation Router recipe (BF16 Surgical MoE LoRA)",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/34",
+      "event_time": "2026-12-17 13:38:02"
+    },
+    {
+      "kind": "open_pr",
+      "number": 35,
+      "title": "docs(finetuning): add Ling-3.0-tiny notice-to-calendar recipe (Colab L4 BF16 LoRA)",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/35",
+      "event_time": "2026-12-19 10:01:26"
+    },
+    {
+      "kind": "open_pr",
+      "number": 36,
+      "title": "docs(finetuning): add Ling-3.0-tiny long-term memory selection recipe (Kaggle 2×T4, 4-bit QLoRA)",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/36",
+      "event_time": "2026-12-19 16:24:07"
+    },
+    {
+      "kind": "open_pr",
+      "number": 37,
+      "title": "docs(finetuning): add Ling-3.0-tiny Python Traceback2Fix QLoRA recipe (Kaggle T4, 4-bit NF4)",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/37",
+      "event_time": "2026-12-20 06:20:35"
+    },
+    {
+      "kind": "open_pr",
+      "number": 38,
+      "title": "feat(finetuning): add Ling-3.0-tiny financial announcement event JSON QLoRA recipe",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/38",
+      "event_time": "2026-12-20 09:23:39"
+    },
+    {
+      "kind": "open_pr",
+      "number": 39,
+      "title": "docs(finetuning): add Ling-3.0-tiny GitHub duplicate issue ranking and abstention recipe (#11)",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/39",
+      "event_time": "2026-12-20 12:14:01"
+    },
+    {
+      "kind": "open_pr",
+      "number": 40,
+      "title": "Add Ling-3.0-tiny LoRA recipe: SQL slow-query diagnosis agent component",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/40",
+      "event_time": "2026-12-20 15:15:36"
+    },
+    {
+      "kind": "open_pr",
+      "number": 41,
+      "title": "docs(finetuning): fine-tune Ling-3.0-tiny for multi-turn optical power checks",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/41",
+      "event_time": "2026-12-20 17:22:06"
+    },
+    {
+      "kind": "open_pr",
+      "number": 42,
+      "title": "feat(finetuning): add Paper2Data traceable LaTeX table extraction recipe for Ling-3.0-tiny",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/42",
+      "event_time": "2026-12-21 07:47:11"
+    },
+    {
+      "kind": "open_pr",
+      "number": 43,
+      "title": "Add Chinese benchmark evaluation recipe for Ling-mini-2.0 and Ling-mini-base-2.0",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/43",
+      "event_time": "2026-12-21 12:38:28"
+    },
+    {
+      "kind": "open_pr",
+      "number": 44,
+      "title": "docs(finetuning): add ThinkBudget adaptive reasoning effort routing recipe for Ling-3.0-tiny",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/44",
+      "event_time": "2026-12-22 06:24:33"
+    },
+    {
+      "kind": "open_pr",
+      "number": 45,
+      "title": "docs(finetuning): add Ling-3.0-tiny agent tool failure recovery recipe",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/45",
+      "event_time": "2026-12-22 09:52:02"
+    },
+    {
+      "kind": "open_pr",
+      "number": 46,
+      "title": "docs(finetuning): add a Ling-3.0-tiny warehouse grid QLoRA recipe",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/46",
+      "event_time": "2026-12-24 01:40:10"
+    },
+    {
+      "kind": "open_pr",
+      "number": 47,
+      "title": "docs(finetuning): add a Ling-3.0-tiny recipe for MoE expert prefetching",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/47",
+      "event_time": "2026-12-24 21:07:35"
+    },
+    {
+      "kind": "open_pr",
+      "number": 48,
+      "title": "docs: add Ling-3.0-tiny BF16 LoRA SFT + Recall-RLVR GRPO recipe for lossless Agent context compression",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/48",
+      "event_time": "2026-12-25 07:30:16"
+    },
+    {
+      "kind": "open_pr",
+      "number": 49,
+      "title": "docs(finetuning): add Ling-3.0-tiny defensive SOC CVE triage 4-bit QLoRA recipe for free GPUs",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/49",
+      "event_time": "2026-12-28 07:20:20"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 41,
+      "title": "docs(finetuning): fine-tune Ling-3.0-tiny for multi-turn optical power checks",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/41",
+      "event_time": "2026-12-20 17:22:06"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 42,
+      "title": "feat(finetuning): add Paper2Data traceable LaTeX table extraction recipe for Ling-3.0-tiny",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/42",
+      "event_time": "2026-12-21 07:47:11"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 43,
+      "title": "Add Chinese benchmark evaluation recipe for Ling-mini-2.0 and Ling-mini-base-2.0",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/43",
+      "event_time": "2026-12-21 12:38:28"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 44,
+      "title": "docs(finetuning): add ThinkBudget adaptive reasoning effort routing recipe for Ling-3.0-tiny",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/44",
+      "event_time": "2026-12-22 06:24:33"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 45,
+      "title": "docs(finetuning): add Ling-3.0-tiny agent tool failure recovery recipe",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/45",
+      "event_time": "2026-12-22 09:52:02"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 46,
+      "title": "docs(finetuning): add a Ling-3.0-tiny warehouse grid QLoRA recipe",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/46",
+      "event_time": "2026-12-24 01:40:10"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 47,
+      "title": "docs(finetuning): add a Ling-3.0-tiny recipe for MoE expert prefetching",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/47",
+      "event_time": "2026-12-24 21:07:35"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 48,
+      "title": "docs: add Ling-3.0-tiny BF16 LoRA SFT + Recall-RLVR GRPO recipe for lossless Agent context compression",
+      "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/48",
+      "event_time": "2026-12-25 07:30:16"
+    }
+  ],
+  "referenceRows": [
+    {
+      "kind": "opened_pr",
+      "number": 48,
+      "event_time": "2026-12-25T07:30:16Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 47,
+      "event_time": "2026-12-24T21:07:35Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 46,
+      "event_time": "2026-12-24T01:40:10Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 45,
+      "event_time": "2026-12-22T09:52:02Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 44,
+      "event_time": "2026-12-22T06:24:33Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 43,
+      "event_time": "2026-12-21T12:38:28Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 42,
+      "event_time": "2026-12-21T07:47:10Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 41,
+      "event_time": "2026-12-20T17:22:06Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 49,
+      "event_time": "2026-12-28T07:20:20Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 48,
+      "event_time": "2026-12-25T07:30:16Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 47,
+      "event_time": "2026-12-24T21:07:35Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 46,
+      "event_time": "2026-12-24T01:40:10Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 45,
+      "event_time": "2026-12-22T09:52:02Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 44,
+      "event_time": "2026-12-22T06:24:33Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 43,
+      "event_time": "2026-12-21T12:38:28Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 42,
+      "event_time": "2026-12-21T07:47:10Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 41,
+      "event_time": "2026-12-20T17:22:06Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 40,
+      "event_time": "2026-12-20T15:15:36Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 39,
+      "event_time": "2026-12-20T12:14:01Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 38,
+      "event_time": "2026-12-20T09:23:39Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 37,
+      "event_time": "2026-12-20T06:20:35Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 36,
+      "event_time": "2026-12-19T16:24:07Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 35,
+      "event_time": "2026-12-19T10:01:26Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 34,
+      "event_time": "2026-12-17T13:38:02Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 33,
+      "event_time": "2026-12-17T09:36:18Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 32,
+      "event_time": "2026-12-16T16:25:44Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 26,
+      "event_time": "2026-12-06T15:45:42Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 25,
+      "event_time": "2026-12-03T15:04:54Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 24,
+      "event_time": "2026-12-02T07:21:05Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 23,
+      "event_time": "2026-12-01T16:09:47Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 17,
+      "event_time": "2026-11-07T03:24:52Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 12,
+      "event_time": "2026-10-16T05:11:21Z"
+    },
+    {
+      "kind": "open_pr",
+      "number": 4,
+      "event_time": "2026-09-08T08:30:47Z"
+    },
+    {
+      "kind": "open_issue",
+      "number": 11,
+      "event_time": "2026-10-12T14:33:19Z"
+    }
+  ],
+  "priorEvidence": {
+    "window": {
+      "from": "2026-12-14",
+      "to": "2026-12-21",
+      "fromUtc": "2026-12-13T16:00:00.000Z",
+      "toUtc": "2026-12-20T16:00:00.000Z",
+      "timezone": "Asia/Shanghai"
+    },
+    "status": "SNAPSHOT_TIME_DIFFERENCE",
+    "cells": [
+      {
+        "kind": "opened_pr",
+        "a": 12,
+        "b": 12,
+        "avaOnly": [],
+        "restOnly": [],
+        "timeMismatch": [],
+        "matched": [
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40
+        ]
+      },
+      {
+        "kind": "merged_pr",
+        "a": 2,
+        "b": 2,
+        "avaOnly": [],
+        "restOnly": [],
+        "timeMismatch": [],
+        "matched": [
+          27,
+          28
+        ]
+      },
+      {
+        "kind": "closed_unmerged_pr",
+        "a": 3,
+        "b": 3,
+        "avaOnly": [],
+        "restOnly": [],
+        "timeMismatch": [],
+        "matched": [
+          29,
+          30,
+          31
+        ]
+      },
+      {
+        "kind": "opened_issue",
+        "a": 0,
+        "b": 0,
+        "avaOnly": [],
+        "restOnly": [],
+        "timeMismatch": [],
+        "matched": []
+      },
+      {
+        "kind": "closed_issue",
+        "a": 0,
+        "b": 0,
+        "avaOnly": [],
+        "restOnly": [],
+        "timeMismatch": [],
+        "matched": []
+      }
+    ],
+    "sql": "SELECT 'opened_pr' AS kind, number, title, html_url, created_at AS event_time FROM pull_requests WHERE created_at >= TIMESTAMP '2026-12-13 16:00:00' AND created_at < TIMESTAMP '2026-12-20 16:00:00'\nUNION ALL SELECT 'merged_pr',number,title,html_url,merged_at FROM pull_requests WHERE merged_at >= TIMESTAMP '2026-12-13 16:00:00' AND merged_at < TIMESTAMP '2026-12-20 16:00:00'\nUNION ALL SELECT 'closed_unmerged_pr',number,title,html_url,closed_at FROM pull_requests WHERE merged_at IS NULL AND closed_at >= TIMESTAMP '2026-12-13 16:00:00' AND closed_at < TIMESTAMP '2026-12-20 16:00:00'\nUNION ALL SELECT 'opened_issue',number,title,html_url,created_at FROM issues WHERE created_at >= TIMESTAMP '2026-12-13 16:00:00' AND created_at < TIMESTAMP '2026-12-20 16:00:00'\nUNION ALL SELECT 'closed_issue',number,title,html_url,closed_at FROM issues WHERE closed_at >= TIMESTAMP '2026-12-13 16:00:00' AND closed_at < TIMESTAMP '2026-12-20 16:00:00'\nUNION ALL SELECT 'open_pr',number,title,html_url,created_at FROM pull_requests WHERE state='open'\nUNION ALL SELECT 'open_issue',number,title,html_url,created_at FROM issues WHERE state='open'\nUNION ALL SELECT 'unassigned_issue',number,title,html_url,created_at FROM issues WHERE state='open' AND array_length(assignees)=0\nORDER BY kind,event_time,number\n",
+    "rows": [
+      {
+        "kind": "closed_unmerged_pr",
+        "number": 29,
+        "title": "chore(deps): bump transformers from 4.57.6 to 5.10.1 in /guide/finetuning/ling-3.0-tiny/traceable-dialogue-memory",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/29",
+        "event_time": "2026-12-15 13:59:11"
+      },
+      {
+        "kind": "closed_unmerged_pr",
+        "number": 30,
+        "title": "chore(deps): bump torch from 2.7.1+cu126 to 2.13.0 in /src/guide/finetuning/ling-3.0-tiny/traceable-dialogue-memory",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/30",
+        "event_time": "2026-12-15 13:59:14"
+      },
+      {
+        "kind": "closed_unmerged_pr",
+        "number": 31,
+        "title": "chore(deps): bump filelock from 4.2.9 to 4.3.0 in /src/guide/finetuning/ling-3.0-tiny/traceable-dialogue-memory",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/31",
+        "event_time": "2026-12-15 13:59:19"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 27,
+        "title": "docs(finetuning): add traceable dialogue memory update recipe for Ling-3.0-tiny",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/27",
+        "event_time": "2026-12-15 11:57:44"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 28,
+        "title": "docs(finetuning): add Ling-3.0-tiny Open-Schema Tool Router recipe (BF16 LoRA + BFCL eval)",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/28",
+        "event_time": "2026-12-15 11:57:44"
+      },
+      {
+        "kind": "open_issue",
+        "number": 11,
+        "title": "[2026 开源轻训营专属 Issue] Ling-3.0-tiny 微调与应用 Recipe (支持多人认领)",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/issues/11",
+        "event_time": "2026-10-12 14:33:19"
+      },
+      {
+        "kind": "open_pr",
+        "number": 4,
+        "title": "feat: add OpenRouter agent setup bundle",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/4",
+        "event_time": "2026-09-08 08:30:47"
+      },
+      {
+        "kind": "open_pr",
+        "number": 12,
+        "title": "docs: add Ling-3.0-tiny QLoRA fine-tuning recipe for invoice JSON extraction",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/12",
+        "event_time": "2026-10-16 05:11:21"
+      },
+      {
+        "kind": "open_pr",
+        "number": 17,
+        "title": "docs(finetuning): add Ling word-memory LoRA pilot recipe",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/17",
+        "event_time": "2026-11-07 03:24:52"
+      },
+      {
+        "kind": "open_pr",
+        "number": 23,
+        "title": "docs(finetuning): add Ling-3.0-tiny Galgame release extraction recipe",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/23",
+        "event_time": "2026-12-01 16:09:47"
+      },
+      {
+        "kind": "open_pr",
+        "number": 24,
+        "title": "docs(finetuning): add WebShop RAG QLoRA recipe for Ling-3.0-tiny",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/24",
+        "event_time": "2026-12-02 07:21:05"
+      },
+      {
+        "kind": "open_pr",
+        "number": 25,
+        "title": "docs(finetuning): add Ling-3.0-tiny Chinese conversational query rewriting recipe",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/25",
+        "event_time": "2026-12-03 15:04:54"
+      },
+      {
+        "kind": "open_pr",
+        "number": 26,
+        "title": "docs(finetuning): add Ling-3.0-tiny CUDA log triage recipe",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/26",
+        "event_time": "2026-12-06 15:45:42"
+      },
+      {
+        "kind": "open_pr",
+        "number": 32,
+        "title": "feat(finetuning): add Ling-3.0-tiny Scientific Claim Verifier BF16 Surgical MoE LoRA recipe (#11)",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/32",
+        "event_time": "2026-12-16 16:25:44"
+      },
+      {
+        "kind": "open_pr",
+        "number": 33,
+        "title": "docs(finetuning): route Chinese campus IT tickets with Ling-3.0-tiny and MLX LoRA",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/33",
+        "event_time": "2026-12-17 09:36:18"
+      },
+      {
+        "kind": "open_pr",
+        "number": 34,
+        "title": "docs(finetuning): add Ling-3.0-tiny Subagent Delegation & Context Isolation Router recipe (BF16 Surgical MoE LoRA)",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/34",
+        "event_time": "2026-12-17 13:38:02"
+      },
+      {
+        "kind": "open_pr",
+        "number": 35,
+        "title": "docs(finetuning): add Ling-3.0-tiny notice-to-calendar recipe (Colab L4 BF16 LoRA)",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/35",
+        "event_time": "2026-12-19 10:01:26"
+      },
+      {
+        "kind": "open_pr",
+        "number": 36,
+        "title": "docs(finetuning): add Ling-3.0-tiny long-term memory selection recipe (Kaggle 2×T4, 4-bit QLoRA)",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/36",
+        "event_time": "2026-12-19 16:24:07"
+      },
+      {
+        "kind": "open_pr",
+        "number": 37,
+        "title": "docs(finetuning): add Ling-3.0-tiny Python Traceback2Fix QLoRA recipe (Kaggle T4, 4-bit NF4)",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/37",
+        "event_time": "2026-12-20 06:20:35"
+      },
+      {
+        "kind": "open_pr",
+        "number": 38,
+        "title": "feat(finetuning): add Ling-3.0-tiny financial announcement event JSON QLoRA recipe",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/38",
+        "event_time": "2026-12-20 09:23:39"
+      },
+      {
+        "kind": "open_pr",
+        "number": 39,
+        "title": "docs(finetuning): add Ling-3.0-tiny GitHub duplicate issue ranking and abstention recipe (#11)",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/39",
+        "event_time": "2026-12-20 12:14:01"
+      },
+      {
+        "kind": "open_pr",
+        "number": 40,
+        "title": "Add Ling-3.0-tiny LoRA recipe: SQL slow-query diagnosis agent component",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/40",
+        "event_time": "2026-12-20 15:15:36"
+      },
+      {
+        "kind": "open_pr",
+        "number": 41,
+        "title": "docs(finetuning): fine-tune Ling-3.0-tiny for multi-turn optical power checks",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/41",
+        "event_time": "2026-12-20 17:22:06"
+      },
+      {
+        "kind": "open_pr",
+        "number": 42,
+        "title": "feat(finetuning): add Paper2Data traceable LaTeX table extraction recipe for Ling-3.0-tiny",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/42",
+        "event_time": "2026-12-21 07:47:11"
+      },
+      {
+        "kind": "open_pr",
+        "number": 43,
+        "title": "Add Chinese benchmark evaluation recipe for Ling-mini-2.0 and Ling-mini-base-2.0",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/43",
+        "event_time": "2026-12-21 12:38:28"
+      },
+      {
+        "kind": "open_pr",
+        "number": 44,
+        "title": "docs(finetuning): add ThinkBudget adaptive reasoning effort routing recipe for Ling-3.0-tiny",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/44",
+        "event_time": "2026-12-22 06:24:33"
+      },
+      {
+        "kind": "open_pr",
+        "number": 45,
+        "title": "docs(finetuning): add Ling-3.0-tiny agent tool failure recovery recipe",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/45",
+        "event_time": "2026-12-22 09:52:02"
+      },
+      {
+        "kind": "open_pr",
+        "number": 46,
+        "title": "docs(finetuning): add a Ling-3.0-tiny warehouse grid QLoRA recipe",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/46",
+        "event_time": "2026-12-24 01:40:10"
+      },
+      {
+        "kind": "open_pr",
+        "number": 47,
+        "title": "docs(finetuning): add a Ling-3.0-tiny recipe for MoE expert prefetching",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/47",
+        "event_time": "2026-12-24 21:07:35"
+      },
+      {
+        "kind": "open_pr",
+        "number": 48,
+        "title": "docs: add Ling-3.0-tiny BF16 LoRA SFT + Recall-RLVR GRPO recipe for lossless Agent context compression",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/48",
+        "event_time": "2026-12-25 07:30:16"
+      },
+      {
+        "kind": "open_pr",
+        "number": 49,
+        "title": "docs(finetuning): add Ling-3.0-tiny defensive SOC CVE triage 4-bit QLoRA recipe for free GPUs",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/49",
+        "event_time": "2026-12-28 07:20:20"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 29,
+        "title": "chore(deps): bump transformers from 4.57.6 to 5.10.1 in /guide/finetuning/ling-3.0-tiny/traceable-dialogue-memory",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/29",
+        "event_time": "2026-12-15 12:03:24"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 30,
+        "title": "chore(deps): bump torch from 2.7.1+cu126 to 2.13.0 in /src/guide/finetuning/ling-3.0-tiny/traceable-dialogue-memory",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/30",
+        "event_time": "2026-12-15 12:03:47"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 31,
+        "title": "chore(deps): bump filelock from 4.2.9 to 4.3.0 in /src/guide/finetuning/ling-3.0-tiny/traceable-dialogue-memory",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/31",
+        "event_time": "2026-12-15 12:03:55"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 32,
+        "title": "feat(finetuning): add Ling-3.0-tiny Scientific Claim Verifier BF16 Surgical MoE LoRA recipe (#11)",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/32",
+        "event_time": "2026-12-16 16:25:44"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 33,
+        "title": "docs(finetuning): route Chinese campus IT tickets with Ling-3.0-tiny and MLX LoRA",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/33",
+        "event_time": "2026-12-17 09:36:18"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 34,
+        "title": "docs(finetuning): add Ling-3.0-tiny Subagent Delegation & Context Isolation Router recipe (BF16 Surgical MoE LoRA)",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/34",
+        "event_time": "2026-12-17 13:38:02"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 35,
+        "title": "docs(finetuning): add Ling-3.0-tiny notice-to-calendar recipe (Colab L4 BF16 LoRA)",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/35",
+        "event_time": "2026-12-19 10:01:26"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 36,
+        "title": "docs(finetuning): add Ling-3.0-tiny long-term memory selection recipe (Kaggle 2×T4, 4-bit QLoRA)",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/36",
+        "event_time": "2026-12-19 16:24:07"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 37,
+        "title": "docs(finetuning): add Ling-3.0-tiny Python Traceback2Fix QLoRA recipe (Kaggle T4, 4-bit NF4)",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/37",
+        "event_time": "2026-12-20 06:20:35"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 38,
+        "title": "feat(finetuning): add Ling-3.0-tiny financial announcement event JSON QLoRA recipe",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/38",
+        "event_time": "2026-12-20 09:23:39"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 39,
+        "title": "docs(finetuning): add Ling-3.0-tiny GitHub duplicate issue ranking and abstention recipe (#11)",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/39",
+        "event_time": "2026-12-20 12:14:01"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 40,
+        "title": "Add Ling-3.0-tiny LoRA recipe: SQL slow-query diagnosis agent component",
+        "html_url": "https://github.com/inclusionAI/ling-cookbook/pull/40",
+        "event_time": "2026-12-20 15:15:36"
+      }
+    ],
+    "referenceRows": [
+      {
+        "kind": "opened_pr",
+        "number": 40,
+        "event_time": "2026-12-20T15:15:36Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 39,
+        "event_time": "2026-12-20T12:14:01Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 38,
+        "event_time": "2026-12-20T09:23:39Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 37,
+        "event_time": "2026-12-20T06:20:35Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 36,
+        "event_time": "2026-12-19T16:24:07Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 35,
+        "event_time": "2026-12-19T10:01:26Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 34,
+        "event_time": "2026-12-17T13:38:02Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 33,
+        "event_time": "2026-12-17T09:36:18Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 32,
+        "event_time": "2026-12-16T16:25:44Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 31,
+        "event_time": "2026-12-15T12:03:55Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 30,
+        "event_time": "2026-12-15T12:03:47Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 29,
+        "event_time": "2026-12-15T12:03:24Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 28,
+        "event_time": "2026-12-15T11:57:44Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 27,
+        "event_time": "2026-12-15T11:57:44Z"
+      },
+      {
+        "kind": "closed_unmerged_pr",
+        "number": 31,
+        "event_time": "2026-12-15T13:59:19Z"
+      },
+      {
+        "kind": "closed_unmerged_pr",
+        "number": 30,
+        "event_time": "2026-12-15T13:59:14Z"
+      },
+      {
+        "kind": "closed_unmerged_pr",
+        "number": 29,
+        "event_time": "2026-12-15T13:59:11Z"
+      },
+      {
+        "kind": "open_pr",
+        "number": 49,
+        "event_time": "2026-12-28T07:20:20Z"
+      },
+      {
+        "kind": "open_pr",
+        "number": 48,
+        "event_time": "2026-12-25T07:30:16Z"
+      },
+      {
+        "kind": "open_pr",
+        "number": 47,
+        "event_time": "2026-12-24T21:07:35Z"
+      },
+      {
+        "kind": "open_pr",
+        "number": 46,
+        "event_time": "2026-12-24T01:40:10Z"
+      },
+      {
+        "kind": "open_pr",
+        "number": 45,
+        "event_time": "2026-12-22T09:52:02Z"
+      },
+      {
+        "kind": "open_pr",
+        "number": 44,
+        "event_time": "2026-12-22T06:24:33Z"
+      },
+      {
+        "kind": "open_pr",
+        "number": 43,
+        "event_time": "2026-12-21T12:38:28Z"
+      },
+      {
+        "kind": "open_pr",
+        "number": 42,
+        "event_time": "2026-12-21T07:47:10Z"
+      },
+      {
+        "kind": "open_pr",
+        "number": 41,
+        "event_time": "2026-12-20T17:22:06Z"
+      },
+      {
+        "kind": "open_pr",
+        "number": 40,
+        "event_time": "2026-12-20T15:15:36Z"
+      },
+      {
+        "kind": "open_pr",
+        "number": 39,
+        "event_time": "2026-12-20T12:14:01Z"
+      },
+      {
+        "kind": "open_pr",
+        "number": 38,
+        "event_time": "2026-12-20T09:23:39Z"
+      },
+      {
+        "kind": "open_pr",
+        "number": 37,
+        "event_time": "2026-12-20T06:20:35Z"
+      },
+      {
+        "kind": "open_pr",
+        "number": 36,
+        "event_time": "2026-12-19T16:24:07Z"
+      },
+      {
+        "kind": "open_pr",
+        "number": 35,
+        "event_time": "2026-12-19T10:01:26Z"
+      },
+      {
+        "kind": "open_pr",
+        "number": 34,
+        "event_time": "2026-12-17T13:38:02Z"
+      },
+      {
+        "kind": "open_pr",
+        "number": 33,
+        "event_time": "2026-12-17T09:36:18Z"
+      },
+      {
+        "kind": "open_pr",
+        "number": 32,
+        "event_time": "2026-12-16T16:25:44Z"
+      },
+      {
+        "kind": "open_pr",
+        "number": 26,
+        "event_time": "2026-12-06T15:45:42Z"
+      },
+      {
+        "kind": "open_pr",
+        "number": 25,
+        "event_time": "2026-12-03T15:04:54Z"
+      },
+      {
+        "kind": "open_pr",
+        "number": 24,
+        "event_time": "2026-12-02T07:21:05Z"
+      },
+      {
+        "kind": "open_pr",
+        "number": 23,
+        "event_time": "2026-12-01T16:09:47Z"
+      },
+      {
+        "kind": "open_pr",
+        "number": 17,
+        "event_time": "2026-11-07T03:24:52Z"
+      },
+      {
+        "kind": "open_pr",
+        "number": 12,
+        "event_time": "2026-10-16T05:11:21Z"
+      },
+      {
+        "kind": "open_pr",
+        "number": 4,
+        "event_time": "2026-09-08T08:30:47Z"
+      },
+      {
+        "kind": "open_issue",
+        "number": 11,
+        "event_time": "2026-10-12T14:33:19Z"
+      }
+    ]
+  },
+  "qualifications": "公开 PR/Issue 对象字段，不包含完整历史状态转换和组织内部活动"
+}

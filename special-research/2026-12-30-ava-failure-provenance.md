@@ -420,7 +420,7 @@ const ava = new AVA({})
 try {
   await ava.source({
     type: 'csv-file',
-    options: { path: './special-research/2026-12-30-ava-metrics.csv' }
+    options: { path: '../../special-research/2026-12-30-ava-metrics.csv' }
   })
   const result = await ava.query(`
     SELECT metric, value
@@ -435,7 +435,7 @@ try {
 }
 ```
 
-此示例从仓库根目录运行，需要已安装 AVA 4.0.7 及其运行依赖；不要求模型凭证
+此示例从仓库根目录进入 `tools/repository-weekly` 后运行：`npm ci --ignore-scripts --no-audit --no-fund` 安装固定依赖，再以 `node --input-type=module` 执行上述代码（例如通过标准输入）；这样由该目录解析本地 AVA 4.0.7 包及相对 CSV 路径，无需另在根目录安装，也不要求模型凭证；运行时需要可写临时目录供 DuckDB 使用
 
 12 月 30 日，我在 Node 24.24.0 / Linux x64 的隔离工作目录内实际安装固定锁文件版本 AVA 4.0.7，分别以 csv-file 加载 CSV、以 json-file 的 newline_delimited 选项加载 JSONL，再将嵌套 metrics 展开为记录
 

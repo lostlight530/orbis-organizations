@@ -61,6 +61,17 @@ The same read-only workflow can report on one or two public GitHub repositories.
 
 同一套只读工作流可复用于一至两个公开 GitHub 仓库，AI 辅助实现与核对，周报运行不调用模型
 
+## Evidence replay | 离线证据复算
+
+- [Evidence replay suite | 离线证据复算](tools/evidence-replay/README.md) — Offline replay of retained evidence; optional explicit acquisition is a separate entry point / 对已保管证据离线复算，可选实采另有显式入口
+
+## Archived research identity | 科研归档身份
+
+- [Founding research snapshot | 创始科研截面](https://github.com/lostlight530/orbis-organizations/releases/tag/research-snapshot-2026-12-10) · [Citation | 引用](CITATION.cff)
+- Archived version DOI: [10.5281/zenodo.25039850](https://doi.org/10.5281/zenodo.25039850); concept DOI: [10.5281/zenodo.25039849](https://doi.org/10.5281/zenodo.25039849)
+
+These identifiers describe the archived founding snapshot and its version family, not the moving main or an unissued year-end release / 上述身份对应创始科研归档及其版本系列，不代表实时主干或尚未发布的收尾版本
+
 ## Research records | 研究记录
 
 - [Special research | 特殊研究](special-research/README.md) — Question-led studies outside periodic reporting / 固定周期之外按研究问题开展的独立专题
@@ -88,7 +99,7 @@ The same read-only workflow can report on one or two public GitHub repositories.
 - [A-014 — W53 bounded paired fixed-source readback | W53 双仓固定源码有界续查](research/track-a/observations/A-014.md)
 - [First archived weekly run | 首次周报运行与归档](research/track-a/weekly-reports/2026-11-30/README.md)
 - [W51 bounded public comparison | W51 公开记录对账](research/track-a/weekly-reports/2026-12-14/README.md)
-- [W52 native weekly delivery | W52 原生周报交付](research/track-a/weekly-reports/2026-12-21/README.md)
+- [W52 native weekly delivery | W52 原生周报交付](research/track-a/weekly-reports/2026-12-21/README.md) · [Original report | 原始产物](research/track-a/weekly-reports/2026-12-21/WEEKLY.md)
 
 The initial A2 weekly cohort comprises [Assets Knowhere](https://github.com/lostlight530/assets-knowwhere), a separate repository under the same maintainer, and [Ling Cookbook](https://github.com/inclusionAI/ling-cookbook), an external repository, through W52 (2026-12-21 to 2026-12-28 exclusive, Asia/Shanghai). Starting with W53 (2026-12-28 to 2027-01-04 exclusive), retain Assets Knowhere and replace Ling Cookbook with [AgentScope](https://github.com/agentscope-ai/agentscope) as a new independent repository series. Earlier windows retain their original sample; this prospective cohort choice is not an observation or scheduled-run acceptance
 

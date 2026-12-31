@@ -1,0 +1,188 @@
+{
+  "status": "MATCH",
+  "cells": [
+    {
+      "kind": "opened_pr",
+      "a": 27,
+      "b": 27,
+      "avaOnly": [],
+      "restOnly": [],
+      "timeMismatch": [],
+      "matched": [
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135
+      ]
+    },
+    {
+      "kind": "merged_pr",
+      "a": 27,
+      "b": 27,
+      "avaOnly": [],
+      "restOnly": [],
+      "timeMismatch": [],
+      "matched": [
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135
+      ]
+    },
+    {
+      "kind": "closed_unmerged_pr",
+      "a": 0,
+      "b": 0,
+      "avaOnly": [],
+      "restOnly": [],
+      "timeMismatch": [],
+      "matched": []
+    },
+    {
+      "kind": "opened_issue",
+      "a": 0,
+      "b": 0,
+      "avaOnly": [],
+      "restOnly": [],
+      "timeMismatch": [],
+      "matched": []
+    },
+    {
+      "kind": "closed_issue",
+      "a": 0,
+      "b": 0,
+      "avaOnly": [],
+      "restOnly": [],
+      "timeMismatch": [],
+      "matched": []
+    },
+    {
+      "kind": "open_pr",
+      "a": 0,
+      "b": 0,
+      "avaOnly": [],
+      "restOnly": [],
+      "timeMismatch": [],
+      "matched": []
+    },
+    {
+      "kind": "open_issue",
+      "a": 0,
+      "b": 0,
+      "avaOnly": [],
+      "restOnly": [],
+      "timeMismatch": [],
+      "matched": []
+    },
+    {
+      "kind": "unassigned_issue",
+      "a": 0,
+      "b": 0,
+      "avaOnly": [],
+      "restOnly": [],
+      "timeMismatch": [],
+      "matched": []
+    }
+  ],
+  "repo": "lostlight530/assets-knowwhere",
+  "window": {
+    "from": "2026-12-21",
+    "to": "2026-12-28",
+    "fromUtc": "2026-12-20T16:00:00.000Z",
+    "toUtc": "2026-12-27T16:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "collectionStart": "2026-12-28T11:06:49.876Z",
+  "avaReadEnd": "2026-12-28T11:06:53.640Z",
+  "createdAt": "2026-11-30T14:34:04Z",
+  "availableFrom": null,
+  "checkedAt": "2026-12-28T11:06:56.520Z",
+  "trace": [
+    {
+      "url": "https://api.github.com/repos/lostlight530/assets-knowwhere",
+      "startedAt": "2026-12-28T11:06:49.876Z",
+      "http": 200,
+      "etag": "W/\"018e25b6bbb77fa8884c1806f1ec6ad9fbab2eba67fea2c7cd8fd7150bd342fd\"",
+      "records": 1,
+      "endedAt": "2026-12-28T11:06:50.135Z"
+    },
+    {
+      "url": "https://api.github.com/repos/lostlight530/assets-knowwhere/pulls?state=all&per_page=100",
+      "startedAt": "2026-12-28T11:06:53.640Z",
+      "http": 200,
+      "etag": "\"c4649e98fe965e50d35ef0a17b179a7b7567b7482419e988d4c87c4f43d7bd1f\"",
+      "records": 100,
+      "endedAt": "2026-12-28T11:06:53.898Z"
+    },
+    {
+      "url": "https://api.github.com/repositories/1477979446/pulls?state=all&per_page=100&page=2",
+      "startedAt": "2026-12-28T11:06:53.898Z",
+      "http": 200,
+      "etag": "\"95796d3b7823d14b655da3b3d380fe057e3c658cb8f693659995d48b3fa4cae1\"",
+      "records": 36,
+      "endedAt": "2026-12-28T11:06:54.146Z"
+    },
+    {
+      "url": "https://api.github.com/repos/lostlight530/assets-knowwhere/issues?state=all&per_page=100",
+      "startedAt": "2026-12-28T11:06:54.147Z",
+      "http": 200,
+      "etag": "W/\"2ad9061cb61f846db58a54e063d22126aa1f6a4ad98317c2ba25cf6d19e67a1a\"",
+      "records": 100,
+      "endedAt": "2026-12-28T11:06:55.598Z"
+    },
+    {
+      "url": "https://api.github.com/repositories/1477979446/issues?state=all&per_page=100&after=Y3Vyc29yOnYyOpLPAAABoknVlcDPAAAAAZar6B8%3D&page=2",
+      "startedAt": "2026-12-28T11:06:55.598Z",
+      "http": 200,
+      "etag": "W/\"3aabdb240a741e7740dcb1d435ae1e0ccb69cdd62f51e8f7b4454f9d742dc07c\"",
+      "records": 36,
+      "endedAt": "2026-12-28T11:06:56.508Z"
+    }
+  ]
+}

@@ -1,0 +1,1447 @@
+{
+  "repo": "lostlight530/assets-knowwhere",
+  "window": {
+    "from": "2026-12-21",
+    "to": "2026-12-28",
+    "fromUtc": "2026-12-20T16:00:00.000Z",
+    "toUtc": "2026-12-27T16:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "generator": {
+    "node": "v24.24.0",
+    "ava": "4.0.7",
+    "generatorSha": "6353f68eba7d68ec319297a825da2158f646e8ac",
+    "runId": "52281901067",
+    "runAttempt": "1"
+  },
+  "createdAt": "2026-11-30T14:34:04Z",
+  "availableFrom": null,
+  "sourceCoverage": {
+    "avaStart": "2026-12-28T11:06:50.135Z",
+    "issues": 0,
+    "prs": 136,
+    "cap": 1000
+  },
+  "readEnd": "2026-12-28T11:06:53.640Z",
+  "sql": "SELECT 'opened_pr' AS kind, number, title, html_url, created_at AS event_time FROM pull_requests WHERE created_at >= TIMESTAMP '2026-12-20 16:00:00' AND created_at < TIMESTAMP '2026-12-27 16:00:00'\nUNION ALL SELECT 'merged_pr',number,title,html_url,merged_at FROM pull_requests WHERE merged_at >= TIMESTAMP '2026-12-20 16:00:00' AND merged_at < TIMESTAMP '2026-12-27 16:00:00'\nUNION ALL SELECT 'closed_unmerged_pr',number,title,html_url,closed_at FROM pull_requests WHERE merged_at IS NULL AND closed_at >= TIMESTAMP '2026-12-20 16:00:00' AND closed_at < TIMESTAMP '2026-12-27 16:00:00'\nUNION ALL SELECT 'opened_issue',number,title,html_url,created_at FROM issues WHERE created_at >= TIMESTAMP '2026-12-20 16:00:00' AND created_at < TIMESTAMP '2026-12-27 16:00:00'\nUNION ALL SELECT 'closed_issue',number,title,html_url,closed_at FROM issues WHERE closed_at >= TIMESTAMP '2026-12-20 16:00:00' AND closed_at < TIMESTAMP '2026-12-27 16:00:00'\nUNION ALL SELECT 'open_pr',number,title,html_url,created_at FROM pull_requests WHERE state='open'\nUNION ALL SELECT 'open_issue',number,title,html_url,created_at FROM issues WHERE state='open'\nUNION ALL SELECT 'unassigned_issue',number,title,html_url,created_at FROM issues WHERE state='open' AND array_length(assignees)=0\nORDER BY kind,event_time,number\n",
+  "rows": [
+    {
+      "kind": "merged_pr",
+      "number": 109,
+      "title": "Archive December 21 Knowhere delimited-field evidence",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/109",
+      "event_time": "2026-12-21 03:22:15"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 110,
+      "title": "Complete the bounded December 21 five-area archive",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/110",
+      "event_time": "2026-12-21 04:04:33"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 111,
+      "title": "research: add bounded Dec 21 follow-ups in all five areas",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/111",
+      "event_time": "2026-12-21 07:00:28"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 112,
+      "title": "Make Dec 21 Agent and human entry points actionable",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/112",
+      "event_time": "2026-12-21 09:17:23"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 113,
+      "title": "Area 01: deepen December 1–21 daily documents",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/113",
+      "event_time": "2026-12-22 03:13:03"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 114,
+      "title": "Area 02: deepen December 1–21 daily documents",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/114",
+      "event_time": "2026-12-22 03:13:36"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 115,
+      "title": "Area 03: deepen December 1–21 daily documents",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/115",
+      "event_time": "2026-12-22 03:14:35"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 116,
+      "title": "Area 04: deepen December 1–21 daily documents",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/116",
+      "event_time": "2026-12-22 03:15:30"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 117,
+      "title": "Area 05: deepen December 1–21 daily documents",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/117",
+      "event_time": "2026-12-22 03:16:04"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 118,
+      "title": "research: December 22 five-area evidence and human knowledge increments",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/118",
+      "event_time": "2026-12-22 12:01:00"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 119,
+      "title": "docs: full 22-day research and human-audience quality review",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/119",
+      "event_time": "2026-12-22 12:10:56"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 120,
+      "title": "research: add December 23 five independent evidence and reading sets",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/120",
+      "event_time": "2026-12-23 13:33:43"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 121,
+      "title": "Research: December 24 five-area evidence and independent learning",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/121",
+      "event_time": "2026-12-24 04:35:44"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 122,
+      "title": "Correct Dec 24 GEO owner index and registry cycle linkage",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/122",
+      "event_time": "2026-12-24 04:59:42"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 123,
+      "title": "Research: add bounded page-identity acceptance counterexamples",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/123",
+      "event_time": "2026-12-24 14:35:34"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 124,
+      "title": "Research: December 25 independent five-area evidence and human learning",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/124",
+      "event_time": "2026-12-25 02:56:02"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 125,
+      "title": "Fix GEO classification of empty URL userinfo",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/125",
+      "event_time": "2026-12-25 04:36:45"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 126,
+      "title": "Fix empty userinfo admission in native source identity",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/126",
+      "event_time": "2026-12-25 08:33:50"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 127,
+      "title": "Research: verify cross-run title-vector cache continuity",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/127",
+      "event_time": "2026-12-25 08:38:19"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 128,
+      "title": "Research: December 26 five-area bounded review and link correction",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/128",
+      "event_time": "2026-12-26 01:23:51"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 129,
+      "title": "docs: recover historical CI failure causes and release-link preflight",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/129",
+      "event_time": "2026-12-26 02:33:27"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 130,
+      "title": "docs: close residual historical repository locator errors",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/130",
+      "event_time": "2026-12-26 02:43:55"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 131,
+      "title": "research: deepen December 26 independent research and bilingual knowledge works",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/131",
+      "event_time": "2026-12-26 02:53:40"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 132,
+      "title": "docs: clarify research evidence and independent bilingual knowledge layers",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/132",
+      "event_time": "2026-12-26 08:14:35"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 133,
+      "title": "research: record December 27 evidence-facing five-area increment",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/133",
+      "event_time": "2026-12-26 16:48:46"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 134,
+      "title": "docs: complete December 27 independent bilingual knowledge works",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/134",
+      "event_time": "2026-12-26 16:58:13"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 135,
+      "title": "fix(research): correct pinned Knowhere source blob locator",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/135",
+      "event_time": "2026-12-27 12:52:36"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 109,
+      "title": "Archive December 21 Knowhere delimited-field evidence",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/109",
+      "event_time": "2026-12-21 03:21:33"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 110,
+      "title": "Complete the bounded December 21 five-area archive",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/110",
+      "event_time": "2026-12-21 04:03:58"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 111,
+      "title": "research: add bounded Dec 21 follow-ups in all five areas",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/111",
+      "event_time": "2026-12-21 06:59:44"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 112,
+      "title": "Make Dec 21 Agent and human entry points actionable",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/112",
+      "event_time": "2026-12-21 07:24:50"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 113,
+      "title": "Area 01: deepen December 1–21 daily documents",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/113",
+      "event_time": "2026-12-21 11:33:14"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 114,
+      "title": "Area 02: deepen December 1–21 daily documents",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/114",
+      "event_time": "2026-12-21 11:33:15"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 115,
+      "title": "Area 03: deepen December 1–21 daily documents",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/115",
+      "event_time": "2026-12-21 11:33:17"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 116,
+      "title": "Area 04: deepen December 1–21 daily documents",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/116",
+      "event_time": "2026-12-21 11:33:18"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 117,
+      "title": "Area 05: deepen December 1–21 daily documents",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/117",
+      "event_time": "2026-12-21 11:33:19"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 118,
+      "title": "research: December 22 five-area evidence and human knowledge increments",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/118",
+      "event_time": "2026-12-22 12:00:19"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 119,
+      "title": "docs: full 22-day research and human-audience quality review",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/119",
+      "event_time": "2026-12-22 12:10:18"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 120,
+      "title": "research: add December 23 five independent evidence and reading sets",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/120",
+      "event_time": "2026-12-23 13:32:39"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 121,
+      "title": "Research: December 24 five-area evidence and independent learning",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/121",
+      "event_time": "2026-12-24 04:34:56"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 122,
+      "title": "Correct Dec 24 GEO owner index and registry cycle linkage",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/122",
+      "event_time": "2026-12-24 04:58:56"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 123,
+      "title": "Research: add bounded page-identity acceptance counterexamples",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/123",
+      "event_time": "2026-12-24 14:34:15"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 124,
+      "title": "Research: December 25 independent five-area evidence and human learning",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/124",
+      "event_time": "2026-12-25 02:55:12"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 125,
+      "title": "Fix GEO classification of empty URL userinfo",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/125",
+      "event_time": "2026-12-25 04:10:50"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 126,
+      "title": "Fix empty userinfo admission in native source identity",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/126",
+      "event_time": "2026-12-25 08:32:33"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 127,
+      "title": "Research: verify cross-run title-vector cache continuity",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/127",
+      "event_time": "2026-12-25 08:36:42"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 128,
+      "title": "Research: December 26 five-area bounded review and link correction",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/128",
+      "event_time": "2026-12-26 01:22:00"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 129,
+      "title": "docs: recover historical CI failure causes and release-link preflight",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/129",
+      "event_time": "2026-12-26 02:32:32"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 130,
+      "title": "docs: close residual historical repository locator errors",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/130",
+      "event_time": "2026-12-26 02:42:59"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 131,
+      "title": "research: deepen December 26 independent research and bilingual knowledge works",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/131",
+      "event_time": "2026-12-26 02:52:48"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 132,
+      "title": "docs: clarify research evidence and independent bilingual knowledge layers",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/132",
+      "event_time": "2026-12-26 08:13:30"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 133,
+      "title": "research: record December 27 evidence-facing five-area increment",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/133",
+      "event_time": "2026-12-26 16:47:18"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 134,
+      "title": "docs: complete December 27 independent bilingual knowledge works",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/134",
+      "event_time": "2026-12-26 16:57:25"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 135,
+      "title": "fix(research): correct pinned Knowhere source blob locator",
+      "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/135",
+      "event_time": "2026-12-27 12:51:43"
+    }
+  ],
+  "referenceRows": [
+    {
+      "kind": "opened_pr",
+      "number": 135,
+      "event_time": "2026-12-27T12:51:43Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 134,
+      "event_time": "2026-12-26T16:57:25Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 133,
+      "event_time": "2026-12-26T16:47:18Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 132,
+      "event_time": "2026-12-26T08:13:30Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 131,
+      "event_time": "2026-12-26T02:52:48Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 130,
+      "event_time": "2026-12-26T02:42:59Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 129,
+      "event_time": "2026-12-26T02:32:32Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 128,
+      "event_time": "2026-12-26T01:22:00Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 127,
+      "event_time": "2026-12-25T08:36:42Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 126,
+      "event_time": "2026-12-25T08:32:33Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 125,
+      "event_time": "2026-12-25T04:10:50Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 124,
+      "event_time": "2026-12-25T02:55:12Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 123,
+      "event_time": "2026-12-24T14:34:15Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 122,
+      "event_time": "2026-12-24T04:58:56Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 121,
+      "event_time": "2026-12-24T04:34:56Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 120,
+      "event_time": "2026-12-23T13:32:39Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 119,
+      "event_time": "2026-12-22T12:10:18Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 118,
+      "event_time": "2026-12-22T12:00:19Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 117,
+      "event_time": "2026-12-21T11:33:19Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 116,
+      "event_time": "2026-12-21T11:33:18Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 115,
+      "event_time": "2026-12-21T11:33:17Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 114,
+      "event_time": "2026-12-21T11:33:15Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 113,
+      "event_time": "2026-12-21T11:33:14Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 112,
+      "event_time": "2026-12-21T07:24:50Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 111,
+      "event_time": "2026-12-21T06:59:44Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 110,
+      "event_time": "2026-12-21T04:03:58Z"
+    },
+    {
+      "kind": "opened_pr",
+      "number": 109,
+      "event_time": "2026-12-21T03:21:33Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 135,
+      "event_time": "2026-12-27T12:52:36Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 134,
+      "event_time": "2026-12-26T16:58:13Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 133,
+      "event_time": "2026-12-26T16:48:46Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 132,
+      "event_time": "2026-12-26T08:14:35Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 131,
+      "event_time": "2026-12-26T02:53:40Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 130,
+      "event_time": "2026-12-26T02:43:55Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 129,
+      "event_time": "2026-12-26T02:33:27Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 128,
+      "event_time": "2026-12-26T01:23:51Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 127,
+      "event_time": "2026-12-25T08:38:19Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 126,
+      "event_time": "2026-12-25T08:33:50Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 125,
+      "event_time": "2026-12-25T04:36:45Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 124,
+      "event_time": "2026-12-25T02:56:02Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 123,
+      "event_time": "2026-12-24T14:35:34Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 122,
+      "event_time": "2026-12-24T04:59:42Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 121,
+      "event_time": "2026-12-24T04:35:44Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 120,
+      "event_time": "2026-12-23T13:33:43Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 119,
+      "event_time": "2026-12-22T12:10:56Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 118,
+      "event_time": "2026-12-22T12:01:00Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 117,
+      "event_time": "2026-12-22T03:16:04Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 116,
+      "event_time": "2026-12-22T03:15:30Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 115,
+      "event_time": "2026-12-22T03:14:35Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 114,
+      "event_time": "2026-12-22T03:13:36Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 113,
+      "event_time": "2026-12-22T03:13:03Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 112,
+      "event_time": "2026-12-21T09:17:23Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 111,
+      "event_time": "2026-12-21T07:00:28Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 110,
+      "event_time": "2026-12-21T04:04:33Z"
+    },
+    {
+      "kind": "merged_pr",
+      "number": 109,
+      "event_time": "2026-12-21T03:22:15Z"
+    }
+  ],
+  "priorEvidence": {
+    "window": {
+      "from": "2026-12-14",
+      "to": "2026-12-21",
+      "fromUtc": "2026-12-13T16:00:00.000Z",
+      "toUtc": "2026-12-20T16:00:00.000Z",
+      "timezone": "Asia/Shanghai"
+    },
+    "status": "OPEN_TIME_DIFFERENCE",
+    "cells": [
+      {
+        "kind": "opened_pr",
+        "a": 27,
+        "b": 27,
+        "avaOnly": [],
+        "restOnly": [],
+        "timeMismatch": [
+          94
+        ],
+        "matched": [
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108
+        ]
+      },
+      {
+        "kind": "merged_pr",
+        "a": 27,
+        "b": 27,
+        "avaOnly": [],
+        "restOnly": [],
+        "timeMismatch": [],
+        "matched": [
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108
+        ]
+      },
+      {
+        "kind": "closed_unmerged_pr",
+        "a": 0,
+        "b": 0,
+        "avaOnly": [],
+        "restOnly": [],
+        "timeMismatch": [],
+        "matched": []
+      },
+      {
+        "kind": "opened_issue",
+        "a": 0,
+        "b": 0,
+        "avaOnly": [],
+        "restOnly": [],
+        "timeMismatch": [],
+        "matched": []
+      },
+      {
+        "kind": "closed_issue",
+        "a": 0,
+        "b": 0,
+        "avaOnly": [],
+        "restOnly": [],
+        "timeMismatch": [],
+        "matched": []
+      }
+    ],
+    "sql": "SELECT 'opened_pr' AS kind, number, title, html_url, created_at AS event_time FROM pull_requests WHERE created_at >= TIMESTAMP '2026-12-13 16:00:00' AND created_at < TIMESTAMP '2026-12-20 16:00:00'\nUNION ALL SELECT 'merged_pr',number,title,html_url,merged_at FROM pull_requests WHERE merged_at >= TIMESTAMP '2026-12-13 16:00:00' AND merged_at < TIMESTAMP '2026-12-20 16:00:00'\nUNION ALL SELECT 'closed_unmerged_pr',number,title,html_url,closed_at FROM pull_requests WHERE merged_at IS NULL AND closed_at >= TIMESTAMP '2026-12-13 16:00:00' AND closed_at < TIMESTAMP '2026-12-20 16:00:00'\nUNION ALL SELECT 'opened_issue',number,title,html_url,created_at FROM issues WHERE created_at >= TIMESTAMP '2026-12-13 16:00:00' AND created_at < TIMESTAMP '2026-12-20 16:00:00'\nUNION ALL SELECT 'closed_issue',number,title,html_url,closed_at FROM issues WHERE closed_at >= TIMESTAMP '2026-12-13 16:00:00' AND closed_at < TIMESTAMP '2026-12-20 16:00:00'\nUNION ALL SELECT 'open_pr',number,title,html_url,created_at FROM pull_requests WHERE state='open'\nUNION ALL SELECT 'open_issue',number,title,html_url,created_at FROM issues WHERE state='open'\nUNION ALL SELECT 'unassigned_issue',number,title,html_url,created_at FROM issues WHERE state='open' AND array_length(assignees)=0\nORDER BY kind,event_time,number\n",
+    "rows": [
+      {
+        "kind": "merged_pr",
+        "number": 82,
+        "title": "December 14 five-area research and human knowledge",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/82",
+        "event_time": "2026-12-14 09:39:31"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 83,
+        "title": "Deepen December 14 five-area research and human knowledge",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/83",
+        "event_time": "2026-12-14 10:56:45"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 84,
+        "title": "Deepen five-area research with disk replay and evidence readback",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/84",
+        "event_time": "2026-12-14 11:17:33"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 85,
+        "title": "Add December 15 five-area research and human knowledge",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/85",
+        "event_time": "2026-12-15 03:29:44"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 86,
+        "title": "Reconcile five-area archive and cycle navigation through December 15",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/86",
+        "event_time": "2026-12-15 14:23:55"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 87,
+        "title": "Correct the retrieval-pilot decision order with an exhaustive synthetic contrast",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/87",
+        "event_time": "2026-12-15 14:44:53"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 88,
+        "title": "fix(discovery): require active, unique route metadata",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/88",
+        "event_time": "2026-12-16 05:54:23"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 89,
+        "title": "Research: December 16 evidence and applications across five areas",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/89",
+        "event_time": "2026-12-16 05:57:27"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 90,
+        "title": "docs: reconcile the December 16 archive index and maintained prose",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/90",
+        "event_time": "2026-12-17 05:14:15"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 91,
+        "title": "Research: verify retrieval and distribution boundaries on December 17",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/91",
+        "event_time": "2026-12-17 06:17:15"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 92,
+        "title": "Research: complete December 17 evidence and human guides across five areas",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/92",
+        "event_time": "2026-12-17 06:22:37"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 93,
+        "title": "Docs: complete human reading routes and align worked bilingual examples",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/93",
+        "event_time": "2026-12-17 06:30:53"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 94,
+        "title": "Docs: fix reader walkthrough paths and replay prerequisites",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/94",
+        "event_time": "2026-12-17 06:34:13"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 95,
+        "title": "Docs: expand all 119 human readings and exercises in Chinese and English",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/95",
+        "event_time": "2026-12-17 06:40:53"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 96,
+        "title": "Docs: deepen December 17 for both human and research readers",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/96",
+        "event_time": "2026-12-17 06:49:41"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 97,
+        "title": "Docs: close priority reader and historical replay gaps from the 17-day audit",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/97",
+        "event_time": "2026-12-17 06:55:21"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 98,
+        "title": "Docs: complete the human and research entry paths for all 17 days",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/98",
+        "event_time": "2026-12-17 07:00:49"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 99,
+        "title": "docs: distinguish source ZIP rebuild from full-checkout verification",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/99",
+        "event_time": "2026-12-18 03:19:18"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 100,
+        "title": "research: add December 18 evidence and reader guides across five areas",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/100",
+        "event_time": "2026-12-18 03:22:05"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 101,
+        "title": "docs: align the December 18 human and Bot reading depth",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/101",
+        "event_time": "2026-12-18 03:31:06"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 102,
+        "title": "docs: align three maintained Chinese paragraph endings",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/102",
+        "event_time": "2026-12-18 11:41:40"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 103,
+        "title": "research: archive December 19 five-area evidence",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/103",
+        "event_time": "2026-12-19 11:20:46"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 104,
+        "title": "research: archive Dec 20 five-area evidence as of cutoff",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/104",
+        "event_time": "2026-12-20 02:26:35"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 105,
+        "title": "docs: align existing Knowhere reader and evidence entry points",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/105",
+        "event_time": "2026-12-20 02:36:43"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 106,
+        "title": "docs: reconcile two audience layers across the December 1–20 archive",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/106",
+        "event_time": "2026-12-20 03:07:18"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 107,
+        "title": "test: guard adapter input identity and card projection separately",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/107",
+        "event_time": "2026-12-20 03:14:31"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 108,
+        "title": "research: admit original native and independent public data inventories",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/108",
+        "event_time": "2026-12-20 03:26:46"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 82,
+        "title": "December 14 five-area research and human knowledge",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/82",
+        "event_time": "2026-12-14 09:23:17"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 83,
+        "title": "Deepen December 14 five-area research and human knowledge",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/83",
+        "event_time": "2026-12-14 10:55:54"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 84,
+        "title": "Deepen five-area research with disk replay and evidence readback",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/84",
+        "event_time": "2026-12-14 11:16:17"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 85,
+        "title": "Add December 15 five-area research and human knowledge",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/85",
+        "event_time": "2026-12-15 03:29:10"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 86,
+        "title": "Reconcile five-area archive and cycle navigation through December 15",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/86",
+        "event_time": "2026-12-15 14:23:14"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 87,
+        "title": "Correct the retrieval-pilot decision order with an exhaustive synthetic contrast",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/87",
+        "event_time": "2026-12-15 14:44:04"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 88,
+        "title": "fix(discovery): require active, unique route metadata",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/88",
+        "event_time": "2026-12-16 05:53:43"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 89,
+        "title": "Research: December 16 evidence and applications across five areas",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/89",
+        "event_time": "2026-12-16 05:55:56"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 90,
+        "title": "docs: reconcile the December 16 archive index and maintained prose",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/90",
+        "event_time": "2026-12-17 05:13:36"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 91,
+        "title": "Research: verify retrieval and distribution boundaries on December 17",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/91",
+        "event_time": "2026-12-17 06:16:31"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 92,
+        "title": "Research: complete December 17 evidence and human guides across five areas",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/92",
+        "event_time": "2026-12-17 06:21:50"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 93,
+        "title": "Docs: complete human reading routes and align worked bilingual examples",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/93",
+        "event_time": "2026-12-17 06:30:21"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 94,
+        "title": "Docs: fix reader walkthrough paths and replay prerequisites",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/94",
+        "event_time": "2026-12-17 06:33:49"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 95,
+        "title": "Docs: expand all 119 human readings and exercises in Chinese and English",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/95",
+        "event_time": "2026-12-17 06:40:27"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 96,
+        "title": "Docs: deepen December 17 for both human and research readers",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/96",
+        "event_time": "2026-12-17 06:49:11"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 97,
+        "title": "Docs: close priority reader and historical replay gaps from the 17-day audit",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/97",
+        "event_time": "2026-12-17 06:54:53"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 98,
+        "title": "Docs: complete the human and research entry paths for all 17 days",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/98",
+        "event_time": "2026-12-17 07:00:20"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 99,
+        "title": "docs: distinguish source ZIP rebuild from full-checkout verification",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/99",
+        "event_time": "2026-12-18 03:17:46"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 100,
+        "title": "research: add December 18 evidence and reader guides across five areas",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/100",
+        "event_time": "2026-12-18 03:21:29"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 101,
+        "title": "docs: align the December 18 human and Bot reading depth",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/101",
+        "event_time": "2026-12-18 03:30:26"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 102,
+        "title": "docs: align three maintained Chinese paragraph endings",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/102",
+        "event_time": "2026-12-18 11:32:06"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 103,
+        "title": "research: archive December 19 five-area evidence",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/103",
+        "event_time": "2026-12-19 11:19:20"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 104,
+        "title": "research: archive Dec 20 five-area evidence as of cutoff",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/104",
+        "event_time": "2026-12-20 02:02:32"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 105,
+        "title": "docs: align existing Knowhere reader and evidence entry points",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/105",
+        "event_time": "2026-12-20 02:36:00"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 106,
+        "title": "docs: reconcile two audience layers across the December 1–20 archive",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/106",
+        "event_time": "2026-12-20 03:04:30"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 107,
+        "title": "test: guard adapter input identity and card projection separately",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/107",
+        "event_time": "2026-12-20 03:13:41"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 108,
+        "title": "research: admit original native and independent public data inventories",
+        "html_url": "https://github.com/lostlight530/assets-knowwhere/pull/108",
+        "event_time": "2026-12-20 03:25:53"
+      }
+    ],
+    "referenceRows": [
+      {
+        "kind": "opened_pr",
+        "number": 108,
+        "event_time": "2026-12-20T03:25:53Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 107,
+        "event_time": "2026-12-20T03:13:41Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 106,
+        "event_time": "2026-12-20T03:04:30Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 105,
+        "event_time": "2026-12-20T02:36:00Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 104,
+        "event_time": "2026-12-20T02:02:32Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 103,
+        "event_time": "2026-12-19T11:19:20Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 102,
+        "event_time": "2026-12-18T11:32:06Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 101,
+        "event_time": "2026-12-18T03:30:26Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 100,
+        "event_time": "2026-12-18T03:21:29Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 99,
+        "event_time": "2026-12-18T03:17:46Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 98,
+        "event_time": "2026-12-17T07:00:20Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 97,
+        "event_time": "2026-12-17T06:54:53Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 96,
+        "event_time": "2026-12-17T06:49:11Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 95,
+        "event_time": "2026-12-17T06:40:27Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 94,
+        "event_time": "2026-12-17T06:33:48Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 93,
+        "event_time": "2026-12-17T06:30:21Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 92,
+        "event_time": "2026-12-17T06:21:50Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 91,
+        "event_time": "2026-12-17T06:16:31Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 90,
+        "event_time": "2026-12-17T05:13:36Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 89,
+        "event_time": "2026-12-16T05:55:56Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 88,
+        "event_time": "2026-12-16T05:53:43Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 87,
+        "event_time": "2026-12-15T14:44:04Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 86,
+        "event_time": "2026-12-15T14:23:14Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 85,
+        "event_time": "2026-12-15T03:29:10Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 84,
+        "event_time": "2026-12-14T11:16:17Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 83,
+        "event_time": "2026-12-14T10:55:54Z"
+      },
+      {
+        "kind": "opened_pr",
+        "number": 82,
+        "event_time": "2026-12-14T09:23:17Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 108,
+        "event_time": "2026-12-20T03:26:46Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 107,
+        "event_time": "2026-12-20T03:14:31Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 106,
+        "event_time": "2026-12-20T03:07:18Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 105,
+        "event_time": "2026-12-20T02:36:43Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 104,
+        "event_time": "2026-12-20T02:26:35Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 103,
+        "event_time": "2026-12-19T11:20:46Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 102,
+        "event_time": "2026-12-18T11:41:40Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 101,
+        "event_time": "2026-12-18T03:31:06Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 100,
+        "event_time": "2026-12-18T03:22:05Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 99,
+        "event_time": "2026-12-18T03:19:18Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 98,
+        "event_time": "2026-12-17T07:00:49Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 97,
+        "event_time": "2026-12-17T06:55:21Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 96,
+        "event_time": "2026-12-17T06:49:41Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 95,
+        "event_time": "2026-12-17T06:40:53Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 94,
+        "event_time": "2026-12-17T06:34:13Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 93,
+        "event_time": "2026-12-17T06:30:53Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 92,
+        "event_time": "2026-12-17T06:22:37Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 91,
+        "event_time": "2026-12-17T06:17:15Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 90,
+        "event_time": "2026-12-17T05:14:15Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 89,
+        "event_time": "2026-12-16T05:57:27Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 88,
+        "event_time": "2026-12-16T05:54:23Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 87,
+        "event_time": "2026-12-15T14:44:53Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 86,
+        "event_time": "2026-12-15T14:23:55Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 85,
+        "event_time": "2026-12-15T03:29:44Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 84,
+        "event_time": "2026-12-14T11:17:33Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 83,
+        "event_time": "2026-12-14T10:56:45Z"
+      },
+      {
+        "kind": "merged_pr",
+        "number": 82,
+        "event_time": "2026-12-14T09:39:31Z"
+      }
+    ]
+  },
+  "qualifications": "公开 PR/Issue 对象字段，不包含完整历史状态转换和组织内部活动"
+}
