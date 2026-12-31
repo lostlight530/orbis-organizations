@@ -9,7 +9,7 @@ Both A1 and A2 study observable software repository state and delivery, rather t
 | A1 — Orbis self-repository | [A-001](observations/A-001.md), [A-002](observations/A-002.md), [A-003](observations/A-003.md), [A-004](observations/A-004.md), [A-005](observations/A-005.md), [A-006](observations/A-006.md), [A-011](observations/A-011.md) | Repository identity, delivery, path and tree comparison, publication and run visibility |
 | A2 — Historical queue/lifecycle series | [A-007](observations/A-007.md), [A-008](observations/A-008.md), [A-009](observations/A-009.md), [A-010](observations/A-010.md) | Assets Knowhere and Ling Cookbook, open membership, lifecycle fields and recency in original declared windows |
 | A2 — W53 fixed-source series | [A-012](observations/A-012.md), [A-013](observations/A-013.md), [A-014](observations/A-014.md) | AgentScope separate source series; Assets continuing series; independent fixed source identities, rename-aware path comparison |
-| A2 — Periodic report evidence | [First archived weekly run](weekly-reports/2026-11-30/README.md), [W51 bounded comparison](weekly-reports/2026-12-14/README.md), [W52 native delivery](weekly-reports/2026-12-21/README.md) | Closed calendar window, sample entry date, observed activity and separate queue state; actual provider-run receipts |
+| A2 — Periodic report evidence | [First archived weekly run](weekly-reports/2026-11-30/README.md), [W51 bounded comparison](weekly-reports/2026-12-14/README.md), [W52 native delivery](weekly-reports/2026-12-21/README.md) · [W52 original report](weekly-reports/2026-12-21/WEEKLY.md) | Closed calendar window, sample entry date, observed activity and separate queue state; actual provider-run receipts |
 
 ## Cohort continuity and formal versus special research | 样本延续与特殊研究
 
@@ -20,7 +20,7 @@ Both A1 and A2 study observable software repository state and delivery, rather t
 
 [Special research](../../special-research/README.md) preserves question-led observations outside the periodic series. The AVA study is a separate problem-led A2 inquiry, not the W52/W53 sample or a new formal reporting cadence. The [weekly generator](../../tools/repository-weekly/README.md) is a research instrument; a native W52 self-diagnostic for Orbis is not a substitute for the original cohort's weekly run.
 
-## Latest fixed readback | 最新固定续查
+## Fixed readback chronology | 固定续查时间线
 
 At the partial December 30 16:35–16:37 Shanghai acquisition, [A-011](observations/A-011.md) read 70 matching merged PR identities for Orbis, and [A-014](observations/A-014.md) reconciled AgentScope's unchanged fixed source and Assets' net fixed-tree comparison. The December 31 partial continuation reads 72 merged self-repository identities and two additional Assets commits (10 net modified existing paths), while AgentScope's fixed source remains unchanged. Those records own their exact evidence; this index is navigation, not another observation or an annual/weekly closure.
 
@@ -31,3 +31,7 @@ At the partial December 30 16:35–16:37 Shanghai acquisition, [A-011](observati
 ### December 31 midday continuation | 12月31日午间续查
 
 At the independently dated 13:00 Shanghai connector read, [A-011](observations/A-011.md) retains 73 matching merged Orbis PR identities and an exact four-document delivery readback. [A-014](observations/A-014.md) holds 37 unique net changed paths for Assets (21 additions, 16 revisions) and unchanged AgentScope fixed source. Use the evidence records for exact commit identities; the sample and incomplete reporting window remain unchanged.
+
+### December 31 13:17 readback | 12月31日全仓复核时点
+
+[A-011](observations/A-011.md) now records 74 public merged PR identities at its fixed prepublication cutoff, with #74 candidate/delivery Tree equality. [A-014](observations/A-014.md) records the subsequent Assets #151 comparison (799 unchanged path stock, two revised paths) and unchanged AgentScope fixed identity. Prior cutoffs and the open W53 reporting window retain their original scope.
