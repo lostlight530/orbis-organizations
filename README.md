@@ -132,6 +132,7 @@ The snapshots compare repository states at fixed revisions. The archived weekly 
 - [B-018 — Bounded response recovery and separate native readback | 有界响应恢复与原生回读](research/track-b/runtime-episodes/B-018.md)
 - [B-019 — Structured evidence projection and persisted handoff | 结构化证据投影与持久交付](research/track-b/runtime-episodes/B-019.md)
 - [B-020 — Dated self-audit and environment-scoped verification | 日期化自审与隔离环境核验](research/track-b/runtime-episodes/B-020.md)
+- [B-021 — Calendar handoff and durable delivery | 跨年目录接续与持久交付](research/track-b/runtime-episodes/B-021.md)
 - [C-001 — First public-surface registration | 第一次公开面登记](research/track-b/cases/C-001.md)
 - [C-002 — Second registration and fixed-source recheck | 第二次登记与固定证据复核](research/track-b/cases/C-002.md)
 - [C-003 — Separate reviewer and fixed-evidence reconciliation | 第二执行者对固定证据的复核](research/track-b/cases/C-003.md)
