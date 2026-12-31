@@ -35,3 +35,7 @@ At the independently dated 13:00 Shanghai connector read, [A-011](observations/A
 ### December 31 13:17 readback | 12月31日全仓复核时点
 
 [A-011](observations/A-011.md) now records 74 public merged PR identities at its fixed prepublication cutoff, with #74 candidate/delivery Tree equality. [A-014](observations/A-014.md) records the subsequent Assets #151 comparison (799 unchanged path stock, two revised paths) and unchanged AgentScope fixed identity. Prior cutoffs and the open W53 reporting window retain their original scope.
+
+### December 31 16:33 readback | 12月31日年末当日续查
+
+[A-011](observations/A-011.md) records 75 matching merged Orbis PR identities at the bounded prepublication cut and #75 exact delivery identity, including restoration of six original W52 artifact members. [A-014](observations/A-014.md) records Assets #152 (799 unchanged path stock, three revised paths), unchanged AgentScope fixed source and the separate AVA read. A later Assets main/latest-release retrieval returned 404; the earlier verifiable snapshot remains the last independently observed state, not the later current state. The existing periodic workflow remains weekly; W53 is not a closed window at this read. No monthly workflow migration or new report execution is recorded here. The original [W52 report and evidence](weekly-reports/2026-12-21/README.md) remain bound to their own run and historical cohort.
