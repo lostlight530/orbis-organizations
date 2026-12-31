@@ -20,6 +20,12 @@ Both A1 and A2 study observable software repository state and delivery, rather t
 
 [Special research](../../special-research/README.md) preserves question-led observations outside the periodic series. The AVA study is a separate problem-led A2 inquiry, not the W52/W53 sample or a new formal reporting cadence. The [weekly generator](../../tools/repository-weekly/README.md) is a research instrument; a native W52 self-diagnostic for Orbis is not a substitute for the original cohort's weekly run.
 
+## 2027 record continuity | 2027 年目录接续
+
+Keep `observations/A-NNN.md` and `weekly-reports/YYYY-MM-DD/` as their existing owning paths. The latter uses the reporting window's start date, not the publication date; do not move or rewrite archived 2026 reports, receipts, samples or observation IDs. W53 starts 2026-12-28 and ends 2027-01-04 00:00 Asia/Shanghai (exclusive), so its actual report belongs to `weekly-reports/2026-12-28/` when acquired and accepted. A year boundary does not close the window or justify a duplicate W53 record. The next fully 2027 weekly window starts 2027-01-04 under the current weekly contract. Preserve the established cohort and sample lineage; any cadence change requires its own explicit contract and implementation change before execution.
+
+中文：2027 年沿用固定截面标识及报告窗口起始日期路径，跨年 W53 不拆分、不补造结果；新记录在实际观测或报告完成后建立，旧样本及回执不迁移，目录交接不触发任何周期任务
+
 ## Fixed readback chronology | 固定续查时间线
 
 At the partial December 30 16:35–16:37 Shanghai acquisition, [A-011](observations/A-011.md) read 70 matching merged PR identities for Orbis, and [A-014](observations/A-014.md) reconciled AgentScope's unchanged fixed source and Assets' net fixed-tree comparison. The December 31 partial continuation reads 72 merged self-repository identities and two additional Assets commits (10 net modified existing paths), while AgentScope's fixed source remains unchanged. Those records own their exact evidence; this index is navigation, not another observation or an annual/weekly closure.
