@@ -7,6 +7,45 @@
 - 交付证据：使用者提供的归档中可对应 1 份主会话、14 份分仓会话、14 份分仓报告及最终总报告；原始记录中的任务窗口与最终交付一致，归档清单已逐项校验；这些材料仅用于确认观察主体、过程与产物关系，不作为全部仓库主张的独立复现证据
 - 边界：只收录本次外部观察报告，不公开会话、运行日志、工具配置或内部运行机制研究；原文所述读取、覆盖和未核验项仍属该观察者的报告口径，未重新执行十四仓任务
 
+
+## 固定源码链接与交付证据对账
+
+从用户提供的原始会话归档重新建立分仓任务、命令回执与总报告之间的关联，不重新执行观察任务，也不将内部运行日志公开
+
+| 对账对象 | 实际核验 |
+| --- | ---: |
+| 分仓会话与仓库身份 | 14/14 |
+| 分仓报告与总报告中的固定 revision | 14/14 一致 |
+| 总报告引用的代表性固定源码路径 | 71/71 对应本仓分仓会话实际读取回执 |
+| REST 文件路径与固定版本关联 | 66/71 |
+| GraphQL 固定版本文本查询关联 | 5/71 |
+
+匹配单位为 `仓库 + 固定 revision + 文件路径`，核对同一分仓会话中的读取命令、退出状态及非空返回，代表文件不以报告中出现链接即视为已读取
+
+| 仓库 | 固定路径回执 / 报告引用 | 读取路径 |
+| --- | ---: | --- |
+| welcome-to-github | 5/5 | REST |
+| zero-entropy-lab | 5/5 | GraphQL |
+| Axiom-0 | 5/5 | REST |
+| reflective-continuum | 5/5 | REST |
+| agent-foundations | 5/5 | REST |
+| auto-doc-engine | 5/5 | REST |
+| epistemic-pipeline | 5/5 | REST |
+| sci-render-kit | 5/5 | REST |
+| china-agentic-observatory | 5/5 | REST |
+| agentic-frontier-observatory | 5/5 | REST |
+| research-software-identity-audit | 5/5 | REST |
+| life-science-ecosystem-lab | 5/5 | REST |
+| assets-knowwhere | 5/5 | REST |
+| orbis-organizations | 6/6 | REST |
+
+例如 Zero 的 Cortex、状态转换合同、生命周期守卫与 Ballast 方法均对应同一固定 revision 的 GraphQL 文本查询回执；Orbis 的研究范围、A/B 导航、周报运行器、证据重放及周报 workflow 对应六个固定文件读取回执，说明报告并非只依据仓库首页生成
+
+对原报告十四行的库存数字复算为 17,250 个树条目、15,054 个 Blob 路径与 128 个 Release；这些是固定截点的库存量，不能据此认定全文逐字审查、历史事件完整采集或测试已运行
+
+本次证据对账确立了报告代表性来源与分仓执行之间的关系，不替代对每项技术判断的独立复现或科研验收；原始会话、ZIP、工具配置及运行统计全部留在私有证据层
+
+
 ---
 
 ## 读取口径
