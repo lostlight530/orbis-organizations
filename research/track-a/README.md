@@ -27,3 +27,7 @@ At the partial December 30 16:35–16:37 Shanghai acquisition, [A-011](observati
 中文：A1研究自身仓库，A2研究其他公开仓库；同一维护方的独立仓库不归入A1；静态源码、开放存量、区间活动、最新字段与发布版本分别判断，旧样本不回填、新样本不拼接，特殊专题不改变周期系列；B轨仍以实际发生的Orbis Agent任务及可验证效果为对象，不以跨轨引用代替关系证据
 
 [Repository index](../../README.md) · [Track B](../track-b/README.md)
+
+### December 31 midday continuation | 12月31日午间续查
+
+At the independently dated 13:00 Shanghai connector read, [A-011](observations/A-011.md) retains 73 matching merged Orbis PR identities and an exact four-document delivery readback. [A-014](observations/A-014.md) holds 37 unique net changed paths for Assets (21 additions, 16 revisions) and unchanged AgentScope fixed source. Use the evidence records for exact commit identities; the sample and incomplete reporting window remain unchanged.
