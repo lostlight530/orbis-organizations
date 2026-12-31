@@ -70,7 +70,9 @@ The same read-only workflow can report on one or two public GitHub repositories.
 - [Founding research snapshot | 创始科研截面](https://github.com/lostlight530/orbis-organizations/releases/tag/research-snapshot-2026-12-10) · [Citation | 引用](CITATION.cff)
 - Archived version DOI: [10.5281/zenodo.25039850](https://doi.org/10.5281/zenodo.25039850); concept DOI: [10.5281/zenodo.25039849](https://doi.org/10.5281/zenodo.25039849)
 
-These identifiers describe the archived founding snapshot and its version family, not the moving main or an unissued year-end release / 上述身份对应创始科研归档及其版本系列，不代表实时主干或尚未发布的收尾版本
+- [December 31 research snapshot | 年末科研归档](https://github.com/lostlight530/orbis-organizations/releases/tag/research-snapshot-2026-12-31) · version DOI [10.5281/zenodo.25827839](https://doi.org/10.5281/zenodo.25827839) · fixed commit [`c48b4fb`](https://github.com/lostlight530/orbis-organizations/commit/c48b4fbf9bf9976295fbea0c0fda7237c5076665)
+
+The [DataCite version record](https://api.datacite.org/dois/10.5281/zenodo.25827839), checked on Shanghai January 1, reports the exact December 31 version and its relation to the same concept DOI; its deposited title still describes the founding snapshot. The founding CFF remains a citation for that original version. Neither version identifies the moving main, and no archive-byte verification or new release is claimed / 两次归档分别保留各自标识，创始 CFF 不追改，版本字段与已登记标题分别如实记录，均不代表实时主干
 
 ## Research records | 研究记录
 
