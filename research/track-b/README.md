@@ -158,3 +158,7 @@ The inventory now includes #74 as a December 31 public delivery, with complete c
 The 75-identity connector inventory includes #75 as a December 31 delivery; see [A-011](../track-a/observations/A-011.md) for exact candidate and delivered tree identities. Its six restored W52 files are earlier provider artifacts, not a newly executed workflow. The latest returned workflow-list subset remains the four previously indexed successful run IDs; no additional primary episode is created by this documentation readback. Twenty registered episode identifiers remain unchanged; independent scientific acceptance is not established.
 
 中文：历史回执恢复、真实运行、交付与独立科研验收分别保有证据，本次不由恢复W52产物增加运行次数
+
+### January 1 identified handoff | 元旦目录接续核验
+
+[B-021](runtime-episodes/B-021.md) records one actually identified Orbis directory-continuity attempt associated with [#78](https://github.com/lostlight530/orbis-organizations/pull/78), with the exact candidate and delivered Tree, scoped authorization, verification and durable readback. The contemporaneous [A-011](../track-a/observations/A-011.md) fixed inventory records 78 public merged PR identities. The public delivery count does not measure Agent runs; the earlier 20 registered episodes retain their evidence and identifiers. There are 21 registered primary local episode identifiers with this record, not a census of total executions. The StepCode external fourteen-repository observation is retained under special research, not treated as a new Orbis B episode
