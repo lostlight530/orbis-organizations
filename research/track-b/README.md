@@ -19,6 +19,10 @@ Choose only applicable records. The three early registration/review cases use bu
 
 三类早期个案及对应协议、观测、证据与权限记录仍按原身份维护；后续独立运行按实际科研价值引用固定对象和回执，不强制补齐一套重复材料
 
+The role table governs updates even when a directory is unchanged for several weeks: protocols change only with a defined research question or method; observations and evidence only with actual acquisition or fixed-source reconciliation; runtime episodes only with an identified attempt; trust/control records only when the relevant authority or intervention is evidenced; cases only when the record chain warrants a bounded finding or documented unresolved outcome. Older bundled evidence is retained in place and is not re-emitted per new episode. The local January 1 inventory is 21 episode files, three case files, three protocol files, three observation files, three evidence bundles and three trust/control files. These counts describe retained record identities, not independently accepted findings or all historical execution.
+
+中文：低频目录依据实际方案、观测、证据、运行、权限与个案触发更新，不按日期填充；21个运行记录和3套早期个案链保留原身份，不能据此推断全史运行或独立验收数量
+
 ## 2027 record continuity | 2027 年目录接续
 
 Retain the six owning directories above, all existing record identifiers and fixed source links in place. A new identified Orbis attempt uses the next applicable record identity only when its actions and outcome are actually supported. Dated continuations may refer to prior evidence without duplicating it or converting historic publication into a new execution. The year boundary creates neither a runtime episode nor an action/acceptance receipt; cross-repository external observation does not expand this track's Orbis-only scope.

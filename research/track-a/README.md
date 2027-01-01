@@ -26,6 +26,10 @@ Keep `observations/A-NNN.md` and `weekly-reports/YYYY-MM-DD/` as their existing 
 
 中文：2027 年沿用固定截面标识及报告窗口起始日期路径，跨年 W53 不拆分、不补造结果；新记录在实际观测或报告完成后建立，旧样本及回执不迁移，目录交接不触发任何周期任务
 
+The retained January 1 directory inventory contains 14 observation files (A-001–A-014) and three archived weekly runs at [November 30](weekly-reports/2026-11-30/README.md), [December 14](weekly-reports/2026-12-14/README.md), and [December 21](weekly-reports/2026-12-21/README.md). Each archive preserves its recorded cohort, tool output and custody; the [root example](../../WEEKLY.md) is an illustrative historical snapshot, not a live report or separate run. No W53 report is recorded by this handoff, and no annual/quarterly research cycle is defined by the weekly contract.
+
+中文：14个截面文件及3个真实归档周报按各自样本、窗口和回执保留，根目录样例不代表当前实采；W53 尚未闭合，不补造年度或季度周期
+
 ## Fixed readback chronology | 固定续查时间线
 
 At the partial December 30 16:35–16:37 Shanghai acquisition, [A-011](observations/A-011.md) read 70 matching merged PR identities for Orbis, and [A-014](observations/A-014.md) reconciled AgentScope's unchanged fixed source and Assets' net fixed-tree comparison. The December 31 partial continuation reads 72 merged self-repository identities and two additional Assets commits (10 net modified existing paths), while AgentScope's fixed source remains unchanged. Those records own their exact evidence; this index is navigation, not another observation or an annual/weekly closure.
