@@ -271,3 +271,22 @@
 - GitHub code search 曾返回 `incomplete_results=true` 或零结果，未把搜索空结果当作引用不存在的证据
 - 最终 API 读数：core `3285/5000`、GraphQL `4975/5000`、search `30/30`，未触及限额
 - 临时工具输出已清理，当前工位仍只有原有 `AGENTS.md`，本轮未修改任何文件
+
+## 2027-01-01 双受众阅读与固定截面复用｜Audience and snapshot reuse
+
+面向人类读者，阅读本文前部的范围及固定源码对账，再进入各仓职责和整体关系解读；表中库存量用于理解原报告的固定截面，不用于评价产品或研究规模
+
+For research tools and data programs, the same already published repository rows are available as structured projections. Neither the observation nor the original evidence was re-acquired on January 1.
+
+| 形式 / Format | 内容与适用读取方式 |
+| --- | --- |
+| 本文 Markdown | 原观察报告、固定源码及证据边界 |
+| [JSONL 固定截面](2026-12-31-repository-snapshot.jsonl) | 14条仓库对象，包含固定版本、库存与原报告所选来源核验计数 |
+| [CSV 库存与覆盖](2026-12-31-repository-snapshot.csv) | 适合离线表格、SQL 和程序复算 |
+| [JSON Schema](2026-12-31-repository-snapshot.schema.json) | 每条结构化记录的字段约束 |
+
+可复算的公开不变量为14个仓库、17250个树条目、15054个 Blob 路径、128个报告所列 Release 和71/71个所选来源关系；66个报告所列 REST 来源与5个 GraphQL 来源分别保留，不将读取方式、库存量或来源匹配量当作运行测试或独立科研验收
+
+新增的结构化表达仅由上方已公开的两张表构成，evidence_status 为 HISTORICAL_PUBLIC_PROJECTION，不是原始运行日志或新采集证据，不新增任何未公开的产品信息、用量、配置、内部记录或会话内容
+
+2027-01-01 公开投影复算：分别以仓库固定 AVA 4.0.7 的 CSV 与 JSONL 本地读取方式执行同一条汇总 SQL，均得到14、17250、15054、128、71五个对应计数；独立 Python 核对14条记录字段及 Schema 一致；本轮分析阶段无模型调用，拦截的网络请求尝试为0，仅对上文已公开数字进行离线复算

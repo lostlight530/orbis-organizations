@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "2027-01-01-ava-2026-source-records",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id",
+    "project",
+    "role",
+    "source_date",
+    "revision",
+    "source_url",
+    "subject",
+    "observation_zh",
+    "observation_en",
+    "evidence_boundary"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project": {
+      "type": "string",
+      "minLength": 1
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "pre_window_context",
+        "annual_source",
+        "release_fixed_source",
+        "unreleased_head",
+        "context_annual",
+        "context_snapshot"
+      ]
+    },
+    "source_date": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date"
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "source_url": {
+      "type": "string",
+      "minLength": 1,
+      "format": "uri"
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observation_zh": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observation_en": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_boundary": {
+      "type": "string",
+      "enum": [
+        "SOURCE_INSPECTION_ONLY",
+        "EXISTING_SELECTED_CODE_NO_ANNUAL_CHANGE_CLAIM"
+      ]
+    }
+  }
+}

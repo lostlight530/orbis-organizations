@@ -70,3 +70,33 @@ A retrospective review does not create a second original execution. It neither c
 Task coordination is useful when it preserves a verifiable route from a delegated action to a claim, not merely when it collects polished outputs. For future read-only investigations the same small acceptance rule can be applied at delivery time, with source acquisition, interpretation and later review kept separate. This case demonstrates feasibility for the selected evidence relationships only; it does not establish a general reliability rate or an evaluation of any product.
 
 本专题确立的是一项有界的交付核验实践：先确认证据身份与取得关系，再判断文本主张及验收条件，避免把协作规模、产物数量或流程完成状态直接等同于科研质量
+
+## Reusing the acceptance rule | 双受众与离线复用
+
+Human readers can use the evidence relationship table when deciding whether to accept a delegated research delivery. Machine consumers can test the narrow rule's decision boundaries using a deliberately synthetic fixture set, without access to the private evidence of the real case.
+
+- [JSONL illustrative fixtures](2027-01-01-delivery-rule-fixtures.jsonl) — eight artificial cases covering identity, lineage, missing, unsuccessful and empty responses
+- [CSV decision table](2027-01-01-delivery-rule-fixtures.csv) — the same artificial cases for spreadsheet or query-based inspection; `null` means no returned-content observation in the missing-response example
+- [JSON Schema](2027-01-01-delivery-rule-fixtures.schema.json) — structural contract for illustrative records, not a schema of any actual runtime trace
+
+These data are **SYNTHETIC_ILLUSTRATION**, not redacted records of the original execution. Their outcome labels express the expected result of the rule; they expose neither actual source identifiers nor details of the original workload. In particular, a missing receipt and an unsuccessful receipt both remain unresolved for acquisition, but are different input states.
+
+A reference implementation of the decision rule for these public fixtures is:
+
+```python
+def decision(row):
+    if not row["in_worker_report"]:
+        return "UNRESOLVED_REPORT_LINEAGE"
+    identity = all(row[field] for field in (
+        "attributable", "same_subject", "same_revision", "same_path"
+    ))
+    if not identity or row["receipt_state"] != "SUCCESS" or row["nonempty"] is not True:
+        return "UNRESOLVED_ACQUISITION"
+    return "SUPPORTED_SOURCE_ACQUISITION"
+```
+
+人类可以通过本文理解交付边界，程序可以使用明确标为合成的测试数据检验判定规则，两个表达不把私有案例重新发布，也不由合成数据产生新的实际运行发现
+
+On January 1, both public fixture formats were actually evaluated with the same local SQL decision rule, and all eight artificial cases matched the expected outcome in both representations. Schema and field-by-field correspondence were also checked in Python. This verification tests the published illustrative rule, not any private executing system or its underlying evidence. No hosted inference was invoked.
+
+本轮合成样例8/8符合预期，两种公开格式的规则输出一致，只验证本文公开判定方法，不回推任何私有运行结果
