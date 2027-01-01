@@ -166,3 +166,12 @@ The 75-identity connector inventory includes #75 as a December 31 delivery; see 
 ### January 1 identified handoff | 元旦目录接续核验
 
 [B-021](runtime-episodes/B-021.md) records one actually identified Orbis directory-continuity attempt associated with [#78](https://github.com/lostlight530/orbis-organizations/pull/78), with the exact candidate and delivered Tree, scoped authorization, verification and durable readback. The contemporaneous [A-011](../track-a/observations/A-011.md) fixed inventory records 78 public merged PR identities. The public delivery count does not measure Agent runs; the earlier 20 registered episodes retain their evidence and identifiers. There are 21 registered primary local episode identifiers with this record, not a census of total executions. The StepCode external fourteen-repository observation is retained under special research, not treated as a new Orbis B episode
+
+
+### January 1 evening public readback | 元旦晚间公开交付续查
+
+At `2027-01-01T13:25:30.471Z`–`13:25:31.592Z` UTC, 85 merged public PR identities were reconciled in [A-011](../track-a/observations/A-011.md). #78–85 were created and merged January 1 Shanghai; B-021 and the 20 earlier primary episode identifiers remain unchanged. The #84 separate [B-method special study](../../special-research/2027-01-01-read-only-delivery-provenance.md) does not register a new primary episode.
+
+The latest returned native weekly receipt remains manual [52694872152](https://github.com/lostlight530/orbis-organizations/actions/runs/52694872152), December 30, Job `163080164577`, 10 successful steps; provider metadata identifies Artifact `18217865684` (`orbis-weekly`, 6,766 bytes, not expired at the January 1 read). This is metadata readback rather than a new ZIP-byte download or workflow invocation. No new primary runtime episode or independent scientific acceptance is established, and W53 remains open.
+
+中文：85项公开交付、21个既有主运行事件身份和既有原生周报回执分别计量，新增专题不自动产生运行记录，不提前关闭W53
