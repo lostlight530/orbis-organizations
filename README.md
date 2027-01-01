@@ -6,6 +6,18 @@ Orbis Organizations studies software ecosystem evolution and how agents trace an
 
 Orbis Organizations 独立研究软件生态演化，以及 Agent 如何在仓库工作流中追溯并核验自身行动与结果，仅在可核验证据支持时连接两条主线
 
+![Independent Track A software evolution and Track B agent execution provenance, with optional evidence-governed cross-track linkage](docs/overview.svg)
+
+**Choose a research track / 选择研究入口**
+
+- [Track A / 软件生态演化](research/track-a/README.md) — A1 self-repository and A2 cross-repository observations · [Weekly brief / 周报](WEEKLY.md)
+- [Track B / Agent 执行溯源](research/track-b/README.md) — identified runtime episodes and cases in Orbis · [Evidence replay / 离线复算](tools/evidence-replay/README.md)
+- [Special research / 独立专题](special-research/README.md) — question-led studies outside periodic reporting
+
+The dotted paths denote an optional evidence gate, not an observed relationship or a data flow between the tracks. [Architecture — English](docs/architecture.en.md) · [研究架构 — 简体中文](docs/architecture.zh-CN.md)
+
+虚线只表示满足具体对象、关系、时间范围与可核验证据时的可选关联条件，不表示已观察到跨轨关系或两轨互为依赖
+
 ## Start with your task | 按任务开始
 
 | If you want to… / 如果你想… | Start here / 从这里开始 |
