@@ -1,0 +1,9 @@
+fixture_id,kind,description,in_worker_report,attributable,same_subject,same_revision,same_path,receipt_state,nonempty,expected
+T01,SYNTHETIC_ILLUSTRATION,matching source and receipt,true,true,true,true,true,SUCCESS,true,SUPPORTED_SOURCE_ACQUISITION
+T02,SYNTHETIC_ILLUSTRATION,different revision,true,true,true,false,true,SUCCESS,true,UNRESOLVED_ACQUISITION
+T03,SYNTHETIC_ILLUSTRATION,worker report does not contain reference,false,true,true,true,true,SUCCESS,true,UNRESOLVED_REPORT_LINEAGE
+T04,SYNTHETIC_ILLUSTRATION,no retained receipt,true,false,true,true,true,MISSING,null,UNRESOLVED_ACQUISITION
+T05,SYNTHETIC_ILLUSTRATION,different source subject,true,true,false,true,true,SUCCESS,true,UNRESOLVED_ACQUISITION
+T06,SYNTHETIC_ILLUSTRATION,different exact path,true,true,true,true,false,SUCCESS,true,UNRESOLVED_ACQUISITION
+T07,SYNTHETIC_ILLUSTRATION,empty successful response,true,true,true,true,true,SUCCESS,false,UNRESOLVED_ACQUISITION
+T08,SYNTHETIC_ILLUSTRATION,unsuccessful receipt,true,true,true,true,true,UNSUCCESSFUL,true,UNRESOLVED_ACQUISITION

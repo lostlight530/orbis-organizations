@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "2027-01-01-delivery-rule-fixtures",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "fixture_id",
+    "kind",
+    "description",
+    "in_worker_report",
+    "attributable",
+    "same_subject",
+    "same_revision",
+    "same_path",
+    "receipt_state",
+    "nonempty",
+    "expected"
+  ],
+  "properties": {
+    "fixture_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "SYNTHETIC_ILLUSTRATION"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "in_worker_report": {
+      "type": "boolean"
+    },
+    "attributable": {
+      "type": "boolean"
+    },
+    "same_subject": {
+      "type": "boolean"
+    },
+    "same_revision": {
+      "type": "boolean"
+    },
+    "same_path": {
+      "type": "boolean"
+    },
+    "receipt_state": {
+      "type": "string",
+      "enum": [
+        "SUCCESS",
+        "MISSING",
+        "UNSUCCESSFUL"
+      ]
+    },
+    "nonempty": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "expected": {
+      "type": "string",
+      "enum": [
+        "SUPPORTED_SOURCE_ACQUISITION",
+        "UNRESOLVED_REPORT_LINEAGE",
+        "UNRESOLVED_ACQUISITION"
+      ]
+    }
+  }
+}

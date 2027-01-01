@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "2026-12-31-repository-snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id",
+    "repository",
+    "revision",
+    "source_url",
+    "tree_entries",
+    "blob_paths",
+    "reported_releases",
+    "selected_references",
+    "matched_references",
+    "reported_route",
+    "evidence_status"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repository": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "source_url": {
+      "type": "string",
+      "minLength": 1,
+      "format": "uri"
+    },
+    "tree_entries": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "blob_paths": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "reported_releases": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "selected_references": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "matched_references": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "reported_route": {
+      "type": "string",
+      "enum": [
+        "REST",
+        "GraphQL"
+      ]
+    },
+    "evidence_status": {
+      "type": "string",
+      "enum": [
+        "HISTORICAL_PUBLIC_PROJECTION"
+      ]
+    }
+  }
+}
