@@ -32,6 +32,8 @@ Agent actions, state transitions, self-checks and independently verifiable effec
 
 当前仅以 Orbis 自身仓库作为 B 轨研究场域，观察实际在本仓行动或复核的 Agent，区分单次运行、跨次演化、状态变化、自我核验及可独立查证的结果
 
+For the January 1 documentation handoff, the [A-track record inventory and weekly archive boundaries](research/track-a/README.md#2027-record-continuity--2027-年目录接续) and [B-track owning directory map](research/track-b/README.md#research-field-and-record-roles--研究场域与记录职责) distinguish current operational paths from dated examples and historical evidence. See the retained A-011 and A-014 source readbacks and B-021 episode for the actual prior handoff; navigation does not create a new observation or episode.
+
 ## Architecture | 研究架构
 
 - [Architecture — English](docs/architecture.en.md)
