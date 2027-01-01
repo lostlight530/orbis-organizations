@@ -1,16 +1,18 @@
 # AntV AVA 2026｜AI 数据分析实践与新质生产力：国内外开源源码观察
 
-**Research focus:** [AntV AVA](https://github.com/antvis/AVA) · Track A2 · 2026-01-01 to 2027-01-01 (exclusive, Asia/Shanghai) · retrospective source inspection on 2027-01-01
+**研究路线：** Track A2 · [AntV AVA](https://github.com/antvis/AVA) · 2026-01-01 至 2027-01-01（不含，Asia/Shanghai） · 2027-01-01 固定源码回顾
 
-本专题以 AVA 为主要研究对象，以国内外同期具备数据分析执行能力的少量开源软件为背景参照，观察 AI 如何参与数据获取、计算、分析及成果交付，不对项目进行竞争排名，不将软件架构设计或宣传功能当作已落地的实现
+[第一人称零基础导读](2027-01-01-ava-2026-source-observation-reader.md) · [机器可读专题清单](audience-manifest.json)
 
-## 摘要｜给研究者与实际使用者
+## 研究问题与摘要
 
-AVA 在 2026 年的变化并非单纯增加一次模型调用，而是将自然语言参与的分析逐步转化为可执行查询、多来源数据处理、可复用的分析方法和带来源的报告交付
+我在 2026 年 12 月的真实数据分析与开源周报实践中接触了 AVA，年度回顾想进一步理解：已有数据处理和图表能力怎样通过实际源码演进，成为可复用的分析工作与可核对的交付结果？
 
-本研究从实际 Git 固定截面读取代码、源码中的 SQL 模板、执行入口及测试定义，不以下载量、模型参数、宣传内容或架构复杂度推断生产力
+以 AVA 为主体，按数据取得、确定性计算、分析方法与证据交付追踪 2026 年实际 Git 变更，观察固定源码和测试定义，并用 DB-GPT、Vanna、PandasAI 的同期实现作同类型参照
 
-**English abstract:** This retrospective follows AVA's implemented data-analysis work throughout 2026: source access, executable queries, semantic descriptions, reusable statistical methods, chart generation and evidence-linked report delivery. DB-GPT, Vanna and PandasAI provide bounded contemporaneous context, not a competitive benchmark. The new-quality productive-forces lens is operationalized through observable data-work capability, potential reduction of repeated analytical labor, and the quality of evidence available for decision-making. Source capabilities are not measurements of economic productivity, deployment or adoption.
+从可见实现来看，AVA 的关键变化是数据源与查询执行逐步成为独立能力，方法开始以可执行 SQL 及指导材料积累，查询结果开始关联证据与报告；新质生产力在这里对应数据要素利用、重复分析劳动复用与决策证据质量三个有待测量的工作维度，源码观察建立的是具体的软件能力及其变化
+
+**English abstract:** This retrospective follows AVA's implemented data-analysis work throughout 2026: source access, executable queries, semantic descriptions, reusable statistical methods, chart generation and evidence-linked report delivery. DB-GPT, Vanna and PandasAI provide contemporaneous, task-scoped context. The new-quality productive-forces lens motivates observable questions about data utilization, analytical labor reuse and evidence available for decision-making. The study records source capability and prospective measurement questions; economic and deployment outcomes require their own observations.
 
 ## 一、年度起点：2025 年末已有能力，不虚构 2025 年新增
 
@@ -22,7 +24,7 @@ AVA 在 2026 年的变化并非单纯增加一次模型调用，而是将自然�
 - [Insight 执行源码](https://github.com/antvis/AVA/tree/41a168b8fbfa1544177d6bdc24be786b00a0d6f0/packages/ava/src/insight)
 - [叙事文本生成](https://github.com/antvis/AVA/blob/41a168b8fbfa1544177d6bdc24be786b00a0d6f0/packages/ava/src/ntv/generate/generateTextSpec.ts)
 
-这些是已有技术积累，不计为 2026 年的新代码变化；公开 Git 历史也不能证明不存在任何未公开的 2025 年工作
+这部分作为窗口前的既有技术积累，2025 年公开可达历史中的提交空缺单独留存
 
 ## 二、2026 年 AVA 的实际任务变化
 
@@ -43,21 +45,21 @@ AVA 在 2026 年的变化并非单纯增加一次模型调用，而是将自然�
 
 ### 例一：经营分析不是生成一个看起来正确的数字
 
-[投入产出效率 SQL](https://github.com/antvis/AVA/blob/v4.0.9/skills/ava/references/methods/opportunity/input-output-efficiency.md) 对同一货币与归因周期下的分组数据计算回报，共有收入、支出及其他成本；其他成本未知时仍可在条件满足时保留 ROAS，但将利润及 ROI 留空
+[投入产出效率 SQL](https://github.com/antvis/AVA/blob/38adb4e31a60069c1a1f6d501742c5b22735187f/skills/ava/references/methods/opportunity/input-output-efficiency.md) 对同一货币与归因周期下的分组数据计算回报，共有收入、支出及其他成本；其他成本未知时仍可在条件满足时保留 ROAS，但将利润及 ROI 留空
 
-[变化贡献 SQL](https://github.com/antvis/AVA/blob/v4.0.9/skills/ava/references/methods/contribution/change-contribution.md) 对两个不重叠时间段的可加总量分组求差，并通过总量对账约束解释，净变化为零时不能随意计算贡献份额
+[变化贡献 SQL](https://github.com/antvis/AVA/blob/38adb4e31a60069c1a1f6d501742c5b22735187f/skills/ava/references/methods/contribution/change-contribution.md) 对两个不重叠时间段的可加总量分组求差，并通过总量对账约束解释，净变化为零时不能随意计算贡献份额
 
 这两个具体实现对应经营复盘、预算利用和数据分析的实际工作，但源代码存在不代表某个企业已经采用或者实现了确定的成本节约
 
 ### 例二：业务数据与科研数据进入同一可计算工作
 
-[来源配置](https://github.com/antvis/AVA/blob/v4.0.9/src/contracts/source/index.ts) 的21种配置包含本地 CSV、JSON、Excel、Parquet、企业数据库、在线协作数据及公开软件开发活动等类型，类型定义与实际加载器必须对应检查，不将其当作21个已验证生产环境
+[来源配置](https://github.com/antvis/AVA/blob/38adb4e31a60069c1a1f6d501742c5b22735187f/src/contracts/source/index.ts) 的21种配置包含本地 CSV、JSON、Excel、Parquet、企业数据库、在线协作数据及公开软件开发活动等类型，类型定义与实际加载器必须对应检查，不将其当作21个已验证生产环境
 
-[AVA 查询入口](https://github.com/antvis/AVA/blob/v4.0.9/src/ava.ts) 将自然语言翻译、确定性查询和图表输出分别提供为可调用操作，因此科研使用者也可以选择自己编写 SQL，而不依赖模型来决定每一个数值
+[AVA 查询入口](https://github.com/antvis/AVA/blob/38adb4e31a60069c1a1f6d501742c5b22735187f/src/ava.ts) 将自然语言翻译、确定性查询和图表输出分别提供为可调用操作，因此科研使用者也可以选择自己编写 SQL，而不依赖模型来决定每一个数值
 
 ### 例三：分析结果需要交付证据，而非只有一个图表
 
-[报告证据脚本](https://github.com/antvis/AVA/blob/v4.0.9/skills/ava/scripts/evidence.mjs) 保存 SQL、数据集标识、可选来源及快照标识、结果与查询时间，并建立内容关联的查询 ID；后续依据查询记录解析报告主张及截断等状态
+[报告证据脚本](https://github.com/antvis/AVA/blob/38adb4e31a60069c1a1f6d501742c5b22735187f/skills/ava/scripts/evidence.mjs) 保存 SQL、数据集标识、可选来源及快照标识、结果与查询时间，并建立内容关联的查询 ID；后续依据查询记录解析报告主张及截断等状态
 
 末端新增的 [队列随访测试定义](https://github.com/antvis/AVA/blob/01b29fec18088d3774f644b009300bffbbf2cd1f/__tests__/skill-outcomes.test.ts) 明确区分完整随访、零结果及未完成随访，不将缺乏完整观察期的结果强行计算为零；测试源码说明设计了哪些可检验条件，本轮没有重新执行这些上游测试
 
@@ -72,7 +74,7 @@ AVA 在 2026 年的变化并非单纯增加一次模型调用，而是将自然�
 | [Vanna](https://github.com/vanna-ai/vanna)（国际开源项目） | [SQL 执行与 DataFrame / CSV](https://github.com/vanna-ai/vanna/blob/365d0617c1a4567ffee1b19b40c27feb4206bfcf/src/vanna/tools/run_sql.py)、[Plotly 可视化](https://github.com/vanna-ai/vanna/blob/365d0617c1a4567ffee1b19b40c27feb4206bfcf/src/vanna/tools/visualize_data.py) | 2026-02-02固定截面；2025-11-20至该截面所选两工具文件无变化，不写为当年新增 |
 | [PandasAI](https://github.com/sinaptik-ai/pandas-ai)（国际开源项目） | [生成并执行分析代码、SQL调用](https://github.com/sinaptik-ai/pandas-ai/blob/bbbb771d31062d81f6fa19bafb40620d5cbe48f4/pandasai/agent/base.py)、[图表结果保存](https://github.com/sinaptik-ai/pandas-ai/blob/bbbb771d31062d81f6fa19bafb40620d5cbe48f4/pandasai/core/response/chart.py) | 2025-10-28已有能力，克隆时所读主线无2026新增提交，仅作同期既存技术背景 |
 
-这些项目各自服务不同任务，对照的意义是观察数据分析工作中已出现的共同可执行实践，而不是把不同范围的软件排列成竞争榜单
+这些参照说明了共同的实际任务：把数据送入可执行分析，再将结果交给使用者；各项目的实现范围和观察截面不同
 
 ## 四、AI 与新质生产力：从源码到可检验的研究问题
 
@@ -84,20 +86,22 @@ AVA 在 2026 年的变化并非单纯增加一次模型调用，而是将自然�
 
 面向新质生产力的研究不应将 AI 的存在直接写成劳动生产率提升，真正值得进一步研究的是数据获取、分析计算及科研交付能否在保持正确性与完整性的条件下减少重复劳动、扩大可用数据范围并形成可复核成果
 
-本专题只建立源码能够支持的能力观察和未来测量问题，不产生企业应用、宏观经济效益、实际劳动替代率或因果结论
+上述三类指标是后续研究问题，企业应用与经济效益的测量需要另行取得真实使用数据
 
-## 五、双受众与离线复用｜Human and machine audiences
+## 五、阅读、证据与复算
 
-自然语言研究叙事面向人类研究者、数据工作者和使用自然语言的 AI，机器不必从每段叙述猜测时间和证据身份
+| 读者 | 从哪里开始 | 能取得什么 |
+| --- | --- | --- |
+| 零基础、实际使用者 | [第一人称导读](2027-01-01-ava-2026-source-observation-reader.md) | 气旋资料分析、仓库周报及年度源码演进的自然叙述 |
+| 研究者 | 本文第一至四节及固定源码链接 | 研究问题、时间截面、源代码任务变化、同类参照与测量问题 |
+| Agent | 本文 + [JSONL](2027-01-01-ava-2026-source-records.jsonl) | 按 `record_id` 识别记录，将 `revision`、`source_url`、`role` 与 `evidence_boundary` 连同原文语境使用 |
+| Crawler | [专题清单](audience-manifest.json) 中本专题 ID | 明确研究正文、入门文章、数据、Schema、Git blob 身份与记录粒度 |
+| 脚本与离线 SQL | [CSV](2027-01-01-ava-2026-source-records.csv) · [JSONL](2027-01-01-ava-2026-source-records.jsonl) · [JSON Schema](2027-01-01-ava-2026-source-records.schema.json) | 解析20条同源记录，逐条校验字段并按项目、角色汇总 |
 
-- [源码观察记录 JSONL](2027-01-01-ava-2026-source-records.jsonl)：固定项目、时间、源码链接、研究角色及实际观察和限制
-- [源码时间与证据投影 CSV](2027-01-01-ava-2026-source-records.csv)：同一批记录的平面表格，可按阶段与项目查询
-- [记录结构 JSON Schema](2027-01-01-ava-2026-source-records.schema.json)：字段与类别约束，不评价主张真值
+记录分为窗口前基线、年度源码、固定发布源码、末端未发布源码、同期年度变更及既存参照六种角色，`source_date` 对应记录中的源码或截面日期；版本发布时间与 Git 提交时间分别理解
 
-CSV 与 JSONL 共同来自本文观察，不是不同运行证据或新的实验样本，日期标签指源提交日或研究窗口边界，版本归属与发布日期分别处理；使用者可用 Python、SQL、表格工具或 AVA 处理公开结构化材料；来源链接是观察依据，未独立重复运行上游产品，也不要求模型或外部服务凭据才能阅读记录
+2027-01-01 的原有离线复用使用 Orbis 固定的 AVA 4.0.7 分别加载 CSV 和 JSONL，经相同 SQL 按 project、role 汇总得到一致结果：20 条记录，AVA 16 条（含1条窗口前基线），国内外参照4条；Python 逐字段对账与 JSON Schema 校验通过；查询阶段拦截 HTTP 入口，网络请求尝试为0，未调用模型
 
-2027-01-01 实际离线复用：在仓库固定 AVA 4.0.7 依赖下分别加载 CSV 和 JSONL，用相同 SQL 按 project、role 汇总，两个结果完全相同，共20条记录，其中 AVA 16条（包括1条窗口前基线），国内外背景参照4条；Python 对每条记录与 CSV 字段逐项核对并通过 JSON Schema 校验；本轮查询阶段拦截 HTTP 入口，网络请求尝试为0，不调用模型；这是公开材料的格式复用验证，不是对任何上游产品的新运行实验
+进一步了解我的真实 SDK 使用和数据来源失败恢复研究，可直接阅读这份独立保管的 [12月实证专报](2026-12-30-ava-failure-provenance.md)，年度源码观察与十二月运行实验各自保留时间、方法和证据
 
-本轮是公开固定源码的只读回顾，不是 2026 年 12 月具体 SDK 失败溯源实验的重跑或替代；原有 [12月实证专报](2026-12-30-ava-failure-provenance.md) 保留自身时间、实验对象及验收口径
-
-**归属：** Track A2 的独立问题驱动专题，不改变 Orbis 定期样本、研究轨道或任务数量
+**归属：** Track A2 的独立问题驱动专题，2027-01-01 阅读分层为原专题的表达整理，原20条记录保持不变

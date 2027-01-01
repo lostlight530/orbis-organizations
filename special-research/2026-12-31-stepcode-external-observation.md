@@ -1,5 +1,13 @@
 # StepCode 桌面版 × Step-5-Preview：Agent 集群随机实战｜十四仓只读观察 | 2026-12-31
 
+## 2027-01-01 分受众入口 | Audience navigation
+
+- 零基础：[让另一套 Agent 重新看一遍我的十四个仓库](2026-12-31-stepcode-external-observation-reader.md)
+- 研究者：本文固定源码链接、十四仓基准、整体关系及覆盖范围构成原始观察入口
+- Agent：[JSONL](2026-12-31-repository-snapshot.jsonl) 按 `record_id`、`revision`、`source_url` 与原观察者正文保持对应
+- 爬虫：[专题清单](audience-manifest.json) 定位各形式、文件身份与历史投影性质
+- 脚本：[CSV](2026-12-31-repository-snapshot.csv) 与 JSONL 为同一十四仓截面，[JSON Schema](2026-12-31-repository-snapshot.schema.json) 约束记录字段
+
 - 专题类型：A 轨固定版本截面，含 Orbis 自身与其他十三仓，非周期样本，不新增常规 A1/A2 编号或 B 轨运行记录
 - 观察者：StepCode 桌面版（模型 `step-5-preview`），1 个主 Agent 与 14 个分仓子 Agent；独立于日常仓库维护任务
 - 随机实战：指临时发起的实际只读任务，不是随机对照实验、模型评测或预先设计的压力测试
