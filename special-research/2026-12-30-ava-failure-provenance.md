@@ -1,5 +1,13 @@
 # AntV AVA 2026-12 月度观察与 SDK 边界实证专报
 
+## 2027-01-01 分受众入口 | Audience navigation
+
+- 零基础：[从一份统计周报看数据为什么需要核验](2026-12-30-ava-failure-provenance-reader.md)
+- 研究者：本文第2节、第4至5节、第8节分别提供固定源码、实测、修正和复核范围
+- Agent：[JSONL证据](2026-12-30-ava-evidence.jsonl) 结合 `report_section`、`status`、`qualification` 与正文阅读，`source_url` 定位公开依据
+- 爬虫：[专题清单](audience-manifest.json) 按专题 ID 发现正文、读物及数据文件
+- 脚本：[JSON Schema](2026-12-30-ava-evidence.schema.json) 校验8条证据；[CSV](2026-12-30-ava-metrics.csv) 31条数值按 `record_id` 对接 JSONL 的 `id`
+
 **研究对象：** [antvis/AVA](https://github.com/antvis/AVA)（外部开源项目）　|　**科研路线：** Track A2（软件生态演化）　|　**类型：** 特殊研究
 
 **观察区间：** 2026年12月1日至12月30日（北京时间）；生态观察集实际截止12月30日12:20，后续实验与运行回执分别注明实际发生时间，不表示12月自然月已经结算

@@ -1,0 +1,425 @@
+{
+  "kind": "orbis_special_research_audience_manifest",
+  "updated": "2027-01-01",
+  "language": "zh-CN and English as provided in connected records",
+  "base_directory": "special-research/",
+  "path_resolution": "All relative paths resolve from this manifest's containing directory; original_research.baseline_revision pins the original source before this editorial update; files[].git_blob_sha identifies unchanged structured data.",
+  "scope": "Presentation and navigation of four existing special studies. Original acquisition dates and data roles retained.",
+  "studies": [
+    {
+      "study_id": "2027-01-01-ava-2026-source-observation",
+      "track": "A2",
+      "original_study_date": "2027-01-01",
+      "original_research": {
+        "path": "2027-01-01-ava-2026-source-observation.md",
+        "baseline_revision": "7e1f6e59821704700db5e8a8df6e39f233fef7ab",
+        "baseline_git_blob_sha": "2e0032bec4afbebd166024bb1a2682b3f90479b8"
+      },
+      "audience_entrypoints": {
+        "first_person_beginner": {
+          "path": "2027-01-01-ava-2026-source-observation-reader.md",
+          "language": "zh-CN"
+        },
+        "researcher": {
+          "path": "2027-01-01-ava-2026-source-observation.md",
+          "sections": [
+            "年度起点",
+            "2026 年 AVA 的实际任务变化",
+            "国内外同期同类实践",
+            "AI 与新质生产力"
+          ]
+        },
+        "agent": {
+          "context_path": "2027-01-01-ava-2026-source-observation.md",
+          "structured_paths": [
+            "2027-01-01-ava-2026-source-records.jsonl",
+            "2027-01-01-ava-2026-source-records.csv"
+          ],
+          "usage": "Use revision and source_url with role and evidence_boundary; source observations, not execution receipts."
+        },
+        "crawler": {
+          "discovery_path": "audience-manifest.json",
+          "relative_to": "special-research/",
+          "identity_field": "study_id"
+        },
+        "script": {
+          "data_paths": [
+            "2027-01-01-ava-2026-source-records.jsonl",
+            "2027-01-01-ava-2026-source-records.csv"
+          ],
+          "schema_paths": [
+            "2027-01-01-ava-2026-source-records.schema.json"
+          ]
+        }
+      },
+      "record_meaning": {
+        "unit": "one selected source observation",
+        "project_counts": {
+          "antvis/AVA": 16,
+          "eosphoros-ai/DB-GPT": 2,
+          "vanna-ai/vanna": 1,
+          "sinaptik-ai/pandas-ai": 1
+        },
+        "role_counts": {
+          "pre_window_context": 2,
+          "annual_source": 11,
+          "release_fixed_source": 3,
+          "unreleased_head": 1,
+          "context_annual": 2,
+          "context_snapshot": 1
+        },
+        "distribution": {
+          "SOURCE_INSPECTION_ONLY": 18,
+          "EXISTING_SELECTED_CODE_NO_ANNUAL_CHANGE_CLAIM": 2
+        },
+        "window": {
+          "start": "2026-01-01",
+          "end_exclusive": "2027-01-01",
+          "timezone": "Asia/Shanghai"
+        }
+      },
+      "files": [
+        {
+          "path": "2027-01-01-ava-2026-source-records.jsonl",
+          "format": "jsonl",
+          "role": "source_observation",
+          "rows": 20,
+          "record_key": [
+            "record_id"
+          ],
+          "git_blob_sha": "9f043638c26b432e1017258462419acd77061046",
+          "source_fields": [
+            "revision",
+            "source_url"
+          ],
+          "schema_path": "2027-01-01-ava-2026-source-records.schema.json"
+        },
+        {
+          "path": "2027-01-01-ava-2026-source-records.csv",
+          "format": "csv",
+          "role": "flat_projection_of_jsonl",
+          "rows": 20,
+          "record_key": [
+            "record_id"
+          ],
+          "git_blob_sha": "73ebdd28e84fd5278b30c41006afdb793179b123"
+        },
+        {
+          "path": "2027-01-01-ava-2026-source-records.schema.json",
+          "format": "json-schema",
+          "role": "per_record_validation",
+          "git_blob_sha": "6a09a6dcf8077fc160447c817bf959e2cde97b52"
+        }
+      ]
+    },
+    {
+      "study_id": "2026-12-30-ava-failure-provenance",
+      "track": "A2",
+      "original_study_date": "2026-12-30",
+      "original_research": {
+        "path": "2026-12-30-ava-failure-provenance.md",
+        "baseline_revision": "7e1f6e59821704700db5e8a8df6e39f233fef7ab",
+        "baseline_git_blob_sha": "98b2f50d9430da07107eb658ce3831db1eec9502"
+      },
+      "audience_entrypoints": {
+        "first_person_beginner": {
+          "path": "2026-12-30-ava-failure-provenance-reader.md",
+          "language": "zh-CN"
+        },
+        "researcher": {
+          "path": "2026-12-30-ava-failure-provenance.md",
+          "sections": [
+            "实际版本验证与插件集成",
+            "跨环境失败溯源实验",
+            "Windows 实网观察、实际修正与原生验证",
+            "公开复核与结论"
+          ]
+        },
+        "agent": {
+          "context_path": "2026-12-30-ava-failure-provenance.md",
+          "structured_paths": [
+            "2026-12-30-ava-evidence.jsonl",
+            "2026-12-30-ava-metrics.csv"
+          ],
+          "usage": "Read report_section, status and qualification, then source_url when present. Metrics join to evidence.id; a null URL supplies no direct public source link."
+        },
+        "crawler": {
+          "discovery_path": "audience-manifest.json",
+          "relative_to": "special-research/",
+          "identity_field": "study_id"
+        },
+        "script": {
+          "data_paths": [
+            "2026-12-30-ava-evidence.jsonl",
+            "2026-12-30-ava-metrics.csv"
+          ],
+          "schema_paths": [
+            "2026-12-30-ava-evidence.schema.json"
+          ]
+        }
+      },
+      "record_meaning": {
+        "unit": "eight selected evidence records and 31 metric rows from their nested metrics",
+        "status_counts": {
+          "REPORTED": 1,
+          "MATCH": 3,
+          "PARTIAL": 3,
+          "RECORDED": 1
+        },
+        "source_url_null": 3,
+        "window": {
+          "start": "2026-12-01",
+          "ecology_cutoff": "2026-12-30T12:20:00+08:00",
+          "timezone": "Asia/Shanghai",
+          "later_execution_clocks": "as individually stated in the report"
+        }
+      },
+      "files": [
+        {
+          "path": "2026-12-30-ava-evidence.jsonl",
+          "format": "jsonl",
+          "role": "bounded_public_evidence_summary",
+          "rows": 8,
+          "record_key": [
+            "id"
+          ],
+          "git_blob_sha": "ea951d8ab60fad0c10a43b12a646fc0ba1137d1c",
+          "source_fields": [
+            "source_url",
+            "report_section"
+          ],
+          "schema_path": "2026-12-30-ava-evidence.schema.json"
+        },
+        {
+          "path": "2026-12-30-ava-metrics.csv",
+          "format": "csv",
+          "role": "numeric_projection_of_nested_metrics",
+          "rows": 31,
+          "record_key": [
+            "record_id",
+            "metric"
+          ],
+          "git_blob_sha": "e8d8b6b43278be142d906f8de51b6b0fb045465d",
+          "join": {
+            "record_id": "2026-12-30-ava-evidence.jsonl#id"
+          },
+          "projection": {
+            "source": "2026-12-30-ava-evidence.jsonl",
+            "expand": "metrics[]",
+            "mapping": {
+              "record_id": "id",
+              "metric": "metrics[].name",
+              "value": "metrics[].value",
+              "unit": "metrics[].unit"
+            },
+            "csv_null_encoding": {
+              "sdk_scope": "empty string"
+            }
+          }
+        },
+        {
+          "path": "2026-12-30-ava-evidence.schema.json",
+          "format": "json-schema",
+          "role": "per_evidence_record_validation",
+          "git_blob_sha": "f31db71d5b1e1d0ecc65dae1954681b401eac131"
+        }
+      ]
+    },
+    {
+      "study_id": "2026-12-31-stepcode-external-observation",
+      "track": "A",
+      "original_study_date": "2026-12-31",
+      "original_research": {
+        "path": "2026-12-31-stepcode-external-observation.md",
+        "baseline_revision": "7e1f6e59821704700db5e8a8df6e39f233fef7ab",
+        "baseline_git_blob_sha": "52ad9e9d52a5e4518135e4923ade01981d211174"
+      },
+      "audience_entrypoints": {
+        "first_person_beginner": {
+          "path": "2026-12-31-stepcode-external-observation-reader.md",
+          "language": "zh-CN"
+        },
+        "researcher": {
+          "path": "2026-12-31-stepcode-external-observation.md",
+          "sections": [
+            "固定源码链接与交付证据对账",
+            "十四仓基准",
+            "整体关系解读",
+            "覆盖与未核验项"
+          ]
+        },
+        "agent": {
+          "context_path": "2026-12-31-stepcode-external-observation.md",
+          "structured_paths": [
+            "2026-12-31-repository-snapshot.jsonl",
+            "2026-12-31-repository-snapshot.csv"
+          ],
+          "usage": "SNAP identifiers describe repository inventory rows, not Agent runs or RS research sample identities. Preserve the external observer attribution and original reported scope."
+        },
+        "crawler": {
+          "discovery_path": "audience-manifest.json",
+          "relative_to": "special-research/",
+          "identity_field": "study_id"
+        },
+        "script": {
+          "data_paths": [
+            "2026-12-31-repository-snapshot.jsonl",
+            "2026-12-31-repository-snapshot.csv"
+          ],
+          "schema_paths": [
+            "2026-12-31-repository-snapshot.schema.json"
+          ]
+        }
+      },
+      "record_meaning": {
+        "unit": "one repository inventory row from the external observer's historical report",
+        "observation_window": {
+          "start": "2026-12-31T22:36:09+08:00",
+          "end": "2026-12-31T23:15:51+08:00"
+        },
+        "counts": {
+          "tree_entries": 17250,
+          "blob_paths": 15054,
+          "reported_releases": 128,
+          "selected_references": 71,
+          "matched_references": 71,
+          "matched_rest_references": 66,
+          "matched_graphql_references": 5
+        },
+        "evidence_status": "HISTORICAL_PUBLIC_PROJECTION"
+      },
+      "files": [
+        {
+          "path": "2026-12-31-repository-snapshot.jsonl",
+          "format": "jsonl",
+          "role": "historical_public_projection",
+          "rows": 14,
+          "record_key": [
+            "record_id"
+          ],
+          "git_blob_sha": "70078871ed7f4ea0acc366d5956b38aed01130b7",
+          "source_fields": [
+            "revision",
+            "source_url"
+          ],
+          "schema_path": "2026-12-31-repository-snapshot.schema.json"
+        },
+        {
+          "path": "2026-12-31-repository-snapshot.csv",
+          "format": "csv",
+          "role": "flat_projection_of_jsonl",
+          "rows": 14,
+          "record_key": [
+            "record_id"
+          ],
+          "git_blob_sha": "64018cddb2e03f80dd77e293321206410600877c"
+        },
+        {
+          "path": "2026-12-31-repository-snapshot.schema.json",
+          "format": "json-schema",
+          "role": "per_record_validation",
+          "git_blob_sha": "ba7c4c8b2fcfa5c1a0322180ea94703a5aae124a"
+        }
+      ]
+    },
+    {
+      "study_id": "2027-01-01-read-only-delivery-provenance",
+      "track": "B method special study",
+      "original_study_date": "2027-01-01",
+      "original_research": {
+        "path": "2027-01-01-read-only-delivery-provenance.md",
+        "baseline_revision": "7e1f6e59821704700db5e8a8df6e39f233fef7ab",
+        "baseline_git_blob_sha": "fad2bde8853b7fa68d57fd3607952579a29aa17b"
+      },
+      "audience_entrypoints": {
+        "first_person_beginner": {
+          "path": "2027-01-01-read-only-delivery-provenance-reader.md",
+          "language": "zh-CN"
+        },
+        "researcher": {
+          "path": "2027-01-01-read-only-delivery-provenance.md",
+          "sections": [
+            "Evidence relationship",
+            "Review procedure and result",
+            "Reusing the acceptance rule"
+          ]
+        },
+        "agent": {
+          "context_path": "2027-01-01-read-only-delivery-provenance.md",
+          "structured_paths": [
+            "2027-01-01-delivery-rule-fixtures.jsonl",
+            "2027-01-01-delivery-rule-fixtures.csv"
+          ],
+          "usage": "Use the report for actual bounded review scope and the synthetic fixture data for rule checks. The private case and the public B-021 example are distinct."
+        },
+        "crawler": {
+          "discovery_path": "audience-manifest.json",
+          "relative_to": "special-research/",
+          "identity_field": "study_id"
+        },
+        "script": {
+          "data_paths": [
+            "2027-01-01-delivery-rule-fixtures.jsonl",
+            "2027-01-01-delivery-rule-fixtures.csv"
+          ],
+          "schema_paths": [
+            "2027-01-01-delivery-rule-fixtures.schema.json"
+          ]
+        }
+      },
+      "record_meaning": {
+        "unit": "one synthetic rule illustration, separate from the bounded retrospective case",
+        "fixture_kind": "SYNTHETIC_ILLUSTRATION",
+        "expected_counts": {
+          "SUPPORTED_SOURCE_ACQUISITION": 1,
+          "UNRESOLVED_REPORT_LINEAGE": 1,
+          "UNRESOLVED_ACQUISITION": 6
+        },
+        "related_public_example": {
+          "path": "../research/track-b/runtime-episodes/B-021.md",
+          "pr_url": "https://github.com/lostlight530/orbis-organizations/pull/78",
+          "relationship": "separate publicly traceable delivery example"
+        }
+      },
+      "files": [
+        {
+          "path": "2027-01-01-delivery-rule-fixtures.jsonl",
+          "format": "jsonl",
+          "role": "synthetic_rule_fixture",
+          "rows": 8,
+          "record_key": [
+            "fixture_id"
+          ],
+          "git_blob_sha": "ad139239f84828545e7967b54bd9ef64a2ce0f70",
+          "schema_path": "2027-01-01-delivery-rule-fixtures.schema.json"
+        },
+        {
+          "path": "2027-01-01-delivery-rule-fixtures.csv",
+          "format": "csv",
+          "role": "flat_projection_of_synthetic_fixtures",
+          "rows": 8,
+          "record_key": [
+            "fixture_id"
+          ],
+          "git_blob_sha": "b127fb3977cd9f1720695db770955d5242a8622e",
+          "projection": {
+            "source": "2027-01-01-delivery-rule-fixtures.jsonl",
+            "csv_null_encoding": {
+              "nonempty": "null"
+            },
+            "csv_boolean_encoding": [
+              "true",
+              "false"
+            ]
+          }
+        },
+        {
+          "path": "2027-01-01-delivery-rule-fixtures.schema.json",
+          "format": "json-schema",
+          "role": "per_fixture_validation",
+          "git_blob_sha": "3bddc729d672cd56f83e1086dfd6116d5b3d4784"
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,13 @@
 # Verifying delivery provenance in delegated read-only research | 多智能体只读科研的交付溯源与证据一致性
 
+## 2027-01-01 分受众入口 | Audience navigation
+
+- 零基础：[从一句“已经查过”说起](2027-01-01-read-only-delivery-provenance-reader.md)
+- 研究者：本文原有 Evidence relationship、Review procedure and result 及 Preservation and disclosure 三节承载材料关系和复核范围
+- Agent：先阅读正文对来源与回执的对应规则，再使用 [JSONL合成样例](2027-01-01-delivery-rule-fixtures.jsonl) 中的 `fixture_id` 与 `expected` 理解判定条件
+- 爬虫：[专题清单](audience-manifest.json) 区分真实事后研究与独立合成数据
+- 脚本：[CSV](2027-01-01-delivery-rule-fixtures.csv) 和 JSONL 是同一8条规则样例，[JSON Schema](2027-01-01-delivery-rule-fixtures.schema.json) 用于逐条校验
+
 Research review: 2027-01-01 (Asia/Shanghai) · Special research applying Track B methodology · Bounded retrospective case
 
 ## From a report to an attributable result | 从报告到可归属的结果
