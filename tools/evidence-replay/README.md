@@ -67,3 +67,7 @@ python -m unittest discover -s tools/evidence-replay/test -p 'test_*.py'
 The suite serves Track A2 when replaying external repository observation evidence and Track A1 when applied to Orbis itself. It is a research tool, not a third research track or a Track B case by default. The weekly production collector stays in [repository-weekly](../repository-weekly/README.md); the optional L2 public-response capture is a separate research-tool entry point and does not modify or replace weekly production. Archived observations and evidence packages retain their original location and identity; L1 does not certify authenticity or upstream collection completeness.
 
 The weekly production tool remained authoritative during the #56 review. This standalone suite preserves the implemented L1 and L2 boundaries without rewriting archived observations. #56 subsequently delivered formal Track A and Track B research records, rather than merging the historical offline-tool proposal into production.
+
+## Package directory map
+
+The package source folder holds [retained weekly replay](src/replay.py), [raw response replay](src/raw_replay.py) and the separately invoked [bounded capture](src/capture_github.py). [Replay tests](test/test_replay.py) and [raw replay tests](test/test_raw_replay.py) use offline synthetic inputs; no test result creates a research record. Keep these implementation directories distinct from retained evidence packages and do not add generated data there.

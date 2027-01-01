@@ -1,0 +1,3 @@
+# Track A archived weekly reports
+
+Existing records: [2026-11-30](2026-11-30/README.md), [2026-12-14](2026-12-14/README.md), [2026-12-21](2026-12-21/README.md). These date paths name the week start; the December 14 directory retains a bounded comparison and later verified native ZIP readback, not the full extracted output inventory. Each owning README describes the retained status, report, and evidence where present. Nested evidence/repository directories contain exact output members, not editable documentation; see each owning archive README for custody. Add the next report only when its actual weekly window and evidence satisfy the [weekly contract](../../../tools/repository-weekly/README.md); no split/duplicate W53 and no fabricated receipt.
