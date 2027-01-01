@@ -58,3 +58,5 @@ At the independently dated 13:00 Shanghai connector read, [A-011](observations/A
 ### January 1 evening continuation | 元旦晚间固定续查
 
 [A-011](observations/A-011.md) retains the 85-identity public inventory and candidate/delivery Tree reconciliation; [A-014](observations/A-014.md) records the continuing pair's separate fixed identities and net path comparison. Earlier readbacks remain historical; no W53 result or new cadence is established.
+
+At the Jan 2 Shanghai bounded read, [A-011](observations/A-011.md) reconciles 88 matching public PR identities and the 162→168 fixed-tree continuation; [A-014](observations/A-014.md) retains the unchanged AgentScope source and Assets' 831→831 path comparison (13 modified). The deliveries occurred on Jan 1, while this readback belongs to Jan 2; neither constitutes W53 closure or another native weekly run.
