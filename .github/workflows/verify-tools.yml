@@ -1,0 +1,61 @@
+name: Verify Orbis research tools
+on:
+  pull_request:
+    paths:
+      - 'tools/evidence-replay/**'
+      - 'tools/repository-weekly/**'
+      - '.github/workflows/verify-tools.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Determine changed tool surfaces
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import subprocess
+
+          revision = f"{os.environ['BASE_SHA']}...{os.environ['HEAD_SHA']}"
+          changed = subprocess.check_output(
+              ['git', 'diff', '--name-only', '-z', '--no-renames', revision]
+          ).split(b'\0')
+          shared = b'.github/workflows/verify-tools.yml' in changed
+          owners = {
+              'replay': b'tools/evidence-replay/',
+              'weekly': b'tools/repository-weekly/',
+          }
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              for owner, prefix in owners.items():
+                  selected = shared or any(path.startswith(prefix) for path in changed)
+                  output.write(f'{owner}={str(selected).lower()}\n')
+          PY
+      - name: Test retained-evidence replay offline
+        if: steps.scope.outputs.replay == 'true'
+        run: |
+          python3 --version
+          python3 -B -m unittest discover -s tools/evidence-replay/test -p 'test_*.py'
+      - name: Set up Node
+        if: steps.scope.outputs.weekly == 'true'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Install locked weekly tool dependencies
+        if: steps.scope.outputs.weekly == 'true'
+        working-directory: tools/repository-weekly
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Test weekly tool offline
+        if: steps.scope.outputs.weekly == 'true'
+        working-directory: tools/repository-weekly
+        run: npm test
