@@ -1,8 +1,8 @@
 # Security Reporting | 安全问题联系
 
-Check the [repository Security tab](https://github.com/lostlight530/orbis-organizations/security) for a private reporting option; if the option is unavailable, ask the maintainer for a private contact method
+Use [GitHub Private Vulnerability Reporting](https://github.com/lostlight530/orbis-organizations/security/advisories/new); if the option is unavailable, ask the maintainer for a private contact method
 
-请在[仓库 Security 页面](https://github.com/lostlight530/orbis-organizations/security)查看私下报告入口；入口不可用时，可向维护者询问私下联络方式
+请使用[GitHub 私密漏洞报告](https://github.com/lostlight530/orbis-organizations/security/advisories/new)；入口不可用时，可向维护者询问私下联络方式
 
 In a private report, give the affected path and revision, the observed behavior and the evidenced impact; share only material needed to reproduce the issue
 
